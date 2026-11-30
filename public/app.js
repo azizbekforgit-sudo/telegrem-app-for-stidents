@@ -2377,8 +2377,18 @@ function codeSession({ task, allow = [], topic = '', lessonId, key, kind = 'lear
       const bt = $1('[data-review]');
       reviewing = true; bt.disabled = true; bt.classList.add('busy');
       say('Смотрю твой код… Секунду!', 'think');
+      let wv = null;
       try {
-        const r = await api('/code/review', { lessonId, key, files: ide.files(), console: ide.console() });
+        // в мире главный судья — тот же расчёт, что у игры: «Проверить» не обещает того, что игра не засчитает
+        if (kind === 'world') {
+          try {
+            const snap = await ide.askBoxes(task.selectors?.plank || '.plank', task.selectors?.box || '.bridge');
+            wv = (await api('/world/check', { levelId: lessonId, files: ide.files(), boxes: snap.boxes, container: snap.container })).verdict;
+          } catch { /* нет предпросмотра — решит ИИ */ }
+          if (wv && wv.stars >= 1) { haptic('success'); sfx.ok(); say(`✅ ${wv.tips?.[0] || 'Получилось!'}\n\n${tr('Жми «Отправить в мир» 🌍')}`, 'cheer', 'happy'); return; }
+        }
+        const r = await api('/code/review', { lessonId, key, files: ide.files(), console: ide.console(), tips: wv?.tips || undefined });
+        if (wv && wv.stars < 1) { r.ok = false; (r.steps || []).forEach((x) => { x.done = false; }); }
         accepted = steps.map((_, i) => Boolean(r.steps?.[i]?.done));
         showAi(r);
         const probs = (r.steps || []).map((x, i) => (!x.done && x.problem ? { file: x.file || steps[i]?.file || '', line: x.line || 0, msg: String(x.problem).replace(/[`*]/g, ''), sev: 2, raw: true } : null)).filter(Boolean)

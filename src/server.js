@@ -270,6 +270,7 @@ api.use(auth);
 api.get('/world/status', h((req) => world.status(req.user.id)));
 api.post('/world/pair', h((req) => world.pair(req.user.id)));
 api.post('/world/push', h((req) => world.push(req.user.id, req.body || {})));
+api.post('/world/check', h((req) => world.check(req.user.id, req.body || {})));
 api.post('/auth/logout', h((req) => (logic.logout(req.session), { ok: true })));
 
 // ───────── ученик ─────────
@@ -411,7 +412,7 @@ api.post('/tasks/later', h((req) => {
 }));
 // «Проверить» в редакторе: шаги регэкспами, а что не засчитано — смотрит Claude (src/review.js)
 api.post('/code/review', h(async (req) => {
-  const { lessonId, key, files, console: consoleText, hint } = req.body || {};
+  const { lessonId, key, files, console: consoleText, hint, tips } = req.body || {};
   const lang = req.user.prefs?.lang || 'ru';
   let task = null, topic = '';
   if (key === 'world') {
@@ -421,7 +422,7 @@ api.post('/code/review', h(async (req) => {
       const pick = (o) => (o && (o[lang] || o.ru)) || '';
       const r = lv.rules || {};
       const rules = [r.count && `${r.count} elements`, r.cols && `${r.cols} columns`, r.rows && `${r.rows} rows`, r.maxGap != null && `gap at most ${r.maxGap}px`, r.minWidth && `container width at least ${r.minWidth}px`].filter(Boolean).join(', ');
-      task = { title: pick(lv.title), intro: pick(lv.intro), steps: [{ say: `${pick(lv.intro)} (${rules}). Selectors: container ${lv.selectors?.box}, items ${lv.selectors?.plank}.`, show: lv.sampleCss || '', file: lv.open || 'style.css', re: '(?!)' }] };
+      task = { title: pick(lv.title), intro: pick(lv.intro), steps: [{ say: `${pick(lv.intro)} (${rules}). Selectors: container ${lv.selectors?.box}, items ${lv.selectors?.plank}.${Array.isArray(tips) && tips.length ? ` The game's own layout check currently FAILS with: ${tips.map((t) => String(t).slice(0, 200)).join(' ')} Explain exactly this problem in the student's code.` : ''}`, show: lv.sampleCss || '', file: lv.open || 'style.css', re: '(?!)' }] };
       topic = 'CSS Grid';
     }
   } else if (lessonId === 'house') {

@@ -298,6 +298,21 @@ task.spawn(function()
 							end
 						end
 					end
+					-- победа есть в игре, но сервер о ней не знает (обрыв связи, сервер спал): отправляем снова
+					if type(data.progress) == "table" and os.clock() - (plot.lastWinResend or 0) > 15 then
+						for lvId in pairs(plot.wonLevels) do
+							local rec = data.progress[lvId]
+							if not (rec and rec.won) and not (plot.winRejected and plot.winRejected[lvId]) then
+								plot.lastWinResend = os.clock()
+								local okW, respW, codeW = request("POST", "/api/world/win", { levelId = lvId, stars = math.max(1, tonumber(plot.starsByLevel[lvId]) or 1) }, plot.token, plot.server)
+								if not okW and codeW >= 400 and codeW < 500 then
+									plot.winRejected = plot.winRejected or {}
+									plot.winRejected[lvId] = true
+								end
+								break
+							end
+						end
+					end
 					local serverLevel = data.levelId or plot.activeLevelId
 					if serverLevel ~= plot.activeLevelId then
 						plot.activeLevelId = serverLevel

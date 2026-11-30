@@ -410,6 +410,20 @@ export function createWorld({ logic, store, root }) {
     return { ok: true, verdict, pushes: attempts, pushId: nextPushId };
   }
 
+  // Проверка раскладки без сохранения: тот же вердикт, что получит игра («Проверить» в редакторе)
+  function check(uid, { levelId, files, boxes, container }) {
+    uid = String(uid);
+    const level = byId[String(levelId || '')];
+    if (!level) throw httpError(404, 'Уровень не найден');
+    if (!Array.isArray(boxes) || boxes.length > MAX_BOXES) throw httpError(400, `Ожидается массив блоков (не более ${MAX_BOXES})`);
+    const cssRaw = files && typeof files === 'object'
+      ? Object.entries(files).filter(([k]) => k.endsWith('.css')).map(([, v]) => String(v || '')).join('\n') : '';
+    const lang = S.users[uid]?.prefs?.lang || 'ru';
+    const prevLv = S.world?.[uid]?.byLevel?.[level.id] || {};
+    const verdict = evaluateLayout(level, boxes.map(cleanBox), cleanContainer(container), cssRaw.split('\n').slice(0, MAX_CSS_LINES).join('\n'), (prevLv.pushes || 0) + 1, lang);
+    return { ok: true, verdict };
+  }
+
   function pull(rawToken) {
     const auth = authToken(rawToken);
     const now = Date.now();
@@ -487,10 +501,10 @@ export function createWorld({ logic, store, root }) {
     if (!level) throw httpError(404, 'Уровень не найден');
 
     const prevLv = w.byLevel?.[level.id] || {};
-    const verdictStars = prevLv.verdict?.stars || 0;
-    // победа засчитывается только после «Отправить в мир» с рабочим кодом: звёзды не выше вердикта сервера
-    if (verdictStars < 1) throw httpError(400, 'Сначала отправь решение в мир');
-    const stars = Math.max(1, Math.min(verdictStars, Number(body?.stars) || verdictStars));
+    // игра сама проверила, что предмет лёг на место, поэтому победу не отвергаем:
+    // звёзды не выше лучшего вердикта сервера (если решение отправляли), иначе 1★
+    const bestStars = Math.max(prevLv.stars || 0, prevLv.verdict?.stars || 0);
+    const stars = bestStars > 0 ? Math.max(1, Math.min(bestStars, Number(body?.stars) || bestStars)) : 1;
     const maxXp = level.reward?.maxXp ?? 240;
     const perStar = level.reward?.xpPerStar ?? 80;
     const xp = Math.min(maxXp, stars * perStar);
@@ -584,5 +598,5 @@ export function createWorld({ logic, store, root }) {
     };
   }
 
-  return { pair, link, push, pull, event, win, status, levels };
+  return { pair, link, push, check, pull, event, win, status, levels };
 }

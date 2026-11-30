@@ -662,6 +662,7 @@ const PHRASES = [
   ['Я проверил только по шаблонам. Подожди минуту и нажми «Проверить ИИ» ещё раз.', 'I only checked against templates. Wait a minute and press “Check with AI” again.', "Men faqat shablonlar bo'yicha tekshirdim. Bir daqiqa kut va «AI bilan tekshirish» ni yana bos."],
   ['Вот как должно быть:', 'Here is how it should look:', "Mana qanday bo'lishi kerak:"],
   ['Подумай: какое свойство превращает блок в сетку? А как задать колонки и щели между ними?', 'Think: which property turns a block into a grid? And how do you set columns and gaps?', "O'ylab ko'r: qaysi xossa blokni to'rga aylantiradi? Ustunlar va oraliqlarni qanday beramiz?"],
+  ['Жми «Отправить в мир» 🌍', 'Press “Send to world” 🌍', "«Dunyoga yuborish» tugmasini bosing 🌍"],
   ['Подсказка ИИ', 'AI hint', 'AI maslahati'],
   ['Думаю, как тебе помочь… Секунду!', 'Thinking how to help… One sec!', "Qanday yordam berishni o'ylayapman… Bir soniya!"],
   ['Похоже, всё верно! Нажми «Отправить в мир» 🌍', 'Looks right! Press “Send to world” 🌍', "To'g'ridek! «Dunyoga yuborish» tugmasini bosing 🌍"],
