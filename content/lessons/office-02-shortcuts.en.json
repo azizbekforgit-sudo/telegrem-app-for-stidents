@@ -1,0 +1,190 @@
+{
+ "title": "Lesson 2. Keyboard shortcuts that save time",
+ "description": "Copy, paste, undo, save, find, windows and screenshots",
+ "questions": [
+  {
+   "type": "match",
+   "topic": "Copying",
+   "prompt": "Match the keys and the action",
+   "pairs": [
+    [
+     "Ctrl + C",
+     "Copy"
+    ],
+    [
+     "Ctrl + V",
+     "Paste"
+    ],
+    [
+     "Ctrl + X",
+     "Cut"
+    ]
+   ],
+   "explain": "C is Copy, V is paste, X is scissors."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Undo",
+   "prompt": "Ctrl + Z takes the last action back.",
+   "answer": true,
+   "explain": "You can press it several times in a row."
+  },
+  {
+   "type": "choice",
+   "topic": "Saving",
+   "prompt": "Which keys save the document?",
+   "options": [
+    "Ctrl + S",
+    "Ctrl + D",
+    "Ctrl + W",
+    "Ctrl + Q"
+   ],
+   "answer": 0,
+   "explain": "S stands for Save."
+  },
+  {
+   "type": "fill",
+   "topic": "Printing",
+   "prompt": "Fill in the blank",
+   "text": "Printing is opened with Ctrl + ___",
+   "answer": [
+    "P"
+   ],
+   "extra": [
+    "S",
+    "T",
+    "F"
+   ],
+   "explain": "P stands for Print."
+  },
+  {
+   "type": "choice",
+   "topic": "Find",
+   "prompt": "How do you find a word in a long document?",
+   "options": [
+    "Ctrl + F",
+    "Ctrl + H",
+    "Ctrl + N"
+   ],
+   "answer": 0,
+   "explain": "F stands for Find."
+  },
+  {
+   "type": "choice",
+   "topic": "Windows",
+   "prompt": "How do you switch quickly to another open window?",
+   "options": [
+    "Alt + Tab",
+    "Win + L",
+    "Ctrl + Z"
+   ],
+   "answer": 0,
+   "explain": "Alt + Tab shows all windows."
+  },
+  {
+   "type": "choice",
+   "topic": "Windows",
+   "prompt": "What does Win + L do?",
+   "options": [
+    "Locks the computer",
+    "Turns it off",
+    "Opens Word"
+   ],
+   "answer": 0,
+   "explain": "When you step away, lock it: nobody sees your documents."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Layout",
+   "prompt": "Shortcuts also work on the Russian keyboard layout.",
+   "answer": true,
+   "explain": "The same physical keys are pressed."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today: 12 key combinations you will use every day. They work on a Russian keyboard layout too!",
+  "sections": [
+   {
+    "title": "Copy, paste, undo",
+    "slides": [
+     {
+      "text": "Ctrl + C is **copy**, Ctrl + X is **cut**, Ctrl + V is **paste**. They work with text, files and pictures.",
+      "emoji": "✂️"
+     },
+     {
+      "text": "**Ctrl + Z** undoes the last action. Made a mistake? No worries: Ctrl + Z brings it all back. **Ctrl + Y** redoes it.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Undo",
+      "prompt": "Which keys undo the last action?",
+      "options": [
+       "Ctrl + Z",
+       "Ctrl + V",
+       "Ctrl + P"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + Z is the magic \"back\" button."
+     }
+    ]
+   },
+   {
+    "title": "Save, select, find, print",
+    "slides": [
+     {
+      "text": "**Ctrl + S** saves (press it often!). **Ctrl + A** selects everything. **Ctrl + F** finds a word in a document or on a website. **Ctrl + P** prints.",
+      "emoji": "💾"
+     },
+     {
+      "text": "Golden rule: while writing a document, press Ctrl + S every few minutes. If the power goes out, your work is still there.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Saving",
+      "prompt": "What does Ctrl + A do?",
+      "options": [
+       "Selects everything",
+       "Prints",
+       "Closes the window"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + A selects all."
+     }
+    ]
+   },
+   {
+    "title": "Windows and screenshots",
+    "slides": [
+     {
+      "text": "**Alt + Tab** switches between open windows. **Win + D** shows the desktop. **Win + L** locks the computer when you step away.",
+      "emoji": "🪟"
+     },
+     {
+      "text": "**Win + Shift + S** takes a screenshot: draw a frame around part of the screen and the picture goes to the clipboard. Paste it into Word or a chat with Ctrl + V.",
+      "emoji": "📸"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Screenshot",
+      "prompt": "How do you take a screenshot of part of the screen?",
+      "options": [
+       "Win + Shift + S",
+       "Ctrl + Shift + A",
+       "Alt + F4"
+      ],
+      "answer": 0,
+      "explain": "Win + Shift + S lets you pick the area with a frame."
+     }
+    ]
+   }
+  ]
+ }
+}

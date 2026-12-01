@@ -1,0 +1,196 @@
+{
+ "title": "1-dars. Fayllar va papkalar: kompyuterda tartib",
+ "description": "Fayl va papka nima, kengaytmalar, nusxalash, ko'chirish, qidirish",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Fayl va papka",
+   "prompt": "Bulardan qaysi biri fayl?",
+   "options": [
+    "«1-dars» taqdimoti",
+    "«Maktab» papkasi",
+    "Ish stoli"
+   ],
+   "answer": 0,
+   "explain": "Taqdimot — bitta hujjat, ya'ni fayl."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Fayl va papka",
+   "prompt": "Papka boshqa papka ichida yotishi mumkin.",
+   "answer": true,
+   "explain": "Shunday tartib o'rnatamiz: Hujjatlar → Maktab → 7-sinf."
+  },
+  {
+   "type": "choice",
+   "topic": "Kengaytmalar",
+   "prompt": "Excel jadvalining kengaytmasi qanday?",
+   "options": [
+    ".xlsx",
+    ".docx",
+    ".pptx",
+    ".jpg"
+   ],
+   "answer": 0,
+   "explain": ".xlsx — Excel, .docx — Word, .pptx — PowerPoint."
+  },
+  {
+   "type": "fill",
+   "topic": "Kengaytmalar",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Word hujjati ___ kengaytmasi bilan saqlanadi",
+   "answer": [
+    ".docx"
+   ],
+   "extra": [
+    ".xlsx",
+    ".pdf",
+    ".jpg"
+   ],
+   "explain": ".docx — bu Word."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalash",
+   "prompt": "Ctrl + X Ctrl + C dan nimasi bilan farq qiladi?",
+   "options": [
+    "X faylni ko'chiradi, C nusxalaydi",
+    "Farqi yo'q",
+    "X butunlay o'chiradi"
+   ],
+   "answer": 0,
+   "explain": "Ctrl + X dan keyin fayl yangi joyga qo'yilganda eski joydan yo'qoladi."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalash",
+   "prompt": "Qaysi tugma faylni qayta nomlaydi?",
+   "options": [
+    "F2",
+    "F5",
+    "Esc",
+    "Tab"
+   ],
+   "answer": 0,
+   "explain": "F2 — tez qayta nomlash."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Nusxalash",
+   "prompt": "O'chirilgan fayl avval Savatga tushadi va uni qaytarish mumkin.",
+   "answer": true,
+   "explain": "Savat tozalanmaguncha faylni tiklash mumkin."
+  },
+  {
+   "type": "choice",
+   "topic": "Nomlar",
+   "prompt": "Qaysi fayl nomi eng qulay?",
+   "options": [
+    "2026-12-01 Dars rejasi.docx",
+    "Yangi hujjat (3).docx",
+    "asdfg.docx"
+   ],
+   "answer": 0,
+   "explain": "Sana va tushunarli nom — faylni topish oson."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Eng muhimidan boshlaymiz: fayllardagi tartib ish soatlarini tejaydi. Hujjatlarni tez topish, nusxalash va nomlashni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Fayl va papka",
+    "slides": [
+     {
+      "text": "**Fayl** — bitta hujjat: xat, jadval, taqdimot, rasm. **Papka** — fayllar solinadigan quti.",
+      "emoji": "🗂️"
+     },
+     {
+      "text": "Papkalar papkalar ichida yotadi, xuddi matryoshka kabi: Hujjatlar → Maktab → 7-sinf → Dars rejalari. Shunda topish oson."
+     },
+     {
+      "text": "Maslahat: fayllarni tushunarli, sana bilan nomla. Yaxshi: «2026-12-01 Dars rejasi.docx». Yomon: «Yangi hujjat (3).docx».",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Fayl va papka",
+      "prompt": "Papka nima?",
+      "options": [
+       "Fayllar uchun quti",
+       "Bitta hujjat",
+       "Dastur"
+      ],
+      "answer": 0,
+      "explain": "Papka fayllar va boshqa papkalarni saqlaydi."
+     }
+    ]
+   },
+   {
+    "title": "Kengaytmalar",
+    "slides": [
+     {
+      "text": "Fayl nomida nuqtadan keyin **kengaytma** turadi: u turini ko'rsatadi. **.docx** — Word, **.xlsx** — Excel, **.pptx** — PowerPoint, **.pdf** — o'qish va chop etish hujjati, **.jpg** — rasm, **.zip** — arxiv.",
+      "emoji": "🏷️"
+     },
+     {
+      "text": "Kengaytmalarni ko'rish uchun: Provodnik → «Вид» (View) yorlig'i → «Показать» (Show) → «Расширения имён файлов» belgisi."
+     }
+    ],
+    "check": [
+     {
+      "type": "match",
+      "topic": "Kengaytmalar",
+      "prompt": "Kengaytma va dasturni bog'la",
+      "pairs": [
+       [
+        ".docx",
+        "Word"
+       ],
+       [
+        ".xlsx",
+        "Excel"
+       ],
+       [
+        ".pptx",
+        "PowerPoint"
+       ]
+      ],
+      "explain": "Bu uch format har kuni kerak."
+     }
+    ]
+   },
+   {
+    "title": "Nusxalash, ko'chirish, qidirish",
+    "slides": [
+     {
+      "text": "**Nusxalash:** faylni belgila → **Ctrl + C** → boshqa papkani och → **Ctrl + V**. Fayl eski joyida ham qoladi. **Ko'chirish:** **Ctrl + X**, keyin **Ctrl + V**.",
+      "emoji": "📋"
+     },
+     {
+      "text": "**F2** — belgilangan faylni qayta nomlash. **Delete** — Savatga yuborish (u yerdan qaytarish mumkin). **Win + E** — Provodnikni ochish."
+     },
+     {
+      "text": "Faylni yo'qotdingmi? Provodnikda o'ng tepada qidiruv qatori bor: nomining bir qismini yoz, kompyuter faylni topadi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Nusxalash",
+      "prompt": "Qaysi tugmalar faylni nusxalaydi?",
+      "options": [
+       "Ctrl + C",
+       "Ctrl + X",
+       "Ctrl + S"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + C — nusxalash, Ctrl + V — joylash."
+     }
+    ]
+   }
+  ]
+ }
+}

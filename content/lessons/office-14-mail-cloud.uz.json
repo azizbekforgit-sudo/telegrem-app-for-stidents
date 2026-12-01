@@ -1,0 +1,191 @@
+{
+ "title": "14-dars. Pochta, bulut va messenjerlar",
+ "description": "Ilova bilan xat, nusxa, bulutli hujjatlar va umumiy kirish, Telegram orqali fayl yuborish",
+ "questions": [
+  {
+   "type": "match",
+   "topic": "Xat",
+   "prompt": "Xat qismi va ma'noni bog'la",
+   "pairs": [
+    [
+     "Kimga",
+     "Qabul qiluvchi manzili"
+    ],
+    [
+     "Mavzu",
+     "Xat nima haqida, qisqacha"
+    ],
+    [
+     "Ilova",
+     "Biriktirilgan fayl"
+    ]
+   ],
+   "explain": "Xatning uchta asosiy qismi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Xat",
+   "prompt": "Xat mavzusi uning nima haqida ekanini qisqacha tushuntirishi kerak.",
+   "answer": true,
+   "explain": "Yaxshi mavzu — qabul qiluvchiga hurmat."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalar",
+   "prompt": "Xatdagi Cc nimani anglatadi?",
+   "options": [
+    "«Ma'lumot uchun» nusxa",
+    "Xatni o'chirish",
+    "Xatni yopish"
+   ],
+   "answer": 0,
+   "explain": "Carbon copy — nusxa."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalar",
+   "prompt": "Ota-onalarga 30 manzilga bitta xat yuborasan. Manzillarni qayerga yozasan?",
+   "options": [
+    "Yashirin nusxaga (Bcc)",
+    "Xat mavzusiga",
+    "Xat matniga"
+   ],
+   "answer": 0,
+   "explain": "Shunda hech kim begona manzillarni ko'rmaydi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Bulut",
+   "prompt": "Bulutdagi fayl kompyuter buzilsa ham yo'qolmaydi.",
+   "answer": true,
+   "explain": "Fayl internetdagi serverda yotadi."
+  },
+  {
+   "type": "choice",
+   "topic": "Kirish",
+   "prompt": "Katta ilova o'rniga nimani yuborgan yaxshi?",
+   "options": [
+    "Bulutdagi faylga havola",
+    "Xuddi shu faylni yana",
+    "Ekran surati"
+   ],
+   "answer": 0,
+   "explain": "Havola joy egallamaydi."
+  },
+  {
+   "type": "choice",
+   "topic": "Telegram",
+   "prompt": "Hujjat suratini Telegram da sifatini yo'qotmay qanday yuboramiz?",
+   "options": [
+    "Fayl sifatida (skrepka → Файл)",
+    "Oddiy rasm sifatida",
+    "Hech qanday"
+   ],
+   "answer": 0,
+   "explain": "«Rasm sifatida» tasvirni qattiq siqadi."
+  },
+  {
+   "type": "fill",
+   "topic": "Bulut",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Hamkasb hujjatni tuzata olishi uchun unga «___» kirish beramiz.",
+   "answer": [
+    "Редактор"
+   ],
+   "extra": [
+    "Просмотр",
+    "Гость",
+    "Запрет"
+   ],
+   "explain": "Редактор faylni o'zgartira oladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Hujjatni to'g'ri yuborish ham san'at. Bugun ishbilarmon xat yozamiz, fayllarni bulut orqali ulashamiz va chatlarda sifatni yo'qotmay yuboramiz.",
+  "sections": [
+   {
+    "title": "Xat",
+    "slides": [
+     {
+      "text": "Xatda **Kimga** (qabul qiluvchi manzili), **Mavzu** (qisqa va aniq), **matn** va **ilova** (fayl-skrepka) bor. «Noyabr hisoboti, 7 «A»» mavzusi «Assalomu alaykum» dan tushunarliroq.",
+      "emoji": "📧"
+     },
+     {
+      "text": "Ishbilarmon xat: salomlash, qisqacha mohiyatni yoz, rahmat ayt, imzo qo'y (ism, lavozim, telefon). **Fayl biriktirdingmi?** Yuborishdan oldin tekshir: tez-tez xato — «ilovada» deb yozib, faylni unutish.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Xat",
+      "prompt": "Ilovali xatni yuborishdan oldin nimani tekshirish shart?",
+      "options": [
+       "Fayl haqiqatan biriktirilganini",
+       "Xat rangini",
+       "Hech narsa"
+      ],
+      "answer": 0,
+      "explain": "Skrepka va fayl nomi ko'rinishi kerak."
+     }
+    ]
+   },
+   {
+    "title": "Nusxa va «hammaga javob»",
+    "slides": [
+     {
+      "text": "**Nusxa (Cc)** — xatni yana kimgadir «ma'lumot uchun» yuborish. **Yashirin nusxa (Bcc)** — qabul qiluvchilar bir-birining manzilini ko'rmaydi. Ota-onalarga yuborishda yashirin nusxadan foydalan!",
+      "emoji": "👥"
+     },
+     {
+      "text": "«**Ответить**» — faqat jo'natuvchiga. «**Ответить всем**» — xatdagi hammaga. «Ответить всем» dan oldin o'yla: bu hammaga kerakmi? Aks holda 30 kishi sening «Rahmat»ingni oladi."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Nusxalar",
+      "prompt": "Xatni ko'pchilikka bir-birining manzilini ko'rsatmasdan qanday yuboramiz?",
+      "options": [
+       "Bcc",
+       "Cc",
+       "Ответить всем"
+      ],
+      "answer": 0,
+      "explain": "Yashirin nusxa manzillarni himoya qiladi."
+     }
+    ]
+   },
+   {
+    "title": "Bulut va messenjerlar",
+    "slides": [
+     {
+      "text": "**Bulut** (Google Disk, OneDrive) — internetdagi saqlash joyi. Afzalliklari: fayllar istalgan qurilmadan mavjud va kompyuter buzilsa ham yo'qolmaydi. **Google Hujjatlar** har bir harfni o'zi saqlaydi.",
+      "emoji": "☁️"
+     },
+     {
+      "text": "Faylni ulashish uchun **«Настройки доступа»** ni bos va tanla: **«Просмотр»** (faqat o'qish) yoki **«Редактор»** (tuzatish mumkin). Ilova emas, havolani yubor: joy egallamaydi va doim yangi versiya."
+     },
+     {
+      "text": "Telegram da faylni **«fayl sifatida»** yuborgan yaxshi (skrepka → «Файл»): shunda rasm va hujjatlar sifatini yo'qotmaydi. «Rasm sifatida» yuborsang, Telegram tasvirni qattiq siqadi.",
+      "emoji": "✈️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Kirish",
+      "prompt": "Hamkasbga hujjatni faqat o'qish kerak. Qanday kirishni tanlaymiz?",
+      "options": [
+       "Просмотр",
+       "Редактор",
+       "Владелец"
+      ],
+      "answer": 0,
+      "explain": "Huquq minimal — xavf kam."
+     }
+    ]
+   }
+  ]
+ }
+}

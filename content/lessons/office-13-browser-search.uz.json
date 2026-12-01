@@ -1,0 +1,191 @@
+{
+ "title": "13-dars. Brauzer va aqlli qidiruv",
+ "description": "Yorliqlar va xatcho'plar, tez qidirish, saytlarni tekshirish, fayllarni yuklab olish",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Yorliqlar",
+   "prompt": "Yangi yorliqni qanday ochamiz?",
+   "options": [
+    "Ctrl + T",
+    "Ctrl + W",
+    "Ctrl + P",
+    "Alt + F4"
+   ],
+   "answer": 0,
+   "explain": "T — Tab."
+  },
+  {
+   "type": "choice",
+   "topic": "Xatcho'plar",
+   "prompt": "Saytni xatcho'plarga qanday qo'shamiz?",
+   "options": [
+    "Ctrl + D",
+    "Ctrl + B",
+    "Ctrl + Q",
+    "Ctrl + Z"
+   ],
+   "answer": 0,
+   "explain": "Ctrl + D — xatcho'p."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Qidiruv",
+   "prompt": "Qidiruvda uzun savollar emas, kalit so'zlarni yozgan yaxshi.",
+   "answer": true,
+   "explain": "Shunda natijalar aniqroq."
+  },
+  {
+   "type": "fill",
+   "topic": "Qidiruv",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "So'rovdagi aniq iborani ___ ga olishadi.",
+   "answer": [
+    "qo'shtirnoq"
+   ],
+   "extra": [
+    "qavs",
+    "nuqta",
+    "raqam"
+   ],
+   "explain": "«Shunday» — aynan shu ibora qidiriladi."
+  },
+  {
+   "type": "match",
+   "topic": "Belgilar",
+   "prompt": "Usul va natijani bog'la",
+   "pairs": [
+    [
+     "\"фраза\"",
+     "Aniq ibora"
+    ],
+    [
+     "filetype:pdf",
+     "Faqat PDF"
+    ],
+    [
+     "Ctrl + D",
+     "Xatcho'p"
+    ]
+   ],
+   "explain": "Uchta foydali usul."
+  },
+  {
+   "type": "choice",
+   "topic": "Ishonchlilik",
+   "prompt": "Saytning ishonchliligini nima ko'rsatadi?",
+   "options": [
+    "https va qulf belgisi",
+    "Baqiroq «SIZ YUTDINGIZ» reklamasi",
+    "Manzildagi g'alati xatolar"
+   ],
+   "answer": 0,
+   "explain": "Qulf va https — xavfsizlikning minimumi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Yuklab olish",
+   "prompt": "Noma'lum manbalardan .exe fayllarni ishga tushirish xavfsiz.",
+   "answer": false,
+   "explain": "Bular dasturlar, ularda virus bo'lishi mumkin."
+  },
+  {
+   "type": "choice",
+   "topic": "Yuklab olish",
+   "prompt": "«Загрузки» dagi fayl bilan nima qilgan foydali?",
+   "options": [
+    "O'z papkangga ko'chirish",
+    "Abadiy qoldirish",
+    "«asd» deb nomlash"
+   ],
+   "answer": 0,
+   "explain": "Aks holda «Загрузки» da hammasi yo'qoladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Internetdan kerakli narsani bir daqiqada topish — haqiqiy mahorat. Bugun qidirish, saqlash va yomon saytlarga tushmaslikni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Yorliqlar va xatcho'plar",
+    "slides": [
+     {
+      "text": "**Ctrl + T** — yangi yorliq, **Ctrl + W** — yorliqni yopish, **Ctrl + Shift + T** — tasodifan yopilganini qaytarish. **Ctrl + Tab** — yorliqlar bo'ylab.",
+      "emoji": "🗂️"
+     },
+     {
+      "text": "Kerakli sayt? **Ctrl + D** ni bos — u **xatcho'plarga** saqlanadi. Xatcho'plarni manzil qatori ostidagi panelda saqlagan qulay: maktab portali, pochta, sevimli xizmat.",
+      "emoji": "⭐"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Yorliqlar",
+      "prompt": "Tasodifan yopilgan yorliqni qanday qaytaramiz?",
+      "options": [
+       "Ctrl + Shift + T",
+       "Ctrl + T",
+       "Ctrl + W"
+      ],
+      "answer": 0,
+      "explain": "Hammaga sehrli kombinatsiya."
+     }
+    ]
+   },
+   {
+    "title": "Aqlli qidirish",
+    "slides": [
+     {
+      "text": "Qidiruvda **kalit so'zlarni** yoz, butun savollarni emas: «Excel da chiroyli jadvalni qanday qilaman» emas, «Excel jadval rasmiylashtirish». Aniq ibora kerak bo'lsa — uni **«qo'shtirnoq»** ga ol.",
+      "emoji": "🔎"
+     },
+     {
+      "text": "Layfhak: so'rovga **filetype:pdf** qo'sh — faqat PDF lar topiladi. Masalan: «ma'lumotnoma namuna filetype:pdf». Rasmlar kerakmi — «Картинки» yorlig'i, video — «Видео».",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Qidiruv",
+      "prompt": "Aynan PDF fayllarni qanday topamiz?",
+      "options": [
+       "filetype:pdf qo'shish",
+       "Katta harflar bilan yozish",
+       "Hech narsa qo'shmaslik"
+      ],
+      "answer": 0,
+      "explain": "filetype:pdf faqat PDF ni qoldiradi."
+     }
+    ]
+   },
+   {
+    "title": "Yuklab olish va ishonchlilik",
+    "slides": [
+     {
+      "text": "Yuklab olingan fayllar **«Загрузки»** papkasiga tushadi (Win + E → «Загрузки»). Kerakligini o'z papkalaringga ko'chir, aks holda yo'qotasan. Noma'lum manbalardan **.exe** fayllarni ishga tushirma — bular dasturlar, ularda virus bo'lishi mumkin.",
+      "emoji": "⬇️"
+     },
+     {
+      "text": "Saytga ishonish mumkinligini qanday tushunamiz? Qara: manzil **https** bilan boshlanadi va qulf belgisi bor, «SIZ YUTDINGIZ!» degan baqiroq reklama yo'q, manzil g'alati xatolarsiz yozilgan (**gooogle**, **sberbаnk**).",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Yuklab olish",
+      "prompt": "Yuklab olingan fayllar odatda qayerga tushadi?",
+      "options": [
+       "«Загрузки» papkasiga",
+       "Ish stoliga",
+       "Savatga"
+      ],
+      "answer": 0,
+      "explain": "Win + E → «Загрузки»."
+     }
+    ]
+   }
+  ]
+ }
+}

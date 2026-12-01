@@ -1,0 +1,183 @@
+{
+ "title": "12-dars. PDF: ochish, to'ldirish, birlashtirish, siqish",
+ "description": "PDF va skanlar bilan ishlash: o'qish, qidirish, to'ldirish, birlashtirish, hajm, xavfsizlik",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "PDF",
+   "prompt": "PDF turli qurilmalarda bir xil ko'rinadi.",
+   "answer": true,
+   "explain": "Uning asosiy afzalligi shu."
+  },
+  {
+   "type": "choice",
+   "topic": "PDF",
+   "prompt": "PDF ichidan so'zni qanday topamiz?",
+   "options": [
+    "Ctrl + F",
+    "Ctrl + S",
+    "Ctrl + N",
+    "F11"
+   ],
+   "answer": 0,
+   "explain": "Qidiruv PDF da ham ishlaydi."
+  },
+  {
+   "type": "choice",
+   "topic": "Skan",
+   "prompt": "Skandagi matnni nega belgilab bo'lmaydi?",
+   "options": [
+    "Bu varaq rasmi",
+    "Kompyuter buzilgan",
+    "Internet yo'q"
+   ],
+   "answer": 0,
+   "explain": "Skan — sahifaning surati."
+  },
+  {
+   "type": "match",
+   "topic": "Vazifalar",
+   "prompt": "Vazifa va amalni bog'la",
+   "pairs": [
+    [
+     "Bir nechta PDF bitta",
+     "Birlashtirish"
+    ],
+    [
+     "Fayl juda og'ir",
+     "Siqish"
+    ],
+    [
+     "Bitta sahifa kerak",
+     "Bo'lish"
+    ]
+   ],
+   "explain": "PDF bilan uchta tez-tez uchraydigan vazifa."
+  },
+  {
+   "type": "choice",
+   "topic": "Xavfsizlik",
+   "prompt": "Qaysi hujjatlarni onlayn xizmatlarga yuklamaslik kerak?",
+   "options": [
+    "Shaxsiy ma'lumotli",
+    "Borsh retsepti",
+    "Haftalik menyu"
+   ],
+   "answer": 0,
+   "explain": "Shaxsiyni o'z kompyuteringda qayta ishlagan yaxshi."
+  },
+  {
+   "type": "fill",
+   "topic": "Skan",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Hujjatlar uchun skanning yaxshi sifati: ___ dpi.",
+   "answer": [
+    "300"
+   ],
+   "extra": [
+    "3",
+    "30",
+    "3000"
+   ],
+   "explain": "200–300 dpi yetarli."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Imzo",
+   "prompt": "Imzoni hujjatga rasm (skan) sifatida qo'yish mumkin.",
+   "answer": true,
+   "explain": "Buni juda tez-tez qilishadi."
+  },
+  {
+   "type": "choice",
+   "topic": "To'ldirish",
+   "prompt": "Maydonlari yo'q PDF blankani qanday to'ldiramiz?",
+   "options": [
+    "«Добавить текст» tugmasi bilan",
+    "Hech qanday",
+    "Faylni o'chirish"
+   ],
+   "answer": 0,
+   "explain": "Edge matnni ustiga qo'sha oladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! PDF hamma joyda kerak: ma'lumotnomalar, blankalar, shartnomalar. Bugun u bilan maxsus dasturlarsiz ishlashni o'rganamiz.",
+  "sections": [
+   {
+    "title": "PDF nima va nima bilan ochiladi",
+    "slides": [
+     {
+      "text": "**PDF** — hujjatning «surati»: har qanday qurilmada bir xil ko'rinadi. Brauzerda (Edge, Chrome) ochiladi — faylni ikki marta bos yoki brauzer oynasiga sudrab tashla.",
+      "emoji": "📄"
+     },
+     {
+      "text": "PDF da ishlaydi: **Ctrl + F** — so'z qidirish, **Ctrl + plyus/minus** — masshtab, matnni belgilash va nusxalash (skan bo'lmasa). **Skan** — varaq rasmi, undagi matn belgilanmaydi."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "PDF",
+      "prompt": "PDF ni maxsus dasturlarsiz nima bilan ochish mumkin?",
+      "options": [
+       "Brauzer bilan",
+       "Kalkulyator bilan",
+       "Printer bilan"
+      ],
+      "answer": 0,
+      "explain": "Edge va Chrome PDF ni ochadi."
+     }
+    ]
+   },
+   {
+    "title": "To'ldirish va imzolash",
+    "slides": [
+     {
+      "text": "PDF blankani to'g'ridan-to'g'ri Edge da to'ldirish mumkin: maydonlar interaktiv bo'lsa, bosib yozaver. Bo'lmasa — PDF panelidagi **«Добавить текст»** tugmasidan foydalan.",
+      "emoji": "✍️"
+     },
+     {
+      "text": "Imzo kerakmi? Uni «**Рисовать**» tugmasi bilan chiz yoki qog'ozga imzo qo'yib, **skanerla** va rasm sifatida qo'y. Shunday shartnomalarni chop etmasdan imzolashadi."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "To'ldirish",
+      "prompt": "PDF ga chop etmasdan qanday imzo qo'yamiz?",
+      "options": [
+       "Imzoni chizish yoki skanini qo'yish",
+       "Hech qanday",
+       "Faqat qog'ozda"
+      ],
+      "answer": 0,
+      "explain": "Rasm-imzo — odatiy amaliyot."
+     }
+    ]
+   },
+   {
+    "title": "Birlashtirish, bo'lish, siqish",
+    "slides": [
+     {
+      "text": "Bir nechta PDF ni birlashtirish, sahifalarni kesish yoki hajmini kamaytirish kerakmi? Buning uchun saytlar bor (masalan, **ilovepdf.com**, **smallpdf.com**): fayllarni yuklading, tugmani bosding, natijani yukladi.",
+      "emoji": "🧩"
+     },
+     {
+      "text": "Ehtiyot bo'l! Bunday saytlarga pasport ma'lumotlari, shartnomalar va o'quvchilar ro'yxatlarini yuklama: fayl begona serverga ketadi. Shaxsiy hujjatlar uchun kompyuterdagi dasturlar yaxshiroq.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Xavfsizlik",
+      "prompt": "Pasport va shartnomalarni PDF birlashtiruvchi har qanday saytga yuklash xavfsiz.",
+      "answer": false,
+      "explain": "Fayl begona serverga tushadi."
+     }
+    ]
+   }
+  ]
+ }
+}

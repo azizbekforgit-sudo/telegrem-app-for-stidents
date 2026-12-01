@@ -1,0 +1,184 @@
+{
+ "title": "4-dars. Word: chiroyli hujjat",
+ "description": "Sarlavhalar, maydonlar, qizil qator, sahifa raqamlari, jadvallar va rasmlar",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Uslublar",
+   "prompt": "Sarlavhalar uslub bilan bo'lsa, nimaga ega bo'lamiz?",
+   "options": [
+    "Avtomundarija va navigatsiya",
+    "Alohida narsa yo'q",
+    "Xato"
+   ],
+   "answer": 0,
+   "explain": "Word mundarijani sarlavha uslublari bo'yicha quradi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Uslublar",
+   "prompt": "Sarlavhani qo'lda qalin va katta qilish — Word uchun uslub bilan bir xil.",
+   "answer": false,
+   "explain": "Uslubsiz Word buni sarlavha deb tushunmaydi."
+  },
+  {
+   "type": "fill",
+   "topic": "Maydonlar",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Rasmiy hujjatda chap maydon odatda ___ sm.",
+   "answer": [
+    "3"
+   ],
+   "extra": [
+    "1",
+    "5",
+    "10"
+   ],
+   "explain": "Chapda ko'proq: tikish uchun joy."
+  },
+  {
+   "type": "choice",
+   "topic": "Chekinish",
+   "prompt": "Qizil qatorni qanday qilishadi?",
+   "options": [
+    "«Абзац» sozlamasi orqali",
+    "Probellar bilan",
+    "Delete tugmasi bilan"
+   ],
+   "answer": 0,
+   "explain": "Абзац → Первая строка → Отступ 1,25 sm."
+  },
+  {
+   "type": "choice",
+   "topic": "Sahifalar",
+   "prompt": "Sahifa raqamlarini qayerda qo'yamiz?",
+   "options": [
+    "Вставка → Номер страницы",
+    "Файл → Печать",
+    "Главная → Шрифт"
+   ],
+   "answer": 0,
+   "explain": "«Вставка» yorlig'i."
+  },
+  {
+   "type": "choice",
+   "topic": "Jadval",
+   "prompt": "Qaysi tugma jadvalning keyingi katagiga o'tkazadi?",
+   "options": [
+    "Tab",
+    "Esc",
+    "Caps Lock",
+    "Alt"
+   ],
+   "answer": 0,
+   "explain": "Tab — kataklar bo'ylab oldinga."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Rasm",
+   "prompt": "Rasm o'lchamini buzilmasligi uchun burchak markeridan o'zgartirgan yaxshi.",
+   "answer": true,
+   "explain": "Burchak markeri proporsiyani saqlaydi."
+  },
+  {
+   "type": "choice",
+   "topic": "Rasm",
+   "prompt": "Rasm sahifada «sakrayapti». Nimani tanlaymiz?",
+   "options": [
+    "Обтекание → В тексте",
+    "Rasmni o'chirish",
+    "Word ni yopish"
+   ],
+   "answer": 0,
+   "explain": "Shunda rasm oddiy harf kabi bo'ladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun direktorga ko'rsatishdan uyalmaydigan hujjat qilamiz: sarlavhalar, maydonlar, sahifa raqamlari, jadvallar va rasmlar.",
+  "sections": [
+   {
+    "title": "Sarlavhalar va uslublar",
+    "slides": [
+     {
+      "text": "Sarlavhalarni qo'lda (qalin va katta qilib) qilmaydilar. Qatorni belgilab, «Главная» da **«Заголовок 1»** uslubini tanla, kichik sarlavha — **«Заголовок 2»**.",
+      "emoji": "🔠"
+     },
+     {
+      "text": "Uslublar nega kerak? Word o'zi **mundarija** tuzadi (Ссылки → Оглавление) va hujjat tuzilmasini chapda «Навигация» da ko'rsatadi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Uslublar",
+      "prompt": "Sarlavhani qanday to'g'ri qilamiz?",
+      "options": [
+       "«Заголовок 1» uslubini qo'llash",
+       "Shriftni qo'lda kattalashtirish",
+       "Katta harflar bilan yozish"
+      ],
+      "answer": 0,
+      "explain": "Uslub mundarija va navigatsiya beradi."
+     }
+    ]
+   },
+   {
+    "title": "Maydonlar, chekinish, sahifa raqamlari",
+    "slides": [
+     {
+      "text": "**Maydonlar** — varaq chetlaridagi bo'sh joy. «Макет» yorlig'i → «Поля». Hujjatlar uchun odatda chapda 3 sm, o'ngda 1,5 sm, tepa va pastda 2 sm.",
+      "emoji": "📏"
+     },
+     {
+      "text": "**Qizil qator** (abzatsning birinchi qatori chekinishi): «Абзац» → «Первая строка» → «Отступ» 1,25 sm. Tab va probel bosma!"
+     },
+     {
+      "text": "**Sahifa raqamlari:** Вставка → «Номер страницы». Uzun hujjatlar uchun majburiy."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Maydonlar",
+      "prompt": "Sahifa maydonlari qayerda sozlanadi?",
+      "options": [
+       "Макет → Поля",
+       "Вставка → Таблица",
+       "Файл → Закрыть"
+      ],
+      "answer": 0,
+      "explain": "«Макет» yorlig'i, «Поля» tugmasi."
+     }
+    ]
+   },
+   {
+    "title": "Jadvallar va rasmlar",
+    "slides": [
+     {
+      "text": "**Jadval:** Вставка → Таблица → ustun va qatorlar sonini tanla. **Tab** tugmasi keyingi katakka o'tkazadi. Yana qator kerakmi? Oxirgi katakda Tab bos.",
+      "emoji": "▦"
+     },
+     {
+      "text": "**Rasm:** Вставка → «Рисунки». O'lchamni buzmasdan o'zgartirish uchun **burchak** markeridan torting (yon markerdan emas). Rasm «sakrasa», «Обтекание текстом → В тексте» ni tanla.",
+      "emoji": "🖼️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Jadval",
+      "prompt": "Jadval oxiriga qatorni tez qanday qo'shamiz?",
+      "options": [
+       "Oxirgi katakda Tab",
+       "Ctrl + Z",
+       "Delete"
+      ],
+      "answer": 0,
+      "explain": "Oxirgi katakdagi Tab yangi qator yaratadi."
+     }
+    ]
+   }
+  ]
+ }
+}

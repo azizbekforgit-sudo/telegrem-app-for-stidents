@@ -1,0 +1,189 @@
+{
+ "title": "6-dars. Printer va skaner: ulaymiz va vahima qilmaymiz",
+ "description": "Printerni ulash, chop etish navbati, qotib qolgan hujjat, nusxa va skan",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Ulash",
+   "prompt": "Printerni qanday ulash mumkin?",
+   "options": [
+    "USB kabel yoki Wi-Fi orqali",
+    "Faqat radio orqali",
+    "Hech qanday"
+   ],
+   "answer": 0,
+   "explain": "Ikki asosiy usul: sim va Wi-Fi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Sabablar",
+   "prompt": "Agar printer chop etmasa, avval quvvat, qog'oz va bo'yoqni tekshirish kerak.",
+   "answer": true,
+   "explain": "Ko'pincha sabab oddiy bo'ladi."
+  },
+  {
+   "type": "choice",
+   "topic": "Navbat",
+   "prompt": "Agar «Печать» ni ketma-ket bir necha marta bossak, nima bo'ladi?",
+   "options": [
+    "Bir necha nusxa chiqadi",
+    "Chop etish tezlashadi",
+    "Printer darrov buziladi"
+   ],
+   "answer": 0,
+   "explain": "Har bir bosish — yangi topshiriq."
+  },
+  {
+   "type": "choice",
+   "topic": "Navbat",
+   "prompt": "Printerning «Автономная работа» (Offline) holati nimani bildiradi?",
+   "options": [
+    "Kompyuter printerni ko'rmayapti",
+    "Printer juda tez chop etyapti",
+    "Qog'oz butunlay tugadi"
+   ],
+   "answer": 0,
+   "explain": "Kabel, Wi-Fi va quvvatni tekshir."
+  },
+  {
+   "type": "match",
+   "topic": "KFQ",
+   "prompt": "Funksiya va amalni bog'la",
+   "pairs": [
+    [
+     "Chop etish",
+     "Fayl → qog'oz"
+    ],
+    [
+     "Nusxa",
+     "Qog'oz → qog'oz"
+    ],
+    [
+     "Skan",
+     "Qog'oz → fayl"
+    ]
+   ],
+   "explain": "KFQ uchalasini ham qiladi."
+  },
+  {
+   "type": "choice",
+   "topic": "Skan",
+   "prompt": "Hujjat skanini qaysi formatda saqlagan yaxshi?",
+   "options": [
+    "PDF",
+    "EXE",
+    "MP3",
+    "ZIP"
+   ],
+   "answer": 0,
+   "explain": "PDF ni yuborish va o'qish qulay."
+  },
+  {
+   "type": "fill",
+   "topic": "Skan",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Hujjatlar uchun skanning yaxshi sifati — ___ dpi.",
+   "answer": [
+    "300"
+   ],
+   "extra": [
+    "30",
+    "3000",
+    "10"
+   ],
+   "explain": "200–300 dpi: o'qish oson, fayl katta emas."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Nusxa",
+   "prompt": "Nusxa olishda varaq oynaga yuzi pastga qarab qo'yiladi.",
+   "answer": true,
+   "explain": "Skaner pastdan yuqoriga «qaraydi»."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Printer doim hujjat shoshilinch bo'lganda «chop etmaydi». Bugun bunday muammolarni o'zimiz hal qilishni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Printerni ulash va tanlash",
+    "slides": [
+     {
+      "text": "Printer **USB kabel** yoki **Wi-Fi** orqali ulanadi. Windows odatda uni o'zi topadi: Параметры → «Bluetooth и устройства» → «Принтеры и сканеры».",
+      "emoji": "🔌"
+     },
+     {
+      "text": "Murakkab sabablarni izlashdan oldin oddiyini tekshir: **printer yoqilganmi**, **qog'oz** bormi, xato chirog'i yonib turibdimi, **bo'yoq yoki toner** yetadimi. 10 holatdan 8 tasida sabab shu.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Ulash",
+      "prompt": "Printer chop etmayapti. Birinchi nimani tekshiramiz?",
+      "options": [
+       "Yoqilganmi, qog'ozi bormi",
+       "Windows ni qayta o'rnatish",
+       "Yangi printer sotib olish"
+      ],
+      "answer": 0,
+      "explain": "Avval oddiyi: quvvat, qog'oz, bo'yoq."
+     }
+    ]
+   },
+   {
+    "title": "Chop etish navbati",
+    "slides": [
+     {
+      "text": "Chop etishga yubording, lekin hech narsa yo'q? Yana «Печать» ni bosma — 5 nusxa chiqadi! **Chop etish navbatini** och: soat yonidagi printer belgisi yoki «Принтеры и сканеры» → printering → «Открыть очередь».",
+      "emoji": "📋"
+     },
+     {
+      "text": "Navbatda barcha topshiriqlar ko'rinadi. Qotib qolgan topshiriq: o'ng tugma → **«Отменить»**. Agar printer «**Автономная работа**» (offline) desa, kabel yoki Wi-Fi ni tekshir va uni qayta yoq."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Navbat",
+      "prompt": "Hujjat qotib qoldi va chop etilmayapti. Nima qilamiz?",
+      "options": [
+       "Navbatni ochib, topshiriqni bekor qilish",
+       "«Печать» ni 10 marta bosish",
+       "Svetni o'chirish"
+      ],
+      "answer": 0,
+      "explain": "Navbat «tiqin»ni ko'rsatadi va yo'qotishga yordam beradi."
+     }
+    ]
+   },
+   {
+    "title": "Nusxa va skanerlash",
+    "slides": [
+     {
+      "text": "Ko'p printerlar — **KFQ** (ko'p funksiyali qurilmalar): ular chop etadi, **nusxa ko'chiradi** va **skanerlaydi**. Nusxa — varaqni oynaga yuzi bilan pastga qo'yib, nusxa tugmasini bos.",
+      "emoji": "📠"
+     },
+     {
+      "text": "**Skan** — qog'ozni faylga aylantirish. **PDF** ga saqlagan yaxshi, sifat **200–300 dpi** (o'qish oson, hajmi katta emas). Keyin faylni pochta orqali yuborish mumkin.",
+      "emoji": "🗃️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Skan",
+      "prompt": "Skan nima?",
+      "options": [
+       "Faylga aylantirilgan qog'oz",
+       "Qog'ozga chop",
+       "Nusxa qog'ozdagi nusxa"
+      ],
+      "answer": 0,
+      "explain": "Skan — hujjat tasviri bo'lgan fayl."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "title": "10-dars. PowerPoint: taqdimot tayyorlaymiz",
+ "description": "Slaydlar, maketlar, yaxshi slayd qoidalari, rasmlar va shakllar, rasmiylashtirish",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Slaydlar",
+   "prompt": "Taqdimot slaydlardan iborat.",
+   "answer": true,
+   "explain": "Har bir slayd — bitta «sahifa»."
+  },
+  {
+   "type": "choice",
+   "topic": "Maket",
+   "prompt": "Slayd maketi nima?",
+   "options": [
+    "Slaydda bloklar joylashuvi",
+    "Fayl nomi",
+    "Printer"
+   ],
+   "answer": 0,
+   "explain": "Masalan, «Заголовок и объект»."
+  },
+  {
+   "type": "fill",
+   "topic": "O'lcham",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Slayddagi shrift ___ dan kichik bo'lmasligi kerak.",
+   "answer": [
+    "24"
+   ],
+   "extra": [
+    "10",
+    "12",
+    "8"
+   ],
+   "explain": "Mayda matnni zaldan o'qib bo'lmaydi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Qoidalar",
+   "prompt": "Slaydga dars matnini to'liq joylashtirgan yaxshi.",
+   "answer": false,
+   "explain": "Slayd — kalit so'zlar, konspekt emas."
+  },
+  {
+   "type": "choice",
+   "topic": "Kontrast",
+   "prompt": "Qaysi kombinatsiya yaxshiroq o'qiladi?",
+   "options": [
+    "Och fonda to'q matn",
+    "Oqda sariq",
+    "Oqda och kulrang"
+   ],
+   "answer": 0,
+   "explain": "Kuchli kontrast kerak."
+  },
+  {
+   "type": "choice",
+   "topic": "Qoidalar",
+   "prompt": "Taqdimotda nechta shrift ishlatgan yaxshi?",
+   "options": [
+    "Ikkitadan ko'p emas",
+    "Iloji boricha ko'proq",
+    "O'nta"
+   ],
+   "answer": 0,
+   "explain": "Ko'p shrift — «chalkashlik»."
+  },
+  {
+   "type": "match",
+   "topic": "Yorliqlar",
+   "prompt": "Yorliq va amalni bog'la",
+   "pairs": [
+    [
+     "Вставка",
+     "Rasm, shakl qo'shish"
+    ],
+    [
+     "Конструктор",
+     "Mavzuni tanlash"
+    ],
+    [
+     "Главная",
+     "Slayd yaratish, shrift"
+    ]
+   ],
+   "explain": "Uchta asosiy yorliq."
+  },
+  {
+   "type": "choice",
+   "topic": "Tekislash",
+   "prompt": "Bir nechta shaklni tekis qanday tekislaymiz?",
+   "options": [
+    "Формат → Выровнять",
+    "Ko'z bilan",
+    "Mumkin emas"
+   ],
+   "answer": 0,
+   "explain": "Shakllarni belgilab «Выровнять» ni tanla."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Taqdimot — slaydlardagi matn emas, tinglanayotgan odamga yordam. Bugun qarashga yoqimli slaydlar yasaymiz.",
+  "sections": [
+   {
+    "title": "Slaydlar va maketlar",
+    "slides": [
+     {
+      "text": "Taqdimot **slaydlardan** iborat. Yangi slayd — **Ctrl + M** yoki «Главная» → «Создать слайд». **Maket** — bloklar joylashuvi: «Титульный слайд», «Заголовок и объект», «Два объекта».",
+      "emoji": "🎞️"
+     },
+     {
+      "text": "Chapda — slayd miniatyuralari (tartibni o'zgartirish uchun sudrash mumkin), markazda — slayd, pastda — eslatmalar. Yagona uslubni **«Конструктор»** yorlig'i beradi: barcha slaydlar uchun mavzuni bir marta tanla."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Slaydlar",
+      "prompt": "Yangi slaydni tez qanday qo'shamiz?",
+      "options": [
+       "Ctrl + M",
+       "Ctrl + Z",
+       "Ctrl + W"
+      ],
+      "answer": 0,
+      "explain": "M — yangi slayd."
+     }
+    ]
+   },
+   {
+    "title": "Yaxshi slayd qoidalari",
+    "slides": [
+     {
+      "text": "Besh qoida. 1) Slaydda **bitta fikr**. 2) **6 qatordan** oshmasin. 3) Shrift **24** dan kichik bo'lmasin. 4) Och fonda to'q matn (yoki aksincha) — yaxshi **kontrast**. 5) **Ikki shriftdan** ko'p bo'lmasin.",
+      "emoji": "✅",
+      "quote": true
+     },
+     {
+      "text": "Slayd — konspekt emas. Ekrandan o'qisang, tomoshabinlar ham o'qiydi va tinglamaydi. Kalit so'zlarni yoz, qolganini ovoz bilan ayt."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Qoidalar",
+      "prompt": "Slaydda nechta fikr bo'lishi kerak?",
+      "options": [
+       "Bitta",
+       "Iloji boricha ko'proq",
+       "O'nta"
+      ],
+      "answer": 0,
+      "explain": "Bitta fikr — tushunarli slayd."
+     }
+    ]
+   },
+   {
+    "title": "Rasmlar va shakllar",
+    "slides": [
+     {
+      "text": "Rasm matndan yaxshiroq ishlaydi. **Вставка → «Рисунки»**. Buzmaslik uchun o'lchamni burchakdan o'zgartir. Kichik rasmni butun slaydga cho'zma — xira bo'ladi.",
+      "emoji": "🖼️"
+     },
+     {
+      "text": "**Вставка → «Фигуры»** — strelkalar, ramkalar, bloklar. Narsalarni tekis tekislash uchun: bir nechtasini belgila → «Формат» → **«Выровнять»**. Tekis — professional degani."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Rasmlar",
+      "prompt": "Kichik rasmni butun slaydga cho'zsak, nima bo'ladi?",
+      "options": [
+       "U xira bo'ladi",
+       "Aniqroq bo'ladi",
+       "Hech narsa"
+      ],
+      "answer": 0,
+      "explain": "Sifatli rasmlarni olamiz."
+     }
+    ]
+   }
+  ]
+ }
+}

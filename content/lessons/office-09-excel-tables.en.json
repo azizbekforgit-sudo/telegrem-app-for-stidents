@@ -1,0 +1,189 @@
+{
+ "title": "Lesson 9. Excel: sorting, filtering and printing a table",
+ "description": "Sorting, filtering, freezing a row, printing a table on one page",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Sorting",
+   "prompt": "What does sorting A→Z mean?",
+   "options": [
+    "Alphabetically",
+    "By font size",
+    "By colour"
+   ],
+   "answer": 0,
+   "explain": "From A to Z is alphabetical order."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Sorting",
+   "prompt": "If you sort only one selected column, the data in rows can get mixed up.",
+   "answer": true,
+   "explain": "Click a cell, do not select a column."
+  },
+  {
+   "type": "choice",
+   "topic": "Filter",
+   "prompt": "Which keys turn on the filter?",
+   "options": [
+    "Ctrl + Shift + L",
+    "Ctrl + Alt + F",
+    "Alt + F4",
+    "Ctrl + Q"
+   ],
+   "answer": 0,
+   "explain": "Or the Filter button on the Data tab."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Filter",
+   "prompt": "A filter deletes unwanted rows forever.",
+   "answer": false,
+   "explain": "The rows are only hidden. Remove the filter and everything returns."
+  },
+  {
+   "type": "choice",
+   "topic": "Freezing",
+   "prompt": "Why freeze the top row?",
+   "options": [
+    "So the header stays visible when scrolling",
+    "So you cannot print",
+    "To delete the row"
+   ],
+   "answer": 0,
+   "explain": "View → Freeze Panes."
+  },
+  {
+   "type": "fill",
+   "topic": "Printing",
+   "prompt": "Fill in the blank",
+   "text": "A wide table is best printed in ___ orientation.",
+   "answer": [
+    "landscape"
+   ],
+   "extra": [
+    "portrait",
+    "vertical",
+    "any"
+   ],
+   "explain": "A landscape sheet is wider."
+  },
+  {
+   "type": "choice",
+   "topic": "Printing",
+   "prompt": "What do we check before printing a table?",
+   "options": [
+    "The preview (Ctrl + P)",
+    "The desktop colour",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain": "That shows whether a column has slipped."
+  },
+  {
+   "type": "match",
+   "topic": "Actions",
+   "prompt": "Match the task and the tool",
+   "pairs": [
+    [
+     "Put in alphabetical order",
+     "Sort"
+    ],
+    [
+     "Show only 7 A",
+     "Filter"
+    ],
+    [
+     "Header always visible",
+     "Freeze the row"
+    ]
+   ],
+   "explain": "Three tools for big tables."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today we work with big lists: students, marks, products. You will learn to sort, filter and print tables properly.",
+  "sections": [
+   {
+    "title": "Sorting",
+    "slides": [
+     {
+      "text": "**Sorting** puts rows in order: alphabetically or ascending. Click any cell in the right column → Data → the **A→Z** (or Z→A) button.",
+      "emoji": "🔤"
+     },
+     {
+      "text": "Important: **do not select a single column**, otherwise it will \"run away\" from its rows and surnames will get mixed up with marks! Just click a cell: Excel picks the whole table itself.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Sorting",
+      "prompt": "How do you sort a table safely?",
+      "options": [
+       "Click a cell in the table and press A→Z",
+       "Select one column",
+       "Delete the header"
+      ],
+      "answer": 0,
+      "explain": "That keeps the rows intact."
+     }
+    ]
+   },
+   {
+    "title": "Filter and freeze",
+    "slides": [
+     {
+      "text": "A **filter** shows only the rows you need: for example only grade 7 A. Select the header → Data → **Filter** (Ctrl + Shift + L). Arrows appear: pick a value. Data is not deleted, only hidden.",
+      "emoji": "🔍"
+     },
+     {
+      "text": "A long table and the header scrolled away? View → **Freeze Panes → Freeze Top Row**. Now the header is always visible when you scroll.",
+      "emoji": "📌"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Filter",
+      "prompt": "What does a filter do?",
+      "options": [
+       "Hides unwanted rows",
+       "Deletes them forever",
+       "Prints the table"
+      ],
+      "answer": 0,
+      "explain": "The data stays, it is just not visible."
+     }
+    ]
+   },
+   {
+    "title": "Printing a table",
+    "slides": [
+     {
+      "text": "Tables are often printed carelessly: a column slips onto a second page. The fix: Page Layout → **Orientation: Landscape**, and in Print → **Fit All Columns on One Page**.",
+      "emoji": "🖨️"
+     },
+     {
+      "text": "If the table is long, repeat the header on every page: Page Layout → Print Titles → Rows to repeat at top. Always check the **preview (Ctrl + P)** first."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Printing",
+      "prompt": "A wide table does not fit on the sheet. What do you do?",
+      "options": [
+       "Landscape and fit the columns on one page",
+       "Print as it is",
+       "Delete columns"
+      ],
+      "answer": 0,
+      "explain": "That way nothing gets cut off."
+     }
+    ]
+   }
+  ]
+ }
+}

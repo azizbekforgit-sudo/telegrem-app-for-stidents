@@ -1,0 +1,184 @@
+{
+ "title": "Lesson 3. Word: typing and formatting text",
+ "description": "The Word window, typing, selecting, fonts, paragraphs, lists, saving",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Typing",
+   "prompt": "When should you press Enter?",
+   "options": [
+    "At the end of a paragraph",
+    "At the end of every line",
+    "After every word"
+   ],
+   "answer": 0,
+   "explain": "Word wraps long lines itself."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Typing",
+   "prompt": "One space between words is enough.",
+   "answer": true,
+   "explain": "Extra spaces spoil the look of a document."
+  },
+  {
+   "type": "match",
+   "topic": "Font",
+   "prompt": "Match the keys and the formatting",
+   "pairs": [
+    [
+     "Ctrl + B",
+     "Bold"
+    ],
+    [
+     "Ctrl + I",
+     "Italic"
+    ],
+    [
+     "Ctrl + U",
+     "Underline"
+    ]
+   ],
+   "explain": "B, I, U are the first letters of the English words."
+  },
+  {
+   "type": "choice",
+   "topic": "Selecting",
+   "prompt": "How do you select a whole paragraph?",
+   "options": [
+    "Triple-click",
+    "Double-click",
+    "Right-click"
+   ],
+   "answer": 0,
+   "explain": "A double-click selects a word, a triple-click a paragraph."
+  },
+  {
+   "type": "fill",
+   "topic": "Font",
+   "prompt": "Fill in the blank",
+   "text": "Official documents usually use font size ___",
+   "answer": [
+    "14"
+   ],
+   "extra": [
+    "8",
+    "20",
+    "36"
+   ],
+   "explain": "Times New Roman, 14 is the usual standard."
+  },
+  {
+   "type": "choice",
+   "topic": "Paragraph",
+   "prompt": "How is the main text of a document usually aligned?",
+   "options": [
+    "Justified",
+    "Centred",
+    "Right"
+   ],
+   "answer": 0,
+   "explain": "Even edges on both sides look neat."
+  },
+  {
+   "type": "choice",
+   "topic": "Saving",
+   "prompt": "What extension does a Word document have?",
+   "options": [
+    ".docx",
+    ".xlsx",
+    ".pdf",
+    ".pptx"
+   ],
+   "answer": 0,
+   "explain": ".docx is a Word document."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Paragraph",
+   "prompt": "Aligning text with spaces is a good idea.",
+   "answer": false,
+   "explain": "Spaces drift apart when printing. Use the buttons."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Word is the main tool for letters, plans, orders and certificates. Today you will learn to type and format text quickly and neatly.",
+  "sections": [
+   {
+    "title": "Typing text",
+    "slides": [
+     {
+      "text": "At the top is the **ribbon** with tabs: Home, Insert, Layout. Almost everything for text is on the **Home** tab.",
+      "emoji": "📝"
+     },
+     {
+      "text": "Three typing rules. 1) **Enter** only at the end of a paragraph, not at the end of every line. 2) **One space** between words. 3) A period or comma goes right after the word, the space comes after it.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Typing",
+      "prompt": "You must press Enter at the end of every line.",
+      "answer": false,
+      "explain": "Word wraps lines itself. Enter is only for a new paragraph."
+     }
+    ]
+   },
+   {
+    "title": "Selecting and fonts",
+    "slides": [
+     {
+      "text": "To change text you **select** it first. A word: double-click. A line: click to the left of it. A paragraph: triple-click. Everything: **Ctrl + A**.",
+      "emoji": "🖱️"
+     },
+     {
+      "text": "**Ctrl + B** is bold, **Ctrl + I** is italic, **Ctrl + U** is underline. Official documents usually use **Times New Roman**, size **14**.",
+      "emoji": "🔤"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Font",
+      "prompt": "How do you make selected text bold?",
+      "options": [
+       "Ctrl + B",
+       "Ctrl + I",
+       "Ctrl + U"
+      ],
+      "answer": 0,
+      "explain": "B stands for Bold."
+     }
+    ]
+   },
+   {
+    "title": "Paragraph, list, saving",
+    "slides": [
+     {
+      "text": "Alignment: left, centre, right and **justified** (for documents). Never align with spaces! Use the buttons on the Home tab.",
+      "emoji": "📐"
+     },
+     {
+      "text": "**Lists:** the Bullets (dots) and Numbering (1, 2, 3) buttons. **Saving:** Ctrl + S, choose a folder and a name. The file gets the **.docx** extension."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Paragraph",
+      "prompt": "What should you use to align text in a document?",
+      "options": [
+       "The alignment buttons",
+       "Spaces",
+       "Enter"
+      ],
+      "answer": 0,
+      "explain": "Spaces shift when printing, buttons do not."
+     }
+    ]
+   }
+  ]
+ }
+}

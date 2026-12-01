@@ -1,0 +1,184 @@
+{
+ "title": "Lesson 4. Word: a polished document",
+ "description": "Headings, margins, first-line indent, page numbers, tables and pictures",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Styles",
+   "prompt": "What do we get if headings use styles?",
+   "options": [
+    "An automatic table of contents and navigation",
+    "Nothing special",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "Word builds the contents from heading styles."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Styles",
+   "prompt": "Making a heading bold and big by hand is the same as a style for Word.",
+   "answer": false,
+   "explain": "Without a style Word does not know it is a heading."
+  },
+  {
+   "type": "fill",
+   "topic": "Margins",
+   "prompt": "Fill in the blank",
+   "text": "The left margin in an official document is usually ___ cm.",
+   "answer": [
+    "3"
+   ],
+   "extra": [
+    "1",
+    "5",
+    "10"
+   ],
+   "explain": "It is wider on the left to leave room for binding."
+  },
+  {
+   "type": "choice",
+   "topic": "Indent",
+   "prompt": "How do you make a first-line indent?",
+   "options": [
+    "Through the Paragraph settings",
+    "With spaces",
+    "With the Delete key"
+   ],
+   "answer": 0,
+   "explain": "Paragraph → First line → Indent 1.25 cm."
+  },
+  {
+   "type": "choice",
+   "topic": "Pages",
+   "prompt": "Where do you insert page numbers?",
+   "options": [
+    "Insert → Page Number",
+    "File → Print",
+    "Home → Font"
+   ],
+   "answer": 0,
+   "explain": "The Insert tab."
+  },
+  {
+   "type": "choice",
+   "topic": "Table",
+   "prompt": "Which key moves to the next table cell?",
+   "options": [
+    "Tab",
+    "Esc",
+    "Caps Lock",
+    "Alt"
+   ],
+   "answer": 0,
+   "explain": "Tab moves forward through the cells."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Picture",
+   "prompt": "It is best to resize a picture by a corner handle so it is not distorted.",
+   "answer": true,
+   "explain": "A corner handle keeps the proportions."
+  },
+  {
+   "type": "choice",
+   "topic": "Picture",
+   "prompt": "The picture jumps around the page. What do you choose?",
+   "options": [
+    "Wrap Text → In Line with Text",
+    "Delete the picture",
+    "Close Word"
+   ],
+   "answer": 0,
+   "explain": "Then the picture behaves like a normal letter."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today we build a document you would be happy to show your boss: headings, margins, page numbers, tables and pictures.",
+  "sections": [
+   {
+    "title": "Headings and styles",
+    "slides": [
+     {
+      "text": "Headings are not made by hand (bold and big). Select the line and pick the **Heading 1** style on Home; a subheading is **Heading 2**.",
+      "emoji": "🔠"
+     },
+     {
+      "text": "Why styles? Word builds the **table of contents** itself (References → Table of Contents) and shows the structure in the Navigation pane.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Styles",
+      "prompt": "What is the right way to make a heading?",
+      "options": [
+       "Apply the Heading 1 style",
+       "Enlarge the font by hand",
+       "Type in capitals"
+      ],
+      "answer": 0,
+      "explain": "A style gives you a table of contents and navigation."
+     }
+    ]
+   },
+   {
+    "title": "Margins, indent, page numbers",
+    "slides": [
+     {
+      "text": "**Margins** are the empty space at the edges of the page. Layout tab → Margins. Documents usually have 3 cm on the left, 1.5 cm on the right, 2 cm top and bottom.",
+      "emoji": "📏"
+     },
+     {
+      "text": "The **first-line indent**: Paragraph → Special → First line, 1.25 cm. Do not press Tab or spaces!"
+     },
+     {
+      "text": "**Page numbers:** Insert → Page Number. A must for long documents."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Margins",
+      "prompt": "Where do you set the page margins?",
+      "options": [
+       "Layout → Margins",
+       "Insert → Table",
+       "File → Close"
+      ],
+      "answer": 0,
+      "explain": "The Layout tab, Margins button."
+     }
+    ]
+   },
+   {
+    "title": "Tables and pictures",
+    "slides": [
+     {
+      "text": "**Table:** Insert → Table → pick the number of columns and rows. **Tab** jumps to the next cell. Need another row? Press Tab in the last cell.",
+      "emoji": "▦"
+     },
+     {
+      "text": "**Picture:** Insert → Pictures. To resize without distortion drag a **corner** handle (not a side one). If the picture jumps around, choose Wrap Text → In Line with Text.",
+      "emoji": "🖼️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Table",
+      "prompt": "How do you quickly add a row at the end of a table?",
+      "options": [
+       "Tab in the last cell",
+       "Ctrl + Z",
+       "Delete"
+      ],
+      "answer": 0,
+      "explain": "Tab in the last cell creates a new row."
+     }
+    ]
+   }
+  ]
+ }
+}

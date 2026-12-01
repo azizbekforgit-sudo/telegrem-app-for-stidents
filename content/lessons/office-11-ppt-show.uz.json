@@ -1,0 +1,191 @@
+{
+ "title": "11-dars. PowerPoint: ko'rsatish va chiqish",
+ "description": "Namoyishni boshlash, o'tishlar va animatsiya, ma'ruzachi eslatmalari, PDF va chop etish",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Namoyish",
+   "prompt": "Namoyishni joriy slayddan qanday boshlaymiz?",
+   "options": [
+    "Shift + F5",
+    "F5",
+    "Ctrl + P",
+    "F2"
+   ],
+   "answer": 0,
+   "explain": "F5 — boshidan, Shift + F5 — joriydan."
+  },
+  {
+   "type": "choice",
+   "topic": "Namoyish",
+   "prompt": "Qaysi tugma namoyishdan chiqaradi?",
+   "options": [
+    "Esc",
+    "Enter",
+    "Tab",
+    "Delete"
+   ],
+   "answer": 0,
+   "explain": "Esc — chiqish."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Namoyish",
+   "prompt": "Namoyish paytida B ni bosish ekranni qora qiladi.",
+   "answer": true,
+   "explain": "Senga qarashlari kerak bo'lganda qulay."
+  },
+  {
+   "type": "match",
+   "topic": "Yorliqlar",
+   "prompt": "Yorliq va amalni bog'la",
+   "pairs": [
+    [
+     "Переходы",
+     "Slaydlar almashishi"
+    ],
+    [
+     "Анимация",
+     "Narsalar paydo bo'lishi"
+    ],
+    [
+     "Показ слайдов",
+     "Namoyishni boshlash"
+    ]
+   ],
+   "explain": "O'tish va animatsiyani adashtirma."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Effektlar",
+   "prompt": "Effektlar qancha ko'p bo'lsa, taqdimot shuncha yaxshi.",
+   "answer": false,
+   "explain": "Effektlar — tuz kabi: ozgina."
+  },
+  {
+   "type": "fill",
+   "topic": "Eslatmalar",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Chiqish uchun o'z so'zlarni ma'ruzachi ___ ga yozishadi.",
+   "answer": [
+    "eslatmalar"
+   ],
+   "extra": [
+    "slaydlar",
+    "shriftlar",
+    "chegaralar"
+   ],
+   "explain": "Eslatmalar faqat senga ko'rinadi."
+  },
+  {
+   "type": "choice",
+   "topic": "PDF",
+   "prompt": "Taqdimotni PDF ga qanday saqlaymiz?",
+   "options": [
+    "Файл → Экспорт → Создать PDF",
+    "Файл → Закрыть",
+    "Вставка → Таблица"
+   ],
+   "answer": 0,
+   "explain": "«Сохранить как → PDF» ham mumkin."
+  },
+  {
+   "type": "choice",
+   "topic": "Chop etish",
+   "prompt": "Tarqatma materialni qog'ozni tejab qanday chop etamiz?",
+   "options": [
+    "Sahifada 6 ta slayd",
+    "Varaqda 1 ta slayd",
+    "Ikki marta chop etish"
+   ],
+   "answer": 0,
+   "explain": "Shunda varaqlar 6 marta kam."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Yaxshi taqdimot — bu ishonchli ko'rsatish ham. Bugun namoyishni boshlash, effektlarga chalg'imaslik va natijani saqlashni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Namoyishni boshlash",
+    "slides": [
+     {
+      "text": "**F5** — birinchi slayddan namoyish. **Shift + F5** — joriy slayddan. **Esc** — chiqish. Strelkalar, probel yoki Enter bilan varaqla.",
+      "emoji": "▶️"
+     },
+     {
+      "text": "Chiqish uchun maslahat: klaviaturada **B** ni bos, ekran qora bo'ladi — tomoshabinlar slaydga emas, senga qaraydi. Yana bossang — slayd qaytadi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Namoyish",
+      "prompt": "Namoyishni eng boshidan qanday boshlaymiz?",
+      "options": [
+       "F5",
+       "Shift + F5",
+       "Esc"
+      ],
+      "answer": 0,
+      "explain": "Shift + F5 joriy slayddan boshlaydi."
+     }
+    ]
+   },
+   {
+    "title": "O'tishlar va animatsiya",
+    "slides": [
+     {
+      "text": "**O'tish** — bir slayd boshqasiga qanday almashishi («Переходы» yorlig'i). **Animatsiya** — slaydda narsa qanday paydo bo'lishi («Анимация» yorlig'i).",
+      "emoji": "✨"
+     },
+     {
+      "text": "Oltin qoida: effektlar — **tuz** kabi. Ozgina yaxshilaydi, ko'p bo'lsa buzadi. Barcha slaydlar uchun bitta sokin o'tishni («Выцветание») tanla, aylanma va uchma.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Animatsiya",
+      "prompt": "Nechta effekt ishlatgan yaxshi?",
+      "options": [
+       "Kam va sokin",
+       "Iloji boricha ko'p",
+       "Har slaydda har xil"
+      ],
+      "answer": 0,
+      "explain": "Effektlar asosiydan chalg'itmasligi kerak."
+     }
+    ]
+   },
+   {
+    "title": "Eslatmalar, PDF, chop etish",
+    "slides": [
+     {
+      "text": "**Eslatmalar** — slayd ostidagi maydon. Nima demoqchi bo'lsang shunga yoz. Tomoshabinlar eslatmalarni ko'rmaydi, sen esa ma'ruzachi rejimida ko'rasan. Shunda slaydlar toza qoladi.",
+      "emoji": "🗒️"
+     },
+     {
+      "text": "PDF sifatida saqlash: **Файл → Экспорт → Создать PDF**. Tarqatma chop etish: **Файл → Печать → «Слайды 6 на странице»** — qog'oz tejaladi. Tuzatish uchun asl .pptx ni qoldir.",
+      "emoji": "📥"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Eslatmalar",
+      "prompt": "Ma'ruzachi eslatmalarini kim ko'radi?",
+      "options": [
+       "Faqat ma'ruzachi",
+       "Barcha tomoshabinlar",
+       "Hech kim"
+      ],
+      "answer": 0,
+      "explain": "Ma'ruzachi rejimida."
+     }
+    ]
+   }
+  ]
+ }
+}

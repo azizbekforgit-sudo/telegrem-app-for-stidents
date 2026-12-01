@@ -1,0 +1,189 @@
+{
+ "title": "Lesson 6. Printer and scanner: connect and do not panic",
+ "description": "Connecting a printer, the print queue, a stuck job, copying and scanning",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Connecting",
+   "prompt": "How can a printer be connected?",
+   "options": [
+    "By USB cable or Wi-Fi",
+    "Only by radio",
+    "It cannot be connected"
+   ],
+   "answer": 0,
+   "explain": "The two main ways: a wire or Wi-Fi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Causes",
+   "prompt": "If the printer does not print, first check power, paper and ink.",
+   "answer": true,
+   "explain": "The cause is usually simple."
+  },
+  {
+   "type": "choice",
+   "topic": "Queue",
+   "prompt": "What happens if you press Print several times in a row?",
+   "options": [
+    "Several copies will print",
+    "Printing will speed up",
+    "The printer breaks at once"
+   ],
+   "answer": 0,
+   "explain": "Every press is a new job."
+  },
+  {
+   "type": "choice",
+   "topic": "Queue",
+   "prompt": "What does the printer status \"Offline\" mean?",
+   "options": [
+    "The computer cannot see the printer",
+    "The printer is printing very fast",
+    "Paper has run out forever"
+   ],
+   "answer": 0,
+   "explain": "Check the cable, Wi-Fi and power."
+  },
+  {
+   "type": "match",
+   "topic": "MFP",
+   "prompt": "Match the function and the action",
+   "pairs": [
+    [
+     "Print",
+     "File → paper"
+    ],
+    [
+     "Copy",
+     "Paper → paper"
+    ],
+    [
+     "Scan",
+     "Paper → file"
+    ]
+   ],
+   "explain": "An MFP does all three."
+  },
+  {
+   "type": "choice",
+   "topic": "Scan",
+   "prompt": "In which format is it best to save a document scan?",
+   "options": [
+    "PDF",
+    "EXE",
+    "MP3",
+    "ZIP"
+   ],
+   "answer": 0,
+   "explain": "PDF is easy to send and read."
+  },
+  {
+   "type": "fill",
+   "topic": "Scan",
+   "prompt": "Fill in the blank",
+   "text": "A good scan quality for documents is ___ dpi.",
+   "answer": [
+    "300"
+   ],
+   "extra": [
+    "30",
+    "3000",
+    "10"
+   ],
+   "explain": "200–300 dpi: readable and the file is small."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Copy",
+   "prompt": "When copying, the sheet goes on the glass face down.",
+   "answer": true,
+   "explain": "The scanner looks from below."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! The printer always \"does not print\" exactly when the document is urgent. Today you will learn to solve such problems yourself.",
+  "sections": [
+   {
+    "title": "Connecting and choosing a printer",
+    "slides": [
+     {
+      "text": "A printer connects by **USB cable** or **Wi-Fi**. Windows usually finds it itself: Settings → Bluetooth & devices → Printers & scanners.",
+      "emoji": "🔌"
+     },
+     {
+      "text": "Before hunting complicated causes, check the simple things: is the printer **on**, is there **paper**, is an error light blinking, is there enough **ink or toner**. In 8 cases out of 10 that is the cause.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Connecting",
+      "prompt": "The printer is not printing. What do you check first?",
+      "options": [
+       "Whether it is on and has paper",
+       "Reinstall Windows",
+       "Buy a new printer"
+      ],
+      "answer": 0,
+      "explain": "Simple things first: power, paper, ink."
+     }
+    ]
+   },
+   {
+    "title": "The print queue",
+    "slides": [
+     {
+      "text": "Sent to print but nothing comes out? Do not press Print again: you will get 5 copies! Open the **print queue**: the printer icon near the clock, or Printers & scanners → your printer → Open queue.",
+      "emoji": "📋"
+     },
+     {
+      "text": "The queue shows every job. For a stuck job: right-click → **Cancel**. If the printer says **Offline**, check the cable or Wi-Fi and switch it on again."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Queue",
+      "prompt": "A document is stuck and not printing. What do you do?",
+      "options": [
+       "Open the queue and cancel the job",
+       "Press Print 10 times",
+       "Switch off the lights"
+      ],
+      "answer": 0,
+      "explain": "The queue shows the jam and lets you clear it."
+     }
+    ]
+   },
+   {
+    "title": "Copying and scanning",
+    "slides": [
+     {
+      "text": "Many printers are **MFPs** (multifunction devices): they print, **copy** and **scan**. To copy, place the sheet face down on the glass and press the copy button.",
+      "emoji": "📠"
+     },
+     {
+      "text": "A **scan** turns paper into a file. Save it as **PDF** at **200–300 dpi** (readable and not too big). Then you can send the file by email.",
+      "emoji": "🗃️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Scan",
+      "prompt": "What is a scan?",
+      "options": [
+       "Paper turned into a file",
+       "Printing on paper",
+       "A carbon copy"
+      ],
+      "answer": 0,
+      "explain": "A scan is a file with an image of the document."
+     }
+    ]
+   }
+  ]
+ }
+}

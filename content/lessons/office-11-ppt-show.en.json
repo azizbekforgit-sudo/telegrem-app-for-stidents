@@ -1,0 +1,191 @@
+{
+ "title": "Lesson 11. PowerPoint: showing and presenting",
+ "description": "Starting the show, transitions and animation, speaker notes, PDF and printing",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Show",
+   "prompt": "How do you start the show from the current slide?",
+   "options": [
+    "Shift + F5",
+    "F5",
+    "Ctrl + P",
+    "F2"
+   ],
+   "answer": 0,
+   "explain": "F5 is from the start, Shift + F5 from the current one."
+  },
+  {
+   "type": "choice",
+   "topic": "Show",
+   "prompt": "Which key exits the show?",
+   "options": [
+    "Esc",
+    "Enter",
+    "Tab",
+    "Delete"
+   ],
+   "answer": 0,
+   "explain": "Esc exits."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Show",
+   "prompt": "Pressing B during the show makes the screen black.",
+   "answer": true,
+   "explain": "Handy when you want people to look at you."
+  },
+  {
+   "type": "match",
+   "topic": "Tabs",
+   "prompt": "Match the tab and the action",
+   "pairs": [
+    [
+     "Transitions",
+     "Slide changes"
+    ],
+    [
+     "Animations",
+     "How objects appear"
+    ],
+    [
+     "Slide Show",
+     "Starting the show"
+    ]
+   ],
+   "explain": "Do not mix up a transition and an animation."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Effects",
+   "prompt": "The more effects, the better the presentation.",
+   "answer": false,
+   "explain": "Effects are like salt: just a little."
+  },
+  {
+   "type": "fill",
+   "topic": "Notes",
+   "prompt": "Fill in the blank",
+   "text": "Your words for the talk go into the speaker ___.",
+   "answer": [
+    "notes"
+   ],
+   "extra": [
+    "slides",
+    "fonts",
+    "borders"
+   ],
+   "explain": "Notes are visible only to you."
+  },
+  {
+   "type": "choice",
+   "topic": "PDF",
+   "prompt": "How do you save a presentation as PDF?",
+   "options": [
+    "File → Export → Create PDF",
+    "File → Close",
+    "Insert → Table"
+   ],
+   "answer": 0,
+   "explain": "Save As → PDF also works."
+  },
+  {
+   "type": "choice",
+   "topic": "Printing",
+   "prompt": "How do you print handouts and save paper?",
+   "options": [
+    "6 slides per page",
+    "1 slide per sheet",
+    "Print twice"
+   ],
+   "answer": 0,
+   "explain": "That needs six times fewer sheets."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! A good presentation also needs a confident show. Today you will learn to start the show, not get carried away by effects, and save the result.",
+  "sections": [
+   {
+    "title": "Starting the show",
+    "slides": [
+     {
+      "text": "**F5** starts the show from the first slide. **Shift + F5** starts from the current slide. **Esc** exits. Move on with the arrows, Space or Enter.",
+      "emoji": "▶️"
+     },
+     {
+      "text": "A presenting tip: press **B** and the screen goes black, so the audience looks at you, not the slide. Press it again and the slide returns.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Show",
+      "prompt": "How do you start the show from the beginning?",
+      "options": [
+       "F5",
+       "Shift + F5",
+       "Esc"
+      ],
+      "answer": 0,
+      "explain": "Shift + F5 starts from the current slide."
+     }
+    ]
+   },
+   {
+    "title": "Transitions and animation",
+    "slides": [
+     {
+      "text": "A **transition** is how one slide changes to the next (the Transitions tab). An **animation** is how an object appears on a slide (the Animations tab).",
+      "emoji": "✨"
+     },
+     {
+      "text": "Golden rule: effects are like **salt**. A little improves it, too much ruins it. Pick one calm transition (Fade) for all slides and avoid spinning and flying.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Animation",
+      "prompt": "How many effects should you use?",
+      "options": [
+       "Few and calm",
+       "As many as possible",
+       "Different ones on every slide"
+      ],
+      "answer": 0,
+      "explain": "Effects must not distract from the main point."
+     }
+    ]
+   },
+   {
+    "title": "Notes, PDF, printing",
+    "slides": [
+     {
+      "text": "**Notes** are the area under the slide. Write there what you want to say. The audience does not see them, you see them in presenter view. That keeps the slides clean.",
+      "emoji": "🗒️"
+     },
+     {
+      "text": "Save as PDF: **File → Export → Create PDF**. Print handouts: **File → Print → \"6 slides per page\"** to save paper. Keep the original .pptx for edits.",
+      "emoji": "📥"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Notes",
+      "prompt": "Who sees the speaker notes?",
+      "options": [
+       "Only the speaker",
+       "The whole audience",
+       "Nobody"
+      ],
+      "answer": 0,
+      "explain": "In presenter view."
+     }
+    ]
+   }
+  ]
+ }
+}

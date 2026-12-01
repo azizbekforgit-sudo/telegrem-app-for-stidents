@@ -1,0 +1,191 @@
+{
+ "title": "Lesson 5. Printing from Word and saving as PDF",
+ "description": "Checking, preview, print settings, pages, PDF",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Printing",
+   "prompt": "Which keys open the print window?",
+   "options": [
+    "Ctrl + P",
+    "Ctrl + S",
+    "Ctrl + F",
+    "Ctrl + O"
+   ],
+   "answer": 0,
+   "explain": "P stands for Print."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Checking",
+   "prompt": "A red wavy line in Word means a possible spelling mistake.",
+   "answer": true,
+   "explain": "Red is spelling, blue is grammar."
+  },
+  {
+   "type": "choice",
+   "topic": "Pages",
+   "prompt": "What does \"2-4\" mean in the Pages field?",
+   "options": [
+    "Pages 2 to 4",
+    "Only pages 2 and 4",
+    "Two copies of page 4"
+   ],
+   "answer": 0,
+   "explain": "A hyphen means a range."
+  },
+  {
+   "type": "match",
+   "topic": "Settings",
+   "prompt": "Match the setting and its meaning",
+   "pairs": [
+    [
+     "Copies",
+     "How many sets"
+    ],
+    [
+     "Orientation",
+     "Portrait or landscape"
+    ],
+    [
+     "Pages",
+     "Which sheets to print"
+    ]
+   ],
+   "explain": "The three main print settings."
+  },
+  {
+   "type": "choice",
+   "topic": "Saving",
+   "prompt": "How do you save paper when printing a draft?",
+   "options": [
+    "Double-sided, 2 pages per sheet",
+    "Print three copies",
+    "Print everything"
+   ],
+   "answer": 0,
+   "explain": "A draft does not need to look perfect."
+  },
+  {
+   "type": "fill",
+   "topic": "PDF",
+   "prompt": "Fill in the blank",
+   "text": "To save a document as PDF: File → ___ As → PDF.",
+   "answer": [
+    "Save"
+   ],
+   "extra": [
+    "Open",
+    "Close",
+    "New"
+   ],
+   "explain": "File → Save As."
+  },
+  {
+   "type": "truefalse",
+   "topic": "PDF",
+   "prompt": "It is best to keep the original .docx so you can fix the text later.",
+   "answer": true,
+   "explain": "A PDF is hard to edit, a .docx is easy."
+  },
+  {
+   "type": "choice",
+   "topic": "Printing",
+   "prompt": "What is the print preview for?",
+   "options": [
+    "To see how the document lands on the sheet",
+    "To email the document",
+    "To delete the file"
+   ],
+   "answer": 0,
+   "explain": "Fix before printing, not after."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Printing a document is more than pressing a button. Today you will learn to print without wasting paper and to save a document as PDF.",
+  "sections": [
+   {
+    "title": "Checking and preview",
+    "slides": [
+     {
+      "text": "Before printing, check for mistakes: a red wavy line is spelling, a blue one is grammar. Press **F7** and Word walks through every mistake.",
+      "emoji": "🔎"
+     },
+     {
+      "text": "Then press **Ctrl + P**: a **preview** opens on the right showing how the document will land on paper. If something has shifted, fix it now rather than waste a sheet.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Preview",
+      "prompt": "Why look at the preview before printing?",
+      "options": [
+       "To avoid wasting paper",
+       "The law requires it",
+       "No reason"
+      ],
+      "answer": 0,
+      "explain": "You see how the document lands on the sheet."
+     }
+    ]
+   },
+   {
+    "title": "Print settings",
+    "slides": [
+     {
+      "text": "In the print window: **Printer** (pick the right one), **Copies**, **Pages** (for example \"1-3\" or \"1,3,5\"), **Orientation** (portrait or landscape).",
+      "emoji": "⚙️"
+     },
+     {
+      "text": "Save paper: **double-sided printing** and \"**2 pages per sheet**\" for drafts. For a final document use ordinary single-sided.",
+      "emoji": "🌳"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Pages",
+      "prompt": "How do you print only pages 1, 3 and 5?",
+      "options": [
+       "1,3,5",
+       "1-5",
+       "135",
+       "1+3+5"
+      ],
+      "answer": 0,
+      "explain": "Commas mean separate pages, a hyphen means a range."
+     }
+    ]
+   },
+   {
+    "title": "Saving as PDF",
+    "slides": [
+     {
+      "text": "**PDF** is a document where nothing \"shifts\" on another computer or phone. It is convenient to send and print, but awkward to edit.",
+      "emoji": "📄"
+     },
+     {
+      "text": "How: **File → Save As → File type: PDF**. Or choose the **Microsoft Print to PDF** printer in the print window. Keep the original .docx separately so you can edit it later.",
+      "emoji": "💡"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "PDF",
+      "prompt": "Why send a document as PDF?",
+      "options": [
+       "The layout will not change for the recipient",
+       "PDF is easier to edit",
+       "PDF is heavier"
+      ],
+      "answer": 0,
+      "explain": "A PDF looks the same everywhere."
+     }
+    ]
+   }
+  ]
+ }
+}

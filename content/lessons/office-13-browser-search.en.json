@@ -1,0 +1,191 @@
+{
+ "title": "Lesson 13. The browser and smart searching",
+ "description": "Tabs and bookmarks, quick searching, checking websites, downloading files",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Tabs",
+   "prompt": "How do you open a new tab?",
+   "options": [
+    "Ctrl + T",
+    "Ctrl + W",
+    "Ctrl + P",
+    "Alt + F4"
+   ],
+   "answer": 0,
+   "explain": "T stands for Tab."
+  },
+  {
+   "type": "choice",
+   "topic": "Bookmarks",
+   "prompt": "How do you add a site to bookmarks?",
+   "options": [
+    "Ctrl + D",
+    "Ctrl + B",
+    "Ctrl + Q",
+    "Ctrl + Z"
+   ],
+   "answer": 0,
+   "explain": "Ctrl + D bookmarks the page."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Search",
+   "prompt": "In search it is better to type keywords, not long questions.",
+   "answer": true,
+   "explain": "The results are more accurate that way."
+  },
+  {
+   "type": "fill",
+   "topic": "Search",
+   "prompt": "Fill in the blank",
+   "text": "An exact phrase in a query is put in ___.",
+   "answer": [
+    "quotes"
+   ],
+   "extra": [
+    "brackets",
+    "dots",
+    "numbers"
+   ],
+   "explain": "\"Like this\" searches exactly that phrase."
+  },
+  {
+   "type": "match",
+   "topic": "Signs",
+   "prompt": "Match the trick and the result",
+   "pairs": [
+    [
+     "\"фраза\"",
+     "Exact phrase"
+    ],
+    [
+     "filetype:pdf",
+     "Only PDFs"
+    ],
+    [
+     "Ctrl + D",
+     "Bookmark"
+    ]
+   ],
+   "explain": "Three useful tricks."
+  },
+  {
+   "type": "choice",
+   "topic": "Trust",
+   "prompt": "What suggests that a site is trustworthy?",
+   "options": [
+    "https and a padlock icon",
+    "Screaming \"YOU WON\" ads",
+    "Strange typos in the address"
+   ],
+   "answer": 0,
+   "explain": "A padlock and https are the minimum of safety."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Downloads",
+   "prompt": "It is safe to run .exe files from unknown sources.",
+   "answer": false,
+   "explain": "They are programs and may contain viruses."
+  },
+  {
+   "type": "choice",
+   "topic": "Downloads",
+   "prompt": "What is it useful to do with a file from Downloads?",
+   "options": [
+    "Move it into your own folder",
+    "Leave it forever",
+    "Rename it \"asd\""
+   ],
+   "answer": 0,
+   "explain": "Otherwise it all gets lost in Downloads."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Finding what you need online in a minute is a real skill. Today you will learn to search, save and avoid bad sites.",
+  "sections": [
+   {
+    "title": "Tabs and bookmarks",
+    "slides": [
+     {
+      "text": "**Ctrl + T** opens a new tab, **Ctrl + W** closes it, **Ctrl + Shift + T** brings back an accidentally closed one. **Ctrl + Tab** moves between tabs.",
+      "emoji": "🗂️"
+     },
+     {
+      "text": "Found a site you need? Press **Ctrl + D** and it is saved in **bookmarks**. It is handy to keep them on the bar under the address field: the school portal, email, a favourite service.",
+      "emoji": "⭐"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Tabs",
+      "prompt": "How do you bring back an accidentally closed tab?",
+      "options": [
+       "Ctrl + Shift + T",
+       "Ctrl + T",
+       "Ctrl + W"
+      ],
+      "answer": 0,
+      "explain": "A magic combination for everyone."
+     }
+    ]
+   },
+   {
+    "title": "Searching smartly",
+    "slides": [
+     {
+      "text": "Type **keywords** in the search, not whole questions: not \"how do I make a nice table in Excel\" but \"Excel table formatting\". Need an exact phrase? Put it in **\"quotes\"**.",
+      "emoji": "🔎"
+     },
+     {
+      "text": "Life hack: add **filetype:pdf** to a query and only PDFs are found. For example: \"certificate sample filetype:pdf\". Want pictures? Use the Images tab; video, the Video tab.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Search",
+      "prompt": "How do you find PDF files specifically?",
+      "options": [
+       "Add filetype:pdf",
+       "Type in capitals",
+       "Add nothing"
+      ],
+      "answer": 0,
+      "explain": "filetype:pdf keeps only PDFs."
+     }
+    ]
+   },
+   {
+    "title": "Downloading and trust",
+    "slides": [
+     {
+      "text": "Downloaded files land in the **Downloads** folder (Win + E → Downloads). Move the ones you need into your own folders or you will lose them. Do not run **.exe** files from unknown sources: they are programs and may contain a virus.",
+      "emoji": "⬇️"
+     },
+     {
+      "text": "How do you know whether a site can be trusted? Look: the address starts with **https** and has a padlock, no screaming ads like \"YOU WON!\", and the address has no strange typos (**gooogle**, **sberbаnk**).",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Downloads",
+      "prompt": "Where do downloaded files go by default?",
+      "options": [
+       "The Downloads folder",
+       "The desktop",
+       "The Recycle Bin"
+      ],
+      "answer": 0,
+      "explain": "Win + E → Downloads."
+     }
+    ]
+   }
+  ]
+ }
+}

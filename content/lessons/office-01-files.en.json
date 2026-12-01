@@ -1,0 +1,196 @@
+{
+ "title": "Lesson 1. Files and folders: keeping your computer tidy",
+ "description": "What files and folders are, extensions, copying, moving, searching",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "File and folder",
+   "prompt": "Which of these is a file?",
+   "options": [
+    "The presentation \"Lesson 1\"",
+    "The folder \"School\"",
+    "The desktop"
+   ],
+   "answer": 0,
+   "explain": "A presentation is one document, so it is a file."
+  },
+  {
+   "type": "truefalse",
+   "topic": "File and folder",
+   "prompt": "A folder can sit inside another folder.",
+   "answer": true,
+   "explain": "That is how we build order: Documents → School → Grade 7."
+  },
+  {
+   "type": "choice",
+   "topic": "Extensions",
+   "prompt": "What extension does an Excel spreadsheet have?",
+   "options": [
+    ".xlsx",
+    ".docx",
+    ".pptx",
+    ".jpg"
+   ],
+   "answer": 0,
+   "explain": ".xlsx is Excel, .docx is Word, .pptx is PowerPoint."
+  },
+  {
+   "type": "fill",
+   "topic": "Extensions",
+   "prompt": "Fill in the blank",
+   "text": "A Word document is saved with the extension ___",
+   "answer": [
+    ".docx"
+   ],
+   "extra": [
+    ".xlsx",
+    ".pdf",
+    ".jpg"
+   ],
+   "explain": ".docx means Word."
+  },
+  {
+   "type": "choice",
+   "topic": "Copying",
+   "prompt": "How is Ctrl + X different from Ctrl + C?",
+   "options": [
+    "X moves the file, C copies it",
+    "No difference",
+    "X deletes it forever"
+   ],
+   "answer": 0,
+   "explain": "After Ctrl + X the file leaves the old place once you paste it in the new one."
+  },
+  {
+   "type": "choice",
+   "topic": "Copying",
+   "prompt": "Which key renames a file?",
+   "options": [
+    "F2",
+    "F5",
+    "Esc",
+    "Tab"
+   ],
+   "answer": 0,
+   "explain": "F2 is quick rename."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Copying",
+   "prompt": "A deleted file first goes to the Recycle Bin and can be restored.",
+   "answer": true,
+   "explain": "Until the Bin is emptied, the file can be restored."
+  },
+  {
+   "type": "choice",
+   "topic": "Names",
+   "prompt": "Which file name is the most convenient?",
+   "options": [
+    "2026-12-01 Lesson plan.docx",
+    "New document (3).docx",
+    "asdfg.docx"
+   ],
+   "answer": 0,
+   "explain": "A date and a clear name make a file easy to find."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Let us start with the basics: a tidy file system saves hours. You will learn to find, copy and name documents quickly.",
+  "sections": [
+   {
+    "title": "File and folder",
+    "slides": [
+     {
+      "text": "A **file** is one document: a letter, a spreadsheet, a presentation, a photo. A **folder** is a box that holds files.",
+      "emoji": "🗂️"
+     },
+     {
+      "text": "Folders sit inside folders like nesting dolls: Documents → School → Grade 7 → Lesson plans. That makes things easy to find."
+     },
+     {
+      "text": "Tip: give files clear names with a date. Good: \"2026-12-01 Lesson plan.docx\". Bad: \"New document (3).docx\".",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "File and folder",
+      "prompt": "What is a folder?",
+      "options": [
+       "A box for files",
+       "One document",
+       "A program"
+      ],
+      "answer": 0,
+      "explain": "A folder holds files and other folders."
+     }
+    ]
+   },
+   {
+    "title": "Extensions",
+    "slides": [
+     {
+      "text": "After the dot in a file name comes the **extension**, which shows the type. **.docx** is Word, **.xlsx** is Excel, **.pptx** is PowerPoint, **.pdf** is a read-and-print document, **.jpg** is a photo, **.zip** is an archive.",
+      "emoji": "🏷️"
+     },
+     {
+      "text": "To see extensions: File Explorer → the View tab → Show → tick \"File name extensions\"."
+     }
+    ],
+    "check": [
+     {
+      "type": "match",
+      "topic": "Extensions",
+      "prompt": "Match the extension and the program",
+      "pairs": [
+       [
+        ".docx",
+        "Word"
+       ],
+       [
+        ".xlsx",
+        "Excel"
+       ],
+       [
+        ".pptx",
+        "PowerPoint"
+       ]
+      ],
+      "explain": "You need these three formats every day."
+     }
+    ]
+   },
+   {
+    "title": "Copy, move, search",
+    "slides": [
+     {
+      "text": "**Copy:** select the file → **Ctrl + C** → open another folder → **Ctrl + V**. The file stays in the old place too. **Move:** **Ctrl + X**, then **Ctrl + V**.",
+      "emoji": "📋"
+     },
+     {
+      "text": "**F2** renames the selected file. **Delete** sends it to the Recycle Bin (you can restore it from there). **Win + E** opens File Explorer."
+     },
+     {
+      "text": "Lost a file? File Explorer has a search box at the top right: type part of the name and the computer finds it.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Copying",
+      "prompt": "Which keys copy a file?",
+      "options": [
+       "Ctrl + C",
+       "Ctrl + X",
+       "Ctrl + S"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + C copies, Ctrl + V pastes."
+     }
+    ]
+   }
+  ]
+ }
+}

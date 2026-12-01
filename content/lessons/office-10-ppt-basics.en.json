@@ -1,0 +1,187 @@
+{
+ "title": "Lesson 10. PowerPoint: building a presentation",
+ "description": "Slides, layouts, rules of a good slide, pictures and shapes, design",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Slides",
+   "prompt": "A presentation consists of slides.",
+   "answer": true,
+   "explain": "Each slide is one \"page\"."
+  },
+  {
+   "type": "choice",
+   "topic": "Layout",
+   "prompt": "What is a slide layout?",
+   "options": [
+    "The arrangement of blocks on the slide",
+    "The file name",
+    "A printer"
+   ],
+   "answer": 0,
+   "explain": "For example, Title and Content."
+  },
+  {
+   "type": "fill",
+   "topic": "Size",
+   "prompt": "Fill in the blank",
+   "text": "Font on a slide should be at least ___.",
+   "answer": [
+    "24"
+   ],
+   "extra": [
+    "10",
+    "12",
+    "8"
+   ],
+   "explain": "Small text cannot be read from the back of the room."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Rules",
+   "prompt": "It is a good idea to put the whole lesson text on one slide.",
+   "answer": false,
+   "explain": "A slide holds keywords, not notes."
+  },
+  {
+   "type": "choice",
+   "topic": "Contrast",
+   "prompt": "Which combination reads better?",
+   "options": [
+    "Dark text on a light background",
+    "Yellow on white",
+    "Light grey on white"
+   ],
+   "answer": 0,
+   "explain": "You need strong contrast."
+  },
+  {
+   "type": "choice",
+   "topic": "Rules",
+   "prompt": "How many fonts are best in a presentation?",
+   "options": [
+    "No more than two",
+    "As many as possible",
+    "Ten"
+   ],
+   "answer": 0,
+   "explain": "Too many fonts make a mess."
+  },
+  {
+   "type": "match",
+   "topic": "Tabs",
+   "prompt": "Match the tab and the action",
+   "pairs": [
+    [
+     "Insert",
+     "Add a picture or shape"
+    ],
+    [
+     "Design",
+     "Choose a theme"
+    ],
+    [
+     "Home",
+     "New slide, font"
+    ]
+   ],
+   "explain": "The three main tabs."
+  },
+  {
+   "type": "choice",
+   "topic": "Alignment",
+   "prompt": "How do you line up several shapes neatly?",
+   "options": [
+    "Format → Align",
+    "By eye",
+    "You cannot"
+   ],
+   "answer": 0,
+   "explain": "Select the shapes and choose Align."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! A presentation is not text on slides, it is a help for the person speaking. Today we make slides that are pleasant to look at.",
+  "sections": [
+   {
+    "title": "Slides and layouts",
+    "slides": [
+     {
+      "text": "A presentation consists of **slides**. A new slide is **Ctrl + M** or Home → New Slide. A **layout** is the arrangement of blocks: Title Slide, Title and Content, Two Content.",
+      "emoji": "🎞️"
+     },
+     {
+      "text": "On the left are slide thumbnails (drag them to change the order), in the centre is the slide, at the bottom are notes. The **Design** tab gives one style: choose a theme once for all slides."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Slides",
+      "prompt": "How do you quickly add a new slide?",
+      "options": [
+       "Ctrl + M",
+       "Ctrl + Z",
+       "Ctrl + W"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + M adds a new slide."
+     }
+    ]
+   },
+   {
+    "title": "Rules of a good slide",
+    "slides": [
+     {
+      "text": "Five rules. 1) **One idea** per slide. 2) No more than **6 lines**. 3) Font size at least **24**. 4) Dark text on a light background (or vice versa) for good **contrast**. 5) No more than **two fonts**.",
+      "emoji": "✅",
+      "quote": true
+     },
+     {
+      "text": "A slide is not lecture notes. If you read from the screen, the audience reads too and stops listening. Write keywords and say the rest out loud."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Rules",
+      "prompt": "How many ideas should one slide have?",
+      "options": [
+       "One",
+       "As many as possible",
+       "Ten"
+      ],
+      "answer": 0,
+      "explain": "One idea makes a clear slide."
+     }
+    ]
+   },
+   {
+    "title": "Pictures and shapes",
+    "slides": [
+     {
+      "text": "A picture works better than text. **Insert → Pictures**. Resize by a corner so it does not distort. Do not stretch a small picture over the whole slide: it will look blurry.",
+      "emoji": "🖼️"
+     },
+     {
+      "text": "**Insert → Shapes** gives arrows, frames, blocks. To line things up: select several → Format → **Align**. Even means professional."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Pictures",
+      "prompt": "What happens if you stretch a small picture over the whole slide?",
+      "options": [
+       "It becomes blurry",
+       "It becomes sharper",
+       "Nothing"
+      ],
+      "answer": 0,
+      "explain": "Use good-quality pictures."
+     }
+    ]
+   }
+  ]
+ }
+}

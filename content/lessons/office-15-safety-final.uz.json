@@ -1,0 +1,193 @@
+{
+ "title": "15-dars. Xavfsizlik, nusxalar va yakuniy loyiha",
+ "description": "Parollar, firibgarlar, yangilanishlar, zaxira nusxalar va «Mening ish kunim» loyihasi",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Parol",
+   "prompt": "Yaxshi parol qanday bo'lishi kerak?",
+   "options": [
+    "Uzun va noyob",
+    "Qisqa va oddiy",
+    "Tug'ilgan kun"
+   ],
+   "answer": 0,
+   "explain": "12+ belgi va hech qayerda takrorlamaslik."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Kirish",
+   "prompt": "Ikki bosqichli kirish parol o'g'irlansa ham akkauntni himoya qiladi.",
+   "answer": true,
+   "explain": "Yana SMS yoki ilovadan kod kerak."
+  },
+  {
+   "type": "choice",
+   "topic": "Firibgarlar",
+   "prompt": "SMS kodni kimga aytish mumkin?",
+   "options": [
+    "Hech kimga",
+    "Qo'llab-quvvatlash xizmatiga telefonda",
+    "Istalgan tanishga"
+   ],
+   "answer": 0,
+   "explain": "Kod — kvartira kaliti kabi."
+  },
+  {
+   "type": "fill",
+   "topic": "Himoya",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Windows Yangilanish markazi xavfsizlikdagi «___» ni yopadi.",
+   "answer": [
+    "teshiklar"
+   ],
+   "extra": [
+    "ranglar",
+    "shriftlar",
+    "chegaralar"
+   ],
+   "explain": "Yangilanishlar zaifliklarni tuzatadi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Himoya",
+   "prompt": "Windows da virusdan himoya allaqachon o'rnatilgan.",
+   "answer": true,
+   "explain": "Windows himoyachisi (Windows xavfsizligi)."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalar",
+   "prompt": "«Ikki nusxa» qoidasi nima beradi?",
+   "options": [
+    "Bir nusxa yo'qolsa ham fayl yo'qolmaydi",
+    "Fayl kichrayadi",
+    "Fayl tezroq ochiladi"
+   ],
+   "answer": 0,
+   "explain": "Buzilish va yo'qotishdan sug'urta."
+  },
+  {
+   "type": "choice",
+   "topic": "Fleshka",
+   "prompt": "Fleshkani qanday to'g'ri olamiz?",
+   "options": [
+    "«Xavfsiz chiqarish»",
+    "Darrov sug'urib olish",
+    "Silkitish"
+   ],
+   "answer": 0,
+   "explain": "Shunda fayllar buzilmaydi."
+  },
+  {
+   "type": "match",
+   "topic": "Yakun",
+   "prompt": "Dastur va vazifani bog'la",
+   "pairs": [
+    [
+     "Word",
+     "Buyruq, ma'lumotnoma"
+    ],
+    [
+     "Excel",
+     "Qaydnoma va formulalar"
+    ],
+    [
+     "PowerPoint",
+     "Taqdimot"
+    ]
+   ],
+   "explain": "Ofisning uchta asosiy dasturi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Oxirgi dars. Avval — o'zingni va fayllaringni qanday himoya qilish, keyin — o'rganganlaringning hammasini jamlaydigan yakuniy loyiha.",
+  "sections": [
+   {
+    "title": "Parollar va kirish",
+    "slides": [
+     {
+      "text": "Yaxshi parol — **uzun** (12+ belgi), **noyob** (har bir sayt uchun alohida) va senga oid emas (ism ham, tug'ilgan kun ham emas). Qulay usul: raqam va belgi bilan **3–4 so'zdan iborat ibora**, masalan «Chai!Zelenyi7Dom».",
+      "emoji": "🔐"
+     },
+     {
+      "text": "**Ikki bosqichli kirish** ni yoq: paroldan keyin sayt SMS yoki ilovadan kod so'raydi. Parol o'g'irlansa ham, kodsiz kira olmaydilar. Uni avvalo pochta va Telegram da yoq.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Parol",
+      "prompt": "Qaysi parol ishonchliroq?",
+      "options": [
+       "Chai!Zelenyi7Dom",
+       "12345678",
+       "dilafruz",
+       "01012000"
+      ],
+      "answer": 0,
+      "explain": "Raqam va belgili uzun ibora — eng kuchli."
+     }
+    ]
+   },
+   {
+    "title": "Firibgarlar va viruslar",
+    "slides": [
+     {
+      "text": "Firibgarlar yozadi: «Siz yutdingiz!», «Akkauntingiz bloklandi, havolaga o'ting», «Ona, mening yangi raqamim». Qoida: boshqa yo'l bilan tekshirmaguningcha (o'zing qo'ng'iroq qilmaguningcha) **havolani bosma va SMS kodlarni aytma**.",
+      "emoji": "🎣"
+     },
+     {
+      "text": "Kompyuterni himoya qilish: **Windows Yangilanish markazi** (yangilanishlar teshiklarni yopadi) va o'rnatilgan **Windows himoyachisi** (Windows xavfsizligi) ni yoq. Alohida antivirus odatda kerak emas.",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Firibgarlar",
+      "prompt": "Senga «Akkauntingiz bloklandi, havolaga o'ting» keldi. Nima qilamiz?",
+      "options": [
+       "Bosmaslik, boshqa yo'l bilan tekshirish",
+       "Darrov bosish",
+       "SMS kodni yuborish"
+      ],
+      "answer": 0,
+      "explain": "Haqiqiy xizmatlar bunday yozmaydi."
+     }
+    ]
+   },
+   {
+    "title": "Nusxalar va yakuniy loyiha",
+    "slides": [
+     {
+      "text": "Fayllar abadiy yashamaydi: disklar buziladi, fleshkalar yo'qoladi. **Ikki nusxa qoidasi:** muhim hujjatlarni **ikki joyda** saqla, masalan kompyuterda va bulutda (yoki fleshkada). Haftada bir tekshir.",
+      "emoji": "💾"
+     },
+     {
+      "text": "Fleshkani «**Xavfsiz chiqarish**» (traydagi belgi) orqali ol, aks holda fayllar buzilishi mumkin."
+     },
+     {
+      "text": "**Yakuniy loyiha «Mening ish kunim»:** 1) Word da buyruq yoki ma'lumotnoma tayyorla (shrift 14, maydonlar, sahifa raqami) va PDF ga saqla; 2) Excel da СУММ va СРЗНАЧ formulali qaydnoma qil va bitta sahifada chop et; 3) PowerPoint da qoidalar bo'yicha 3 ta slayd qil va PDF ga saqla; 4) hammasini o'zingga pochta orqali yubor va bulutga qo'y.",
+      "emoji": "🏆"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Nusxalar",
+      "prompt": "Muhim hujjatni qayerda saqlagan yaxshi?",
+      "options": [
+       "Ikki joyda: kompyuter va bulut",
+       "Faqat ish stolida",
+       "Faqat «Загрузки» da"
+      ],
+      "answer": 0,
+      "explain": "Ikki nusxa — sug'urta."
+     }
+    ]
+   }
+  ]
+ }
+}

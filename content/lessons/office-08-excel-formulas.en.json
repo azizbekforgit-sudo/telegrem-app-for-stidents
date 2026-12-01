@@ -1,0 +1,191 @@
+{
+ "title": "Lesson 8. Excel: formulas and charts",
+ "description": "The \"=\" sign, sum, average, maximum, copying formulas, a chart",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Formula",
+   "prompt": "What will =2+3*2 display?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Multiplication first: 3*2=6, then 2+6=8."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Formula",
+   "prompt": "If you change the number in A1, the result of a formula that uses A1 recalculates itself.",
+   "answer": true,
+   "explain": "That is the strength of Excel."
+  },
+  {
+   "type": "choice",
+   "topic": "Functions",
+   "prompt": "Which function finds the average?",
+   "options": [
+    "AVERAGE",
+    "SUM",
+    "COUNT"
+   ],
+   "answer": 0,
+   "explain": "For the average mark in a grade book."
+  },
+  {
+   "type": "match",
+   "topic": "Functions",
+   "prompt": "Match the function and the result",
+   "pairs": [
+    [
+     "МАКС / MAX",
+     "The biggest"
+    ],
+    [
+     "МИН / MIN",
+     "The smallest"
+    ],
+    [
+     "СУММ / SUM",
+     "The total"
+    ]
+   ],
+   "explain": "Three everyday functions."
+  },
+  {
+   "type": "fill",
+   "topic": "Range",
+   "prompt": "Fill in the blank",
+   "text": "In =SUM(B2:B31) the colon means \"from … ___ …\".",
+   "answer": [
+    "to"
+   ],
+   "extra": [
+    "plus",
+    "minus",
+    "equals"
+   ],
+   "explain": "B2:B31 means from B2 to B31."
+  },
+  {
+   "type": "choice",
+   "topic": "Copying",
+   "prompt": "How do you quickly apply a formula to all rows?",
+   "options": [
+    "Drag the little square in the cell corner",
+    "Rewrite it in every row",
+    "Press Esc"
+   ],
+   "answer": 0,
+   "explain": "Excel changes the cell addresses itself."
+  },
+  {
+   "type": "choice",
+   "topic": "Chart",
+   "prompt": "Where do you insert a chart in Excel?",
+   "options": [
+    "The Insert tab",
+    "The File tab",
+    "The View tab"
+   ],
+   "answer": 0,
+   "explain": "Insert → Charts."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Chart",
+   "prompt": "It is useful to give a chart a title and axis labels.",
+   "answer": true,
+   "explain": "Then it is clear what it shows without explanations."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today Excel starts calculating for you: totals, average marks, percentages. No more calculator.",
+  "sections": [
+   {
+    "title": "A formula starts with \"=\"",
+    "slides": [
+     {
+      "text": "Every formula starts with the **=** sign. Type **=2+3** in a cell and press Enter: the cell shows 5. You can calculate from cells: **=A1+B1**.",
+      "emoji": "🧮"
+     },
+     {
+      "text": "Signs: **+** add, **-** subtract, **\\*** multiply, **/** divide. The real magic: if you change the number in A1 the result **recalculates itself**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Formula",
+      "prompt": "Which sign does a formula start with?",
+      "options": [
+       "=",
+       "+",
+       "#",
+       "?"
+      ],
+      "answer": 0,
+      "explain": "Without \"=\" Excel treats the entry as plain text."
+     }
+    ]
+   },
+   {
+    "title": "Functions: sum, average, maximum",
+    "slides": [
+     {
+      "text": "Adding 30 cells with pluses takes long. Use a function: **=SUM(B2:B31)** adds the cells from B2 to B31. The colon means \"from … to\". Quick button: **Alt + =** (AutoSum). In Russian Excel it is called СУММ.",
+      "emoji": "➕"
+     },
+     {
+      "text": "More useful ones: **=AVERAGE(...)** is the mean, **=MAX(...)** the biggest, **=MIN(...)** the smallest, **=COUNT(...)** how many numbers. In Russian Excel: СРЗНАЧ, МАКС, МИН, СЧЁТ. A grade book in a minute!",
+      "emoji": "🎯"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Functions",
+      "prompt": "What does =SUM(A1:A10) do?",
+      "options": [
+       "Adds the numbers from A1 to A10",
+       "Finds the biggest",
+       "Deletes cells"
+      ],
+      "answer": 0,
+      "explain": "SUM adds up."
+     }
+    ]
+   },
+   {
+    "title": "Copying formulas and a chart",
+    "slides": [
+     {
+      "text": "You do not have to write the formula in every row. Write it in the first, then **drag the little square** down: Excel substitutes the right cells itself (B2 → B3 → B4…).",
+      "emoji": "⬇️"
+     },
+     {
+      "text": "**Chart:** select the table → Insert → Charts → pick a type. Column charts compare values, pie charts show shares. Add a title and label the axes!",
+      "emoji": "📈"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Chart",
+      "prompt": "Which chart shows shares of a whole best?",
+      "options": [
+       "Pie",
+       "Column",
+       "Table"
+      ],
+      "answer": 0,
+      "explain": "A circle is a pie of shares."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "title": "Lesson 7. Excel: your first spreadsheet",
+ "description": "Cells, rows and columns, entering data, formatting, autofill, number formats",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Structure",
+   "prompt": "An Excel file is called a workbook and can contain several sheets.",
+   "answer": true,
+   "explain": "Sheets are the tabs at the bottom."
+  },
+  {
+   "type": "choice",
+   "topic": "Cell",
+   "prompt": "What is a cell address?",
+   "options": [
+    "A column letter and a row number",
+    "The file name",
+    "The cell colour"
+   ],
+   "answer": 0,
+   "explain": "For example, B3."
+  },
+  {
+   "type": "choice",
+   "topic": "Cell",
+   "prompt": "What is the cell in column D and row 7 called?",
+   "options": [
+    "D7",
+    "7D",
+    "D-7",
+    "DD7"
+   ],
+   "answer": 0,
+   "explain": "Letter first, then the number."
+  },
+  {
+   "type": "choice",
+   "topic": "Entering",
+   "prompt": "How do you auto-fit a column width to the text?",
+   "options": [
+    "Double-click the header border",
+    "Press Delete",
+    "Close the file"
+   ],
+   "answer": 0,
+   "explain": "A double-click gives the perfect width."
+  },
+  {
+   "type": "fill",
+   "topic": "Formatting",
+   "prompt": "Fill in the blank",
+   "text": "To add lines to a table, choose \"All ___\".",
+   "answer": [
+    "Borders"
+   ],
+   "extra": [
+    "Colours",
+    "Sheets",
+    "Books"
+   ],
+   "explain": "The All Borders button on the Home tab."
+  },
+  {
+   "type": "match",
+   "topic": "Keys",
+   "prompt": "Match the key and the action",
+   "pairs": [
+    [
+     "Enter",
+     "Down"
+    ],
+    [
+     "Tab",
+     "Right"
+    ],
+    [
+     "Ctrl + S",
+     "Save"
+    ]
+   ],
+   "explain": "This is useful in every spreadsheet."
+  },
+  {
+   "type": "choice",
+   "topic": "Format",
+   "prompt": "How does 0.25 look in the Percentage format in Excel?",
+   "options": [
+    "25%",
+    "0,25%",
+    "250%",
+    "2,5%"
+   ],
+   "answer": 0,
+   "explain": "0.25 = 25%."
+  },
+  {
+   "type": "choice",
+   "topic": "Saving",
+   "prompt": "What extension does an Excel file have?",
+   "options": [
+    ".xlsx",
+    ".docx",
+    ".pptx",
+    ".pdf"
+   ],
+   "answer": 0,
+   "explain": ".xlsx is for Excel spreadsheets."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Excel is a big squared notebook that can calculate. It is irreplaceable for registers, lists, timetables and reports.",
+  "sections": [
+   {
+    "title": "Workbook, sheet, cell",
+    "slides": [
+     {
+      "text": "An Excel file is a **workbook**; it contains **sheets** (tabs at the bottom) and a sheet contains **cells**. Every cell has an address: **column + row**, for example **B3**.",
+      "emoji": "📊"
+     },
+     {
+      "text": "Columns are letters (A, B, C…), rows are numbers (1, 2, 3…). Like Battleship: B3 is column B, row 3.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Cell",
+      "prompt": "Where is cell C5?",
+      "options": [
+       "Column C, row 5",
+       "Column 5, row C",
+       "Sheet C"
+      ],
+      "answer": 0,
+      "explain": "Column letter first, then the row number."
+     }
+    ]
+   },
+   {
+    "title": "Entering and formatting",
+    "slides": [
+     {
+      "text": "Click a cell and type. **Enter** goes down, **Tab** goes right. To make text fit, **double-click** the border of a column header: the width adjusts itself.",
+      "emoji": "⌨️"
+     },
+     {
+      "text": "To make it look like a table: select it → on Home choose **All Borders**. Make headers **bold** and colour the background. Save with **Ctrl + S**; the extension is **.xlsx**.",
+      "emoji": "🎨"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Entering",
+      "prompt": "Which key moves to the cell on the right?",
+      "options": [
+       "Tab",
+       "Enter",
+       "Esc"
+      ],
+      "answer": 0,
+      "explain": "Enter goes down, Tab goes right."
+     }
+    ]
+   },
+   {
+    "title": "Autofill and formats",
+    "slides": [
+     {
+      "text": "Type **1** and **2** in neighbouring cells, select both and drag the **little square** in the bottom-right corner: Excel continues 3, 4, 5… Weekdays and months work the same way.",
+      "emoji": "🪄"
+     },
+     {
+      "text": "A cell has a **format**: number, text, date, percentage, currency. If Excel shows a number or date strangely, change the format on Home. For example, 0.25 as a percentage is **25%**."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Autofill",
+      "prompt": "How do you quickly fill the series 1, 2, 3, …, 30?",
+      "options": [
+       "Type 1 and 2 and drag the little square",
+       "Type all 30 by hand",
+       "It is impossible"
+      ],
+      "answer": 0,
+      "explain": "Autofill saves loads of time."
+     }
+    ]
+   }
+  ]
+ }
+}

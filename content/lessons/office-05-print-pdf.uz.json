@@ -1,0 +1,191 @@
+{
+ "title": "5-dars. Word dan chop etish va PDF ga saqlash",
+ "description": "Tekshirish, ko'rib chiqish, chop etish sozlamalari, sahifalar, PDF",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Chop etish",
+   "prompt": "Qaysi tugmalar chop etish oynasini ochadi?",
+   "options": [
+    "Ctrl + P",
+    "Ctrl + S",
+    "Ctrl + F",
+    "Ctrl + O"
+   ],
+   "answer": 0,
+   "explain": "P — Print."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Tekshirish",
+   "prompt": "Word dagi qizil to'lqinli chiziq yozuvdagi mumkin bo'lgan xatoni bildiradi.",
+   "answer": true,
+   "explain": "Qizil — imlo, ko'k — grammatika."
+  },
+  {
+   "type": "choice",
+   "topic": "Sahifalar",
+   "prompt": "«Sahifalar» maydonidagi «2-4» nimani bildiradi?",
+   "options": [
+    "2-dan 4-gacha sahifalar",
+    "Faqat 2 va 4-sahifa",
+    "4-sahifaning ikki nusxasi"
+   ],
+   "answer": 0,
+   "explain": "Chiziqcha — oraliq."
+  },
+  {
+   "type": "match",
+   "topic": "Sozlamalar",
+   "prompt": "Sozlama va ma'noni bog'la",
+   "pairs": [
+    [
+     "Nusxalar",
+     "Nechta nusxa"
+    ],
+    [
+     "Yo'nalish",
+     "Kitob yoki albom"
+    ],
+    [
+     "Sahifalar",
+     "Qaysi varaqlarni chop etish"
+    ]
+   ],
+   "explain": "Chop etishning uchta asosiy sozlamasi."
+  },
+  {
+   "type": "choice",
+   "topic": "Tejash",
+   "prompt": "Qoralamani chop etishda qog'ozni qanday tejaymiz?",
+   "options": [
+    "Ikki tomonlama chop, varaqda 2 sahifa",
+    "Uch nusxa chop etish",
+    "Hammasini ketma-ket chop etish"
+   ],
+   "answer": 0,
+   "explain": "Qoralama uchun chiroy shart emas."
+  },
+  {
+   "type": "fill",
+   "topic": "PDF",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Hujjatni PDF ga saqlash: Файл → ___ → PDF.",
+   "answer": [
+    "Saqlash"
+   ],
+   "extra": [
+    "Ochish",
+    "Yopish",
+    "Yaratish"
+   ],
+   "explain": "Файл → Сохранить как."
+  },
+  {
+   "type": "truefalse",
+   "topic": "PDF",
+   "prompt": "Keyin matnni tuzatish uchun asl .docx faylni saqlab qo'ygan yaxshi.",
+   "answer": true,
+   "explain": "PDF ni tahrirlash qiyin, .docx esa oson."
+  },
+  {
+   "type": "choice",
+   "topic": "Chop etish",
+   "prompt": "Chop etishni ko'rib chiqish nima uchun kerak?",
+   "options": [
+    "Hujjat varaqqa qanday tushishini ko'rish",
+    "Hujjatni pochta orqali yuborish",
+    "Faylni o'chirish"
+   ],
+   "answer": 0,
+   "explain": "Chop etishdan oldin tuzatamiz, keyin emas."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Hujjatni chop etish — shunchaki tugma bosish emas. Bugun ortiqcha qog'ozsiz chop etish va hujjatni PDF ga saqlashni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Tekshirish va ko'rib chiqish",
+    "slides": [
+     {
+      "text": "Chop etishdan oldin xatolarni tekshir: qizil to'lqinli chiziq — imlo, ko'k — grammatika. **F7** ni bos, Word barcha xatolar bo'ylab o'tadi.",
+      "emoji": "🔎"
+     },
+     {
+      "text": "Keyin **Ctrl + P** ni bos: o'ngda **ko'rib chiqish** ochiladi — hujjat qog'ozga qanday tushishini ko'rasan. Biror narsa siljigan bo'lsa, varaqni yo'qotgandan ko'ra hozir tuzatgan yaxshi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Ko'rib chiqish",
+      "prompt": "Chop etishdan oldin nima uchun ko'rib chiqish kerak?",
+      "options": [
+       "Qog'ozni behuda sarflamaslik uchun",
+       "Qonun bo'yicha majburiy",
+       "Keraksiz"
+      ],
+      "answer": 0,
+      "explain": "Hujjat varaqqa qanday tushishi ko'rinadi."
+     }
+    ]
+   },
+   {
+    "title": "Chop etish sozlamalari",
+    "slides": [
+     {
+      "text": "Chop etish oynasida: **Printer** (kerakligini tanla), **Nusxalar** (nechta nusxa), **Sahifalar** (masalan, «1-3» yoki «1,3,5»), **Yo'nalish** (kitob yoki albom).",
+      "emoji": "⚙️"
+     },
+     {
+      "text": "Qog'ozni tejaymiz: **ikki tomonlama chop** va qoralamalar uchun «**varaqda 2 sahifa**». Toza hujjat uchun — oddiy bir tomonlama.",
+      "emoji": "🌳"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Sahifalar",
+      "prompt": "Faqat 1, 3 va 5-sahifalarni qanday chop etamiz?",
+      "options": [
+       "1,3,5",
+       "1-5",
+       "135",
+       "1+3+5"
+      ],
+      "answer": 0,
+      "explain": "Vergul bilan — alohida sahifalar, chiziqcha bilan — oraliq."
+     }
+    ]
+   },
+   {
+    "title": "PDF ga saqlash",
+    "slides": [
+     {
+      "text": "**PDF** — boshqa kompyuter yoki telefonda hech narsa «siljimaydigan» hujjat. Uni yuborish va chop etish qulay. Tahrirlash — noqulay.",
+      "emoji": "📄"
+     },
+     {
+      "text": "Qanday qilinadi: **Файл → Сохранить как → Fayl turi: PDF**. Yoki chop etish oynasida **«Microsoft Print to PDF»** printerini tanla. Asl .docx ni alohida saqla, keyin tahrirlash uchun.",
+      "emoji": "💡"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "PDF",
+      "prompt": "Hujjatni nega PDF da yuboramiz?",
+      "options": [
+       "Qabul qiluvchida ko'rinish o'zgarmaydi",
+       "PDF ni tahrirlash osonroq",
+       "PDF og'irroq"
+      ],
+      "answer": 0,
+      "explain": "PDF hamma joyda bir xil ko'rinadi."
+     }
+    ]
+   }
+  ]
+ }
+}

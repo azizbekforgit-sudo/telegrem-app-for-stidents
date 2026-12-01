@@ -1,0 +1,191 @@
+{
+ "title": "Lesson 14. Email, cloud and messengers",
+ "description": "An email with an attachment, copies, cloud documents and sharing, sending files in Telegram",
+ "questions": [
+  {
+   "type": "match",
+   "topic": "Email",
+   "prompt": "Match the part of an email and its meaning",
+   "pairs": [
+    [
+     "To",
+     "The recipient's address"
+    ],
+    [
+     "Subject",
+     "What the email is about, briefly"
+    ],
+    [
+     "Attachment",
+     "The attached file"
+    ]
+   ],
+   "explain": "The three main parts of an email."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Email",
+   "prompt": "An email subject should briefly explain what it is about.",
+   "answer": true,
+   "explain": "A good subject is courtesy to the recipient."
+  },
+  {
+   "type": "choice",
+   "topic": "Copies",
+   "prompt": "What does Cc mean in an email?",
+   "options": [
+    "A copy \"for information\"",
+    "Delete the email",
+    "Close the email"
+   ],
+   "answer": 0,
+   "explain": "Carbon copy means a copy."
+  },
+  {
+   "type": "choice",
+   "topic": "Copies",
+   "prompt": "You send one email to 30 parents. Where do the addresses go?",
+   "options": [
+    "Into Bcc",
+    "Into the subject",
+    "Into the body"
+   ],
+   "answer": 0,
+   "explain": "That way nobody sees the others' addresses."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Cloud",
+   "prompt": "A file in the cloud will not be lost even if the computer breaks.",
+   "answer": true,
+   "explain": "The file sits on a server on the internet."
+  },
+  {
+   "type": "choice",
+   "topic": "Sharing",
+   "prompt": "What is better to send instead of a large attachment?",
+   "options": [
+    "A link to the file in the cloud",
+    "The same file again",
+    "A photo of the screen"
+   ],
+   "answer": 0,
+   "explain": "A link takes no space."
+  },
+  {
+   "type": "choice",
+   "topic": "Telegram",
+   "prompt": "How do you send a document photo in Telegram without losing quality?",
+   "options": [
+    "As a file (paperclip → File)",
+    "As an ordinary photo",
+    "You cannot"
+   ],
+   "answer": 0,
+   "explain": "\"As a photo\" compresses the picture heavily."
+  },
+  {
+   "type": "fill",
+   "topic": "Cloud",
+   "prompt": "Fill in the blank",
+   "text": "For a colleague to be able to edit the document, give \"___\" access.",
+   "answer": [
+    "Editor"
+   ],
+   "extra": [
+    "Viewer",
+    "Guest",
+    "None"
+   ],
+   "explain": "An editor can change the file."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Sending a document the right way is an art. Today we write a business email, share files through the cloud and send them in chats without losing quality.",
+  "sections": [
+   {
+    "title": "An email",
+    "slides": [
+     {
+      "text": "An email has **To** (the recipient's address), **Subject** (short and to the point), **text** and an **attachment** (the paperclip). The subject \"November report, grade 7 A\" is clearer than \"Hello\".",
+      "emoji": "📧"
+     },
+     {
+      "text": "A business email: greet, state the point briefly, say thanks, sign off (name, position, phone). **Did you attach the file?** Check before sending: a common mistake is writing \"attached\" and forgetting the file.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Email",
+      "prompt": "What must you check before sending an email with an attachment?",
+      "options": [
+       "That the file is really attached",
+       "The colour of the email",
+       "Nothing"
+      ],
+      "answer": 0,
+      "explain": "The paperclip and file name must be visible."
+     }
+    ]
+   },
+   {
+    "title": "Copies and Reply All",
+    "slides": [
+     {
+      "text": "**Cc** sends the email to someone else \"for information\". **Bcc** (blind copy) hides recipients' addresses from each other. Use Bcc when emailing parents!",
+      "emoji": "👥"
+     },
+     {
+      "text": "**Reply** goes only to the sender. **Reply All** goes to everyone on the email. Before Reply All, ask yourself whether everyone needs it, otherwise 30 people receive your \"Thanks\"."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Copies",
+      "prompt": "How do you email many people so they cannot see each other's addresses?",
+      "options": [
+       "Bcc",
+       "Cc",
+       "Reply All"
+      ],
+      "answer": 0,
+      "explain": "A blind copy protects addresses."
+     }
+    ]
+   },
+   {
+    "title": "Cloud and messengers",
+    "slides": [
+     {
+      "text": "The **cloud** (Google Drive, OneDrive) is storage on the internet. Pros: your files are available from any device and will not vanish if the computer breaks. **Google Docs** saves every letter itself.",
+      "emoji": "☁️"
+     },
+     {
+      "text": "To share a file, press **Share** and choose **Viewer** (read only) or **Editor** (can edit). Send a link, not an attachment: it takes no space and is always the latest version."
+     },
+     {
+      "text": "In Telegram it is better to send a file **as a file** (paperclip → File): then photos and documents do not lose quality. If you send \"as a photo\", Telegram compresses the picture heavily.",
+      "emoji": "✈️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Sharing",
+      "prompt": "A colleague only needs to read the document. Which access do you pick?",
+      "options": [
+       "Viewer",
+       "Editor",
+       "Owner"
+      ],
+      "answer": 0,
+      "explain": "The fewest rights mean the least risk."
+     }
+    ]
+   }
+  ]
+ }
+}

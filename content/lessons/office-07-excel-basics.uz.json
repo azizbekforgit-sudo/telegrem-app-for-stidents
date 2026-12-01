@@ -1,0 +1,196 @@
+{
+ "title": "7-dars. Excel: birinchi jadval",
+ "description": "Kataklar, qator va ustunlar, ma'lumot kiritish, rasmiylashtirish, avtoto'ldirish, formatlar",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Tuzilma",
+   "prompt": "Excel fayli kitob deyiladi va unda bir necha varaq bo'lishi mumkin.",
+   "answer": true,
+   "explain": "Varaqlar — pastdagi yorliqlar."
+  },
+  {
+   "type": "choice",
+   "topic": "Katak",
+   "prompt": "Katak manzili nima?",
+   "options": [
+    "Ustun harfi va qator raqami",
+    "Fayl nomi",
+    "Katak rangi"
+   ],
+   "answer": 0,
+   "explain": "Masalan, B3."
+  },
+  {
+   "type": "choice",
+   "topic": "Katak",
+   "prompt": "D ustun va 7-qatordagi katak qanday nomlanadi?",
+   "options": [
+    "D7",
+    "7D",
+    "D-7",
+    "DD7"
+   ],
+   "answer": 0,
+   "explain": "Avval harf, keyin raqam."
+  },
+  {
+   "type": "choice",
+   "topic": "Kiritish",
+   "prompt": "Ustun kengligini matnga qanday avtomatik moslaymiz?",
+   "options": [
+    "Sarlavha chegarasini ikki marta bosish",
+    "Delete ni bosish",
+    "Faylni yopish"
+   ],
+   "answer": 0,
+   "explain": "Ikki marta bosish — ideal kenglik."
+  },
+  {
+   "type": "fill",
+   "topic": "Rasmiylashtirish",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Jadvalda chiziqlar paydo bo'lishi uchun «Все ___» ni tanla.",
+   "answer": [
+    "границы"
+   ],
+   "extra": [
+    "цвета",
+    "листы",
+    "книги"
+   ],
+   "explain": "«Все границы» tugmasi «Главная» yorlig'ida."
+  },
+  {
+   "type": "match",
+   "topic": "Tugmalar",
+   "prompt": "Tugma va amalni bog'la",
+   "pairs": [
+    [
+     "Enter",
+     "Pastga"
+    ],
+    [
+     "Tab",
+     "O'ngga"
+    ],
+    [
+     "Ctrl + S",
+     "Saqlash"
+    ]
+   ],
+   "explain": "Bu har bir jadvalda kerak bo'ladi."
+  },
+  {
+   "type": "choice",
+   "topic": "Format",
+   "prompt": "Excel da 0,25 «Foiz» formatida qanday ko'rinadi?",
+   "options": [
+    "25%",
+    "0,25%",
+    "250%",
+    "2,5%"
+   ],
+   "answer": 0,
+   "explain": "0,25 = 25%."
+  },
+  {
+   "type": "choice",
+   "topic": "Saqlash",
+   "prompt": "Excel faylining kengaytmasi qanday?",
+   "options": [
+    ".xlsx",
+    ".docx",
+    ".pptx",
+    ".pdf"
+   ],
+   "answer": 0,
+   "explain": ".xlsx — Excel jadvallari."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Excel — hisoblay oladigan katta katakli daftar. Jurnal, ro'yxatlar, jadval va hisobotlar uchun almashtirib bo'lmaydi.",
+  "sections": [
+   {
+    "title": "Kitob, varaq, katak",
+    "slides": [
+     {
+      "text": "Excel fayli — **kitob**, unda **varaqlar** (pastda yorliqlar), varaqda esa **kataklar** bor. Har bir katakning manzili bor: **ustun + qator**, masalan **B3**.",
+      "emoji": "📊"
+     },
+     {
+      "text": "Ustunlar — harflar (A, B, C…), qatorlar — raqamlar (1, 2, 3…). «Dengiz jangi» o'yinidagidek: B3 — B ustun, 3-qator.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Katak",
+      "prompt": "C5 katagi qayerda joylashgan?",
+      "options": [
+       "C ustun, 5-qator",
+       "5-ustun, C qator",
+       "C varaq"
+      ],
+      "answer": 0,
+      "explain": "Avval ustun harfi, keyin qator raqami."
+     }
+    ]
+   },
+   {
+    "title": "Kiritish va rasmiylashtirish",
+    "slides": [
+     {
+      "text": "Katakni bos va yoz. **Enter** — pastga, **Tab** — o'ngga. Matn sig'ishi uchun ustun sarlavhasi chegarasini **ikki marta bos**: kenglik o'zi moslashadi.",
+      "emoji": "⌨️"
+     },
+     {
+      "text": "Jadval jadvaldek ko'rinishi uchun: uni belgila → «Главная» da **«Все границы»** ni tanla. Sarlavhalarni **qalin** qil va fonini bo'ya. Saqlash: **Ctrl + S**, kengaytma **.xlsx**.",
+      "emoji": "🎨"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Kiritish",
+      "prompt": "Qaysi tugma o'ng tomondagi katakka o'tkazadi?",
+      "options": [
+       "Tab",
+       "Enter",
+       "Esc"
+      ],
+      "answer": 0,
+      "explain": "Enter — pastga, Tab — o'ngga."
+     }
+    ]
+   },
+   {
+    "title": "Avtoto'ldirish va formatlar",
+    "slides": [
+     {
+      "text": "Qo'shni kataklarga **1** va **2** yoz, ikkalasini belgila va o'ng pastki burchakdagi **kvadratchani** torting: Excel qatorni 3, 4, 5… deb davom ettiradi. Hafta kunlari va oylar ham shunday ishlaydi.",
+      "emoji": "🪄"
+     },
+     {
+      "text": "Katakning **formati** bor: son, matn, sana, foiz, pul. Excel son yoki sanani «g'alati» ko'rsatsa, «Главная» da formatni o'zgartir. Masalan, 0,25 foiz sifatida — **25%**."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Avtoto'ldirish",
+      "prompt": "1, 2, 3, …, 30 qatorini tez qanday to'ldiramiz?",
+      "options": [
+       "1 va 2 ni kiritib, kvadratchadan tortish",
+       "Hammasini 30 tani qo'lda yozish",
+       "Mumkin emas"
+      ],
+      "answer": 0,
+      "explain": "Avtoto'ldirish juda ko'p vaqtni tejaydi."
+     }
+    ]
+   }
+  ]
+ }
+}

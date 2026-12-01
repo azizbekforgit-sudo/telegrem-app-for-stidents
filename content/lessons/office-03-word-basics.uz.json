@@ -1,0 +1,184 @@
+{
+ "title": "3-dars. Word: matn yozamiz va rasmiylashtiramiz",
+ "description": "Word oynasi, matn yozish, belgilash, shrift, abzats, ro'yxatlar, saqlash",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Yozish",
+   "prompt": "Enter qachon bosiladi?",
+   "options": [
+    "Abzats oxirida",
+    "Har qator oxirida",
+    "Har so'zdan keyin"
+   ],
+   "answer": 0,
+   "explain": "Word uzun qatorlarni o'zi ko'chiradi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Yozish",
+   "prompt": "So'zlar orasida bitta probel yetarli.",
+   "answer": true,
+   "explain": "Ortiqcha probellar hujjat ko'rinishini buzadi."
+  },
+  {
+   "type": "match",
+   "topic": "Shrift",
+   "prompt": "Tugmalar va rasmiylashtirishni bog'la",
+   "pairs": [
+    [
+     "Ctrl + B",
+     "Qalin"
+    ],
+    [
+     "Ctrl + I",
+     "Kursiv"
+    ],
+    [
+     "Ctrl + U",
+     "Tagiga chizilgan"
+    ]
+   ],
+   "explain": "B, I, U — inglizcha so'zlarning birinchi harflari."
+  },
+  {
+   "type": "choice",
+   "topic": "Belgilash",
+   "prompt": "Butun abzatsni qanday belgilaymiz?",
+   "options": [
+    "Uch marta bosish",
+    "Ikki marta bosish",
+    "O'ng tugmani bosish"
+   ],
+   "answer": 0,
+   "explain": "Ikki marta bosish — so'z, uch marta — abzats."
+  },
+  {
+   "type": "fill",
+   "topic": "Shrift",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Rasmiy hujjatlar uchun odatda shrift o'lchami ___ olinadi",
+   "answer": [
+    "14"
+   ],
+   "extra": [
+    "8",
+    "20",
+    "36"
+   ],
+   "explain": "Times New Roman, 14 — odatiy standart."
+  },
+  {
+   "type": "choice",
+   "topic": "Abzats",
+   "prompt": "Hujjat asosiy matni odatda qanday tekislanadi?",
+   "options": [
+    "Kenglik bo'yicha",
+    "Markazga",
+    "O'ng chetga"
+   ],
+   "answer": 0,
+   "explain": "Chap va o'ngda tekis chetlar — chiroyli ko'rinish."
+  },
+  {
+   "type": "choice",
+   "topic": "Saqlash",
+   "prompt": "Word hujjatining kengaytmasi qanday?",
+   "options": [
+    ".docx",
+    ".xlsx",
+    ".pdf",
+    ".pptx"
+   ],
+   "answer": 0,
+   "explain": ".docx — Word hujjati."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Abzats",
+   "prompt": "Matnni probellar bilan tekislash — yaxshi fikr.",
+   "answer": false,
+   "explain": "Chop etganda probellar tarqab ketadi. Tugmalardan foydalan."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Word — xatlar, rejalar, buyruqlar va ma'lumotnomalar uchun asosiy vosita. Bugun matnni tez va chiroyli yozish va rasmiylashtirishni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Matn yozish",
+    "slides": [
+     {
+      "text": "Tepada yorliqlar bilan **lenta** bor: «Главная», «Вставка», «Макет». Matn uchun deyarli hammasi **«Главная»** yorlig'ida.",
+      "emoji": "📝"
+     },
+     {
+      "text": "Yozishning uch qoidasi. 1) **Enter** — faqat abzats oxirida, har qator oxirida emas. 2) So'zlar orasida **bitta probel**. 3) Nuqta va vergul — so'zdan keyin darhol, probel ulardan keyin.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Yozish",
+      "prompt": "Har qator oxirida Enter bosish kerak.",
+      "answer": false,
+      "explain": "Word qatorlarni o'zi ko'chiradi. Enter — faqat yangi abzats."
+     }
+    ]
+   },
+   {
+    "title": "Belgilash va shrift",
+    "slides": [
+     {
+      "text": "Matnni o'zgartirish uchun uni avval **belgilaydilar**. So'z — ikki marta bosish. Qator — uning chap tomonida bosish. Abzats — uch marta bosish. Hammasi — **Ctrl + A**.",
+      "emoji": "🖱️"
+     },
+     {
+      "text": "**Ctrl + B** — qalin, **Ctrl + I** — kursiv, **Ctrl + U** — tagiga chizilgan. Rasmiy hujjatlar uchun odatda: **Times New Roman** shrifti, o'lchami **14**.",
+      "emoji": "🔤"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Shrift",
+      "prompt": "Belgilangan matnni qanday qalin qilamiz?",
+      "options": [
+       "Ctrl + B",
+       "Ctrl + I",
+       "Ctrl + U"
+      ],
+      "answer": 0,
+      "explain": "B — Bold, «qalin»."
+     }
+    ]
+   },
+   {
+    "title": "Abzats, ro'yxat, saqlash",
+    "slides": [
+     {
+      "text": "Tekislash: chap chetga, markazga, o'ng chetga va **kenglik bo'yicha** (hujjatlar uchun). Probellar bilan tekislama! «Главная» yorlig'idagi tugmalardan foydalan.",
+      "emoji": "📐"
+     },
+     {
+      "text": "**Ro'yxat:** «Маркеры» (nuqtalar) va «Нумерация» (1, 2, 3) tugmalari. **Saqlash:** Ctrl + S, papka va nomni tanla. Fayl **.docx** kengaytmasi bilan bo'ladi."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Abzats",
+      "prompt": "Hujjatda matnni nima bilan tekislaymiz?",
+      "options": [
+       "Tekislash tugmalari bilan",
+       "Probellar bilan",
+       "Enter bilan"
+      ],
+      "answer": 0,
+      "explain": "Probellar chop etishda «siljiydi», tugmalar esa yo'q."
+     }
+    ]
+   }
+  ]
+ }
+}

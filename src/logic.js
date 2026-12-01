@@ -25,6 +25,7 @@ export const groupLevel = (g) => (GROUP_LEVELS[g?.level] ? g.level : g?.track ==
 export const TRACKS = {
   main: { id: 'main', title: 'Веб-разработка', emoji: '💻' },
   zero: { id: 'zero', title: 'Нулевой класс', emoji: '🧸' },
+  office: { id: 'office', title: 'Офис и работа', emoji: '🗂️' },
 };
 export const ACCENTS = ['lime', 'sakura', 'lavender', 'ocean', 'peach', 'mint'];
 

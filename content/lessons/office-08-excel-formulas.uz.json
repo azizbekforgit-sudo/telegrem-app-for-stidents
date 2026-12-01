@@ -1,0 +1,191 @@
+{
+ "title": "8-dars. Excel: formulalar va diagrammalar",
+ "description": "«=» belgisi, yig'indi, o'rtacha, maksimum, formulalarni nusxalash, diagramma",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Formula",
+   "prompt": "=2+3*2 formulasi nimani chiqaradi?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Avval ko'paytirish: 3*2=6, keyin 2+6=8."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Formula",
+   "prompt": "A1 katagidagi sonni o'zgartirsak, A1 ga bog'liq formula natijasi o'zi qayta hisoblanadi.",
+   "answer": true,
+   "explain": "Excel kuchi shunda."
+  },
+  {
+   "type": "choice",
+   "topic": "Funksiyalar",
+   "prompt": "Qaysi funksiya o'rtacha qiymatni topadi?",
+   "options": [
+    "СРЗНАЧ (AVERAGE)",
+    "СУММ (SUM)",
+    "СЧЁТ (COUNT)"
+   ],
+   "answer": 0,
+   "explain": "Jurnaldagi o'rtacha ball uchun."
+  },
+  {
+   "type": "match",
+   "topic": "Funksiyalar",
+   "prompt": "Funksiya va natijani bog'la",
+   "pairs": [
+    [
+     "МАКС / MAX",
+     "Eng katta"
+    ],
+    [
+     "МИН / MIN",
+     "Eng kichik"
+    ],
+    [
+     "СУММ / SUM",
+     "Yakun"
+    ]
+   ],
+   "explain": "Har kuni uchun uchta funksiya."
+  },
+  {
+   "type": "fill",
+   "topic": "Oraliq",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "=СУММ(B2:B31) da ikki nuqta «… ___ …» degani.",
+   "answer": [
+    "gacha"
+   ],
+   "extra": [
+    "plyus",
+    "minus",
+    "teng"
+   ],
+   "explain": "B2:B31 — B2 dan B31 gacha."
+  },
+  {
+   "type": "choice",
+   "topic": "Nusxalash",
+   "prompt": "Formulani barcha qatorlarga tez qanday qo'llaymiz?",
+   "options": [
+    "Katak burchagidagi kvadratchadan tortish",
+    "Har qatorga qayta yozish",
+    "Esc ni bosish"
+   ],
+   "answer": 0,
+   "explain": "Excel katak manzillarini o'zi o'zgartiradi."
+  },
+  {
+   "type": "choice",
+   "topic": "Diagramma",
+   "prompt": "Excel da diagrammani qayerdan qo'yishadi?",
+   "options": [
+    "«Вставка» yorlig'i",
+    "«Файл» yorlig'i",
+    "«Вид» yorlig'i"
+   ],
+   "answer": 0,
+   "explain": "Вставка → Диаграммы."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Diagramma",
+   "prompt": "Diagrammaga sarlavha va o'q yozuvlarini qo'shgan foydali.",
+   "answer": true,
+   "explain": "Shunda tushuntirishsiz nima tasvirlangani ma'lum bo'ladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun Excel sening o'rningga hisoblaydi: yakunlar, o'rtacha ballar, foizlar. Endi kalkulyatordan foydalanmaysan.",
+  "sections": [
+   {
+    "title": "Formula «=» dan boshlanadi",
+    "slides": [
+     {
+      "text": "Har qanday formula **=** belgisidan boshlanadi. Katakka **=2+3** yoz va Enter ni bos: katakda 5 paydo bo'ladi. Kataklar bo'yicha ham hisoblash mumkin: **=A1+B1**.",
+      "emoji": "🧮"
+     },
+     {
+      "text": "Belgilar: **+** qo'shish, **-** ayirish, **\\*** ko'paytirish, **/** bo'lish. Asosiy sehr: A1 dagi sonni o'zgartirsang, natija **o'zi qayta hisoblanadi**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Formula",
+      "prompt": "Formula qaysi belgidan boshlanadi?",
+      "options": [
+       "=",
+       "+",
+       "#",
+       "?"
+      ],
+      "answer": 0,
+      "explain": "«=» siz Excel yozuvni oddiy matn deb hisoblaydi."
+     }
+    ]
+   },
+   {
+    "title": "Funksiyalar: yig'indi, o'rtacha, maksimum",
+    "slides": [
+     {
+      "text": "30 ta katakni plyus bilan qo'shish uzoq. Funksiyadan foydalan: **=СУММ(B2:B31)** (SUM) — B2 dan B31 gacha kataklar yig'indisi. Ikki nuqta «dan … gacha» degani. Tez tugma: **Alt + =** (avtoyig'indi).",
+      "emoji": "➕"
+     },
+     {
+      "text": "Yana foydalilari: **=СРЗНАЧ(...)** (AVERAGE) — o'rtacha, **=МАКС(...)** (MAX) — eng katta, **=МИН(...)** (MIN) — eng kichik, **=СЧЁТ(...)** (COUNT) — nechta son. Bu bir daqiqada baholar jurnali!",
+      "emoji": "🎯"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Funksiyalar",
+      "prompt": "=СУММ(A1:A10) nima qiladi?",
+      "options": [
+       "A1 dan A10 gacha sonlarni qo'shadi",
+       "Eng kattasini topadi",
+       "Kataklarni o'chiradi"
+      ],
+      "answer": 0,
+      "explain": "СУММ (SUM) — yig'indi."
+     }
+    ]
+   },
+   {
+    "title": "Formulalarni nusxalash va diagramma",
+    "slides": [
+     {
+      "text": "Formulani har qatorga yozish shart emas. Birinchisiga yoz, keyin burchakdagi **kvadratchadan pastga torting**: Excel kerakli kataklarni o'zi qo'yadi (B2 → B3 → B4…).",
+      "emoji": "⬇️"
+     },
+     {
+      "text": "**Diagramma:** jadvalni belgila → Вставка → «Диаграммы» → turini tanla. Qiymatlarni solishtirish uchun — ustunli, ulushlar uchun — doiraviy. Sarlavha va o'qlarni yoz!",
+      "emoji": "📈"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Diagramma",
+      "prompt": "Qaysi diagramma butunning ulushlarini yaxshiroq ko'rsatadi?",
+      "options": [
+       "Doiraviy",
+       "Ustunli",
+       "Jadval"
+      ],
+      "answer": 0,
+      "explain": "Doira — ulushlardan «pirog»."
+     }
+    ]
+   }
+  ]
+ }
+}

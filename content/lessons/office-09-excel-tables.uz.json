@@ -1,0 +1,189 @@
+{
+ "title": "9-dars. Excel: saralash, filtr va jadvalni chop etish",
+ "description": "Saralash, filtr, qatorni mahkamlash, jadvalni bir sahifada chop etish",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Saralash",
+   "prompt": "«А→Я» bo'yicha saralash nima degani?",
+   "options": [
+    "Alifbo bo'yicha",
+    "Shrift o'lchami bo'yicha",
+    "Rang bo'yicha"
+   ],
+   "answer": 0,
+   "explain": "«А» dan «Я» gacha — alifbo bo'yicha."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Saralash",
+   "prompt": "Faqat bitta belgilangan ustunni saralasak, qatordagi ma'lumotlar chalkashib ketishi mumkin.",
+   "answer": true,
+   "explain": "Katakka tur, ustunni belgilama."
+  },
+  {
+   "type": "choice",
+   "topic": "Filtr",
+   "prompt": "Qaysi tugmalar filtrni yoqadi?",
+   "options": [
+    "Ctrl + Shift + L",
+    "Ctrl + Alt + F",
+    "Alt + F4",
+    "Ctrl + Q"
+   ],
+   "answer": 0,
+   "explain": "Yoki «Данные» yorlig'idagi «Фильтр» tugmasi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Filtr",
+   "prompt": "Filtr keraksiz qatorlarni butunlay o'chiradi.",
+   "answer": false,
+   "explain": "Qatorlar faqat yashirilgan. Filtrni olib tashla — hammasi qaytadi."
+  },
+  {
+   "type": "choice",
+   "topic": "Mahkamlash",
+   "prompt": "Yuqori qatorni nega mahkamlashadi?",
+   "options": [
+    "Aylantirganda sarlavha ko'rinib turishi uchun",
+    "Chop etib bo'lmasligi uchun",
+    "Qatorni o'chirish uchun"
+   ],
+   "answer": 0,
+   "explain": "Вид → Закрепить области."
+  },
+  {
+   "type": "fill",
+   "topic": "Chop etish",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Keng jadvalni ___ yo'nalishida chop etgan qulay.",
+   "answer": [
+    "альбомной"
+   ],
+   "extra": [
+    "книжной",
+    "вертикальной",
+    "любой"
+   ],
+   "explain": "Albom varaq kengroq."
+  },
+  {
+   "type": "choice",
+   "topic": "Chop etish",
+   "prompt": "Jadvalni chop etishdan oldin nimani ko'ramiz?",
+   "options": [
+    "Ko'rib chiqish (Ctrl + P)",
+    "Ish stoli rangi",
+    "Hech narsa"
+   ],
+   "answer": 0,
+   "explain": "Shunda ustun siljimaganini ko'rish mumkin."
+  },
+  {
+   "type": "match",
+   "topic": "Amallar",
+   "prompt": "Vazifa va vositani bog'la",
+   "pairs": [
+    [
+     "Alifbo bo'yicha joylash",
+     "Saralash"
+    ],
+    [
+     "Faqat 7 «A» ni ko'rsatish",
+     "Filtr"
+    ],
+    [
+     "Sarlavha doim ko'rinadi",
+     "Qatorni mahkamlash"
+    ]
+   ],
+   "explain": "Katta jadvallar uchun uchta vosita."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun katta ro'yxatlar bilan ishlaymiz: o'quvchilar, baholar, mahsulotlar. Saralash, filtrlash va jadvallarni to'g'ri chop etishni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Saralash",
+    "slides": [
+     {
+      "text": "**Saralash** qatorlarni tartibga soladi: alifbo yoki o'sish bo'yicha. Kerakli ustunning istalgan katagiga tur → «Данные» → **«А→Я»** (yoki «Я→А») tugmasi.",
+      "emoji": "🔤"
+     },
+     {
+      "text": "Muhim: **bitta ustunni belgilama**, aks holda u o'z qatorlaridan «qochib» ketadi va familiyalar baholar bilan chalkashadi! Shunchaki katakka tur: Excel butun jadvalni o'zi tanlaydi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Saralash",
+      "prompt": "Jadvalni xavfsiz qanday saralaymiz?",
+      "options": [
+       "Jadval katagiga turib «А→Я» ni bosish",
+       "Bitta ustunni belgilash",
+       "Sarlavhani o'chirish"
+      ],
+      "answer": 0,
+      "explain": "Shunda qatorlar butun qoladi."
+     }
+    ]
+   },
+   {
+    "title": "Filtr va mahkamlash",
+    "slides": [
+     {
+      "text": "**Filtr** faqat kerakli qatorlarni ko'rsatadi: masalan, faqat 7 «A». Sarlavhani belgila → «Данные» → **«Фильтр»** (Ctrl + Shift + L). Strelkalar paydo bo'ladi: qiymatni tanla. Ma'lumotlar o'chmaydi, faqat yashiriladi.",
+      "emoji": "🔍"
+     },
+     {
+      "text": "Jadval uzun, sarlavha tepaga ketib qoldimi? «Вид» → **«Закрепить области» → «Закрепить верхнюю строку»**. Endi aylantirganda sarlavha doim ko'rinadi.",
+      "emoji": "📌"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Filtr",
+      "prompt": "Filtr nima qiladi?",
+      "options": [
+       "Keraksiz qatorlarni yashiradi",
+       "Ularni butunlay o'chiradi",
+       "Jadvalni chop etadi"
+      ],
+      "answer": 0,
+      "explain": "Ma'lumotlar qoladi, faqat ko'rinmaydi."
+     }
+    ]
+   },
+   {
+    "title": "Jadvalni chop etish",
+    "slides": [
+     {
+      "text": "Jadvalni ko'pincha «qanday bo'lsa shunday» chop etishadi: ustun ikkinchi sahifaga ketib qoladi. Yechim: «Разметка страницы» → **«Ориентация: альбомная»**, «Печать»da esa → **«Вписать все столбцы на одну страницу»**.",
+      "emoji": "🖨️"
+     },
+     {
+      "text": "Jadval uzun bo'lsa, sarlavhani har sahifada takrorla: «Разметка страницы» → «Печатать заголовки» → «Сквозные строки». Avval **ko'rib chiqishni (Ctrl + P)** ko'r."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Chop etish",
+      "prompt": "Keng jadval varaqqa sig'mayapti. Nima qilamiz?",
+      "options": [
+       "Albom yo'nalishi va ustunlarni sahifaga sig'dirish",
+       "Qanday bo'lsa shunday chop etish",
+       "Ustunlarni o'chirish"
+      ],
+      "answer": 0,
+      "explain": "Shunda hech narsa kesilmaydi."
+     }
+    ]
+   }
+  ]
+ }
+}

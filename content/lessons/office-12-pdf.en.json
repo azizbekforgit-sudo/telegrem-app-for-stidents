@@ -1,0 +1,183 @@
+{
+ "title": "Lesson 12. PDF: open, fill in, merge, compress",
+ "description": "Working with PDFs and scans: reading, search, filling, merging, size, safety",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "PDF",
+   "prompt": "A PDF looks the same on different devices.",
+   "answer": true,
+   "explain": "That is its main advantage."
+  },
+  {
+   "type": "choice",
+   "topic": "PDF",
+   "prompt": "How do you find a word inside a PDF?",
+   "options": [
+    "Ctrl + F",
+    "Ctrl + S",
+    "Ctrl + N",
+    "F11"
+   ],
+   "answer": 0,
+   "explain": "Search works in PDFs too."
+  },
+  {
+   "type": "choice",
+   "topic": "Scan",
+   "prompt": "Why can text in a scan not be selected?",
+   "options": [
+    "It is a picture of the page",
+    "The computer is broken",
+    "There is no internet"
+   ],
+   "answer": 0,
+   "explain": "A scan is a photograph of a page."
+  },
+  {
+   "type": "match",
+   "topic": "Tasks",
+   "prompt": "Match the task and the action",
+   "pairs": [
+    [
+     "Several PDFs into one",
+     "Merge"
+    ],
+    [
+     "The file is too heavy",
+     "Compress"
+    ],
+    [
+     "You need one page",
+     "Split"
+    ]
+   ],
+   "explain": "Three common PDF tasks."
+  },
+  {
+   "type": "choice",
+   "topic": "Safety",
+   "prompt": "Which documents should you not upload to online services?",
+   "options": [
+    "Those with personal data",
+    "A recipe for soup",
+    "A weekly menu"
+   ],
+   "answer": 0,
+   "explain": "Private things are better processed on your own computer."
+  },
+  {
+   "type": "fill",
+   "topic": "Scan",
+   "prompt": "Fill in the blank",
+   "text": "Good scan quality for documents: ___ dpi.",
+   "answer": [
+    "300"
+   ],
+   "extra": [
+    "3",
+    "30",
+    "3000"
+   ],
+   "explain": "200–300 dpi is enough."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Signature",
+   "prompt": "A signature can be inserted into a document as a picture (a scan).",
+   "answer": true,
+   "explain": "People do it very often."
+  },
+  {
+   "type": "choice",
+   "topic": "Filling in",
+   "prompt": "How do you fill in a PDF form that has no fields?",
+   "options": [
+    "With the Add text button",
+    "You cannot",
+    "Delete the file"
+   ],
+   "answer": 0,
+   "explain": "Edge can add text on top."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! PDF is everywhere: certificates, forms, contracts. Today you will learn to work with it without special programs.",
+  "sections": [
+   {
+    "title": "What PDF is and what opens it",
+    "slides": [
+     {
+      "text": "**PDF** is a \"photograph\" of a document: it looks the same on every device. It opens in a browser (Edge, Chrome): just double-click the file or drag it into the browser window.",
+      "emoji": "📄"
+     },
+     {
+      "text": "In a PDF these work: **Ctrl + F** to search a word, **Ctrl + plus/minus** to zoom, selecting and copying text (unless it is a scan). A **scan** is a picture of a page, its text cannot be selected."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "PDF",
+      "prompt": "What can open a PDF without special programs?",
+      "options": [
+       "A browser",
+       "A calculator",
+       "A printer"
+      ],
+      "answer": 0,
+      "explain": "Edge and Chrome open PDFs."
+     }
+    ]
+   },
+   {
+    "title": "Fill in and sign",
+    "slides": [
+     {
+      "text": "You can fill in a PDF form right in Edge: if the fields are interactive, just click and type. If not, use the **Add text** button in the PDF toolbar.",
+      "emoji": "✍️"
+     },
+     {
+      "text": "Need a signature? Draw it with the **Draw** button, or sign on paper, **scan** it and insert it as a picture. That is how contracts get signed without printing."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Filling in",
+      "prompt": "How do you sign a PDF without printing it?",
+      "options": [
+       "Draw it or insert a scan of the signature",
+       "You cannot",
+       "Only on paper"
+      ],
+      "answer": 0,
+      "explain": "A picture of a signature is common practice."
+     }
+    ]
+   },
+   {
+    "title": "Merge, split, compress",
+    "slides": [
+     {
+      "text": "Need to merge several PDFs into one, cut out pages or reduce the size? There are websites for that (for example **ilovepdf.com**, **smallpdf.com**): upload the files, press a button, download the result.",
+      "emoji": "🧩"
+     },
+     {
+      "text": "Careful! Do not upload documents with passport data, contracts or student lists to such sites: the file goes to someone else's server. For private documents, use programs on your own computer.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Safety",
+      "prompt": "It is safe to upload a passport and contracts to any PDF-merging website.",
+      "answer": false,
+      "explain": "The file lands on a stranger's server."
+     }
+    ]
+   }
+  ]
+ }
+}

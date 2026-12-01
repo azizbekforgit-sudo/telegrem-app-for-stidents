@@ -1,0 +1,193 @@
+{
+ "title": "Lesson 15. Safety, backups and the final project",
+ "description": "Passwords, scammers, updates, backups and the \"My working day\" project",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Password",
+   "prompt": "What should a good password be like?",
+   "options": [
+    "Long and unique",
+    "Short and simple",
+    "A birthday"
+   ],
+   "answer": 0,
+   "explain": "12+ characters and never reused."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Login",
+   "prompt": "Two-step login protects the account even if the password is stolen.",
+   "answer": true,
+   "explain": "A code from SMS or an app is also needed."
+  },
+  {
+   "type": "choice",
+   "topic": "Scammers",
+   "prompt": "Who can you tell an SMS code to?",
+   "options": [
+    "Nobody",
+    "Support by phone",
+    "Any acquaintance"
+   ],
+   "answer": 0,
+   "explain": "A code is like a key to your home."
+  },
+  {
+   "type": "fill",
+   "topic": "Protection",
+   "prompt": "Fill in the blank",
+   "text": "Windows Update closes security \"___\".",
+   "answer": [
+    "holes"
+   ],
+   "extra": [
+    "colours",
+    "fonts",
+    "borders"
+   ],
+   "explain": "Updates fix vulnerabilities."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Protection",
+   "prompt": "Windows already has built-in virus protection.",
+   "answer": true,
+   "explain": "Windows Defender (Windows Security)."
+  },
+  {
+   "type": "choice",
+   "topic": "Backups",
+   "prompt": "What does the \"two copies\" rule give you?",
+   "options": [
+    "The file survives if one copy is lost",
+    "The file becomes smaller",
+    "The file opens faster"
+   ],
+   "answer": 0,
+   "explain": "Insurance against breakage and loss."
+  },
+  {
+   "type": "choice",
+   "topic": "Flash drive",
+   "prompt": "How do you remove a flash drive properly?",
+   "options": [
+    "Safely Remove",
+    "Pull it out at once",
+    "Shake it"
+   ],
+   "answer": 0,
+   "explain": "That way files are not corrupted."
+  },
+  {
+   "type": "match",
+   "topic": "Summary",
+   "prompt": "Match the program and the task",
+   "pairs": [
+    [
+     "Word",
+     "An order, a certificate"
+    ],
+    [
+     "Excel",
+     "A register and formulas"
+    ],
+    [
+     "PowerPoint",
+     "A presentation"
+    ]
+   ],
+   "explain": "The three main office programs."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! The last lesson. First, how to protect yourself and your files, then the final project where you bring together everything you have learned.",
+  "sections": [
+   {
+    "title": "Passwords and login",
+    "slides": [
+     {
+      "text": "A good password is **long** (12+ characters), **unique** (a different one for every site) and not about you (not a name or birthday). A handy way: a **phrase of 3–4 words** with a digit and a sign, like \"Chai!Zelenyi7Dom\".",
+      "emoji": "🔐"
+     },
+     {
+      "text": "Turn on **two-step login**: after the password the site asks for a code from SMS or an app. Even if the password is stolen, nobody can get in without the code. Enable it in your email and Telegram first.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Password",
+      "prompt": "Which password is stronger?",
+      "options": [
+       "Chai!Zelenyi7Dom",
+       "12345678",
+       "dilafruz",
+       "01012000"
+      ],
+      "answer": 0,
+      "explain": "A long phrase with a digit and a sign is the strongest."
+     }
+    ]
+   },
+   {
+    "title": "Scammers and viruses",
+    "slides": [
+     {
+      "text": "Scammers write: \"You won!\", \"Your account is blocked, follow the link\", \"Mum, I have a new number\". The rule: **do not click the link and never tell SMS codes** until you have checked another way (call back yourself).",
+      "emoji": "🎣"
+     },
+     {
+      "text": "Protecting the computer: turn on **Windows Update** (updates close security holes) and the built-in **Windows Defender** (Windows Security). A separate antivirus is usually not needed.",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Scammers",
+      "prompt": "You get \"Your account is blocked, follow the link\". What do you do?",
+      "options": [
+       "Do not click, verify another way",
+       "Click at once",
+       "Send the SMS code"
+      ],
+      "answer": 0,
+      "explain": "Real services do not write like that."
+     }
+    ]
+   },
+   {
+    "title": "Backups and the final project",
+    "slides": [
+     {
+      "text": "Files do not live forever: disks break, flash drives get lost. The **two-copies rule**: keep important documents **in two places**, for example on the computer and in the cloud (or on a flash drive). Check once a week.",
+      "emoji": "💾"
+     },
+     {
+      "text": "Remove a flash drive with **Safely Remove** (the tray icon), otherwise files can get corrupted."
+     },
+     {
+      "text": "**Final project \"My working day\":** 1) in Word format an order or certificate (font 14, margins, page number) and save it as PDF; 2) in Excel make a register with SUM and AVERAGE formulas and print it on one page; 3) in PowerPoint make 3 slides by the rules and save a PDF; 4) email everything to yourself and put it in the cloud.",
+      "emoji": "🏆"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Backups",
+      "prompt": "Where is it best to keep an important document?",
+      "options": [
+       "In two places: computer and cloud",
+       "Only on the desktop",
+       "Only in Downloads"
+      ],
+      "answer": 0,
+      "explain": "Two copies are insurance."
+     }
+    ]
+   }
+  ]
+ }
+}

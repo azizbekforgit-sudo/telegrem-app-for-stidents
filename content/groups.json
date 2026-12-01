@@ -7,5 +7,14 @@
     "members": [
       "wf756c9d0"
     ]
+  },
+  {
+    "id": "2026-12-01-office",
+    "name": "Офис и работа",
+    "emoji": "🗂️",
+    "track": "office",
+    "members": [
+      "wde37d2a7"
+    ]
   }
 ]

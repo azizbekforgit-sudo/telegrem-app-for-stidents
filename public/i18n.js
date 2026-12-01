@@ -666,6 +666,7 @@ const PHRASES = [
   ['Подсказка ИИ', 'AI hint', 'AI maslahati'],
   ['Думаю, как тебе помочь… Секунду!', 'Thinking how to help… One sec!', "Qanday yordam berishni o'ylayapman… Bir soniya!"],
   ['Похоже, всё верно! Нажми «Отправить в мир» 🌍', 'Looks right! Press “Send to world” 🌍', "To'g'ridek! «Dunyoga yuborish» tugmasini bosing 🌍"],
+  ['Офис и работа', 'Office and work', 'Ofis va ish'],
   ['Все ученики', 'All students', "Barcha o'quvchilar"], ['без группы', 'no group', 'guruhsiz'],
   ['Пока никто не запускал бота. Отправь ученикам ссылку на бота — после /start они появятся здесь.', "Nobody has started the bot yet. Send students the bot link — after /start they'll appear here.", "Hali hech kim botni ishga tushirmagan. O'quvchilarga bot havolasini yubor — /start dan keyin ular shu yerda paydo bo'ladi."],
   ['Ученики', 'Students', "O'quvchilar"], ['Статистика', 'Stats', 'Statistika'], ['Добавить учеников', 'Add students', "O'quvchi qo'shish"],

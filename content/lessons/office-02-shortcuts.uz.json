@@ -1,0 +1,190 @@
+{
+ "title": "2-dars. Vaqtni tejaydigan tezkor tugmalar",
+ "description": "Nusxalash, joylash, bekor qilish, saqlash, qidirish, oynalar va skrinshot",
+ "questions": [
+  {
+   "type": "match",
+   "topic": "Nusxalash",
+   "prompt": "Tugmalar va amalni bog'la",
+   "pairs": [
+    [
+     "Ctrl + C",
+     "Nusxalash"
+    ],
+    [
+     "Ctrl + V",
+     "Joylash"
+    ],
+    [
+     "Ctrl + X",
+     "Kesib olish"
+    ]
+   ],
+   "explain": "C — Copy, V — joylash, X — qaychi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Bekor qilish",
+   "prompt": "Ctrl + Z oxirgi amalni orqaga qaytaradi.",
+   "answer": true,
+   "explain": "Ketma-ket bir necha marta bosish mumkin."
+  },
+  {
+   "type": "choice",
+   "topic": "Saqlash",
+   "prompt": "Qaysi tugmalar hujjatni saqlaydi?",
+   "options": [
+    "Ctrl + S",
+    "Ctrl + D",
+    "Ctrl + W",
+    "Ctrl + Q"
+   ],
+   "answer": 0,
+   "explain": "S — Save, «saqlash»."
+  },
+  {
+   "type": "fill",
+   "topic": "Chop etish",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Chop etish shunday chaqiriladi: Ctrl + ___",
+   "answer": [
+    "P"
+   ],
+   "extra": [
+    "S",
+    "T",
+    "F"
+   ],
+   "explain": "P — Print."
+  },
+  {
+   "type": "choice",
+   "topic": "Qidirish",
+   "prompt": "Uzun hujjatdan so'zni qanday topamiz?",
+   "options": [
+    "Ctrl + F",
+    "Ctrl + H",
+    "Ctrl + N"
+   ],
+   "answer": 0,
+   "explain": "F — Find."
+  },
+  {
+   "type": "choice",
+   "topic": "Oynalar",
+   "prompt": "Boshqa ochiq oynaga tez qanday o'tamiz?",
+   "options": [
+    "Alt + Tab",
+    "Win + L",
+    "Ctrl + Z"
+   ],
+   "answer": 0,
+   "explain": "Alt + Tab barcha oynalarni ko'rsatadi."
+  },
+  {
+   "type": "choice",
+   "topic": "Oynalar",
+   "prompt": "Win + L nima qiladi?",
+   "options": [
+    "Kompyuterni qulflaydi",
+    "O'chiradi",
+    "Word ni ochadi"
+   ],
+   "answer": 0,
+   "explain": "Uzoqlashsang — qulfla: hech kim hujjatlaringni ko'rmaydi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Klaviatura",
+   "prompt": "Tezkor tugmalar rus klaviaturasida ham ishlaydi.",
+   "answer": true,
+   "explain": "Xuddi shu jismoniy tugmalar bosiladi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun har kuni ishlatadigan 12 ta tugmalar kombinatsiyasi. Ular rus klaviaturasida ham ishlaydi!",
+  "sections": [
+   {
+    "title": "Nusxalash, joylash, bekor qilish",
+    "slides": [
+     {
+      "text": "Ctrl + C — **nusxalash**, Ctrl + X — **kesib olish**, Ctrl + V — **joylash**. Matn, fayl va rasmlar bilan ishlaydi.",
+      "emoji": "✂️"
+     },
+     {
+      "text": "**Ctrl + Z** — oxirgi amalni bekor qilish. Xato qildingmi? Xafa bo'lma: Ctrl + Z hammasini qaytaradi. **Ctrl + Y** — bekor qilinganni qaytarish.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Bekor qilish",
+      "prompt": "Qaysi tugmalar oxirgi amalni bekor qiladi?",
+      "options": [
+       "Ctrl + Z",
+       "Ctrl + V",
+       "Ctrl + P"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + Z — sehrli «orqaga» tugmasi."
+     }
+    ]
+   },
+   {
+    "title": "Saqlash, belgilash, qidirish, chop etish",
+    "slides": [
+     {
+      "text": "**Ctrl + S** — saqlash (tez-tez bos!). **Ctrl + A** — hammasini belgilash. **Ctrl + F** — hujjat yoki saytdan so'z topish. **Ctrl + P** — chop etish.",
+      "emoji": "💾"
+     },
+     {
+      "text": "Oltin qoida: hujjat yozayotganda — har bir necha daqiqada Ctrl + S bos. Svet o'chsa ham, ish qoladi.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Saqlash",
+      "prompt": "Ctrl + A nima qiladi?",
+      "options": [
+       "Hammasini belgilaydi",
+       "Chop etadi",
+       "Oynani yopadi"
+      ],
+      "answer": 0,
+      "explain": "Ctrl + A — hammasini belgilash (All)."
+     }
+    ]
+   },
+   {
+    "title": "Oynalar va skrinshot",
+    "slides": [
+     {
+      "text": "**Alt + Tab** — ochiq oynalar orasida almashish. **Win + D** — ish stolini ko'rsatish. **Win + L** — uzoqlashganda kompyuterni qulflash.",
+      "emoji": "🪟"
+     },
+     {
+      "text": "**Win + Shift + S** — skrinshot: ekranning bir qismini ramka bilan belgila, rasm buferga tushadi. Uni Word yoki chatga Ctrl + V bilan qo'y.",
+      "emoji": "📸"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Skrinshot",
+      "prompt": "Ekran qismining skrinshotini qanday olamiz?",
+      "options": [
+       "Win + Shift + S",
+       "Ctrl + Shift + A",
+       "Alt + F4"
+      ],
+      "answer": 0,
+      "explain": "Win + Shift + S — kerakli joyni ramka bilan tanlaysan."
+     }
+    ]
+   }
+  ]
+ }
+}
