@@ -114,6 +114,31 @@ for (const row of (process.env.SEED_ACCOUNTS || '').split(';').map((x) => x.trim
   }
 }
 
+// Объединение Telegram-пользователя с аккаунтом по логину: content/link.json [{ id, login, tgId? | match }].
+// tgId — точный Telegram-ID; match — часть имени/юзернейма (берём, только если подходит ровно один; иначе в лог попадут кандидаты)
+{
+  const f = path.join(root, 'content', 'link.json');
+  if (fs.existsSync(f)) for (const r of JSON.parse(fs.readFileSync(f, 'utf8'))) {
+    const key = 'link:' + r.id;
+    logic.S.migrations ||= {};
+    if (logic.S.migrations[key]) continue;
+    const acc = logic.S.accounts?.[String(r.login || '').trim().toLowerCase()];
+    if (!acc) { console.error(`[link-file] нет логина ${r.login}`); continue; }
+    let tgId = r.tgId ? String(r.tgId) : null;
+    if (!tgId) {
+      const re = new RegExp(r.match, 'i');
+      const cands = Object.values(logic.S.users).filter((u) => !String(u.id).startsWith('w') && !logic.isAdmin(u.id) && re.test(`${u.firstName || ''} ${u.lastName || ''} ${u.username || ''}`));
+      if (cands.length !== 1) { console.log('[link-file] кандидатов ' + cands.length + ': ' + JSON.stringify(cands.map((u) => ({ id: u.id, name: logic.name(u), username: u.username || null })))); continue; }
+      tgId = cands[0].id;
+    }
+    const res = logic.linkTelegram(tgId, acc.userId);
+    if (!res) { console.error(`[link-file] не удалось привязать ${tgId}`); continue; }
+    logic.S.migrations[key] = Date.now();
+    store.save();
+    console.log('[link-file] ' + JSON.stringify({ login: r.login, ...res }));
+  }
+}
+
 // Группы из content/groups.json: [{ id, name, emoji, track, members: [userId] }]. Каждый id один раз:
 // группа ищется по имени (нет — создаётся), ставится курс, ученики добавляются (лог [groups-file]).
 {
@@ -210,6 +235,7 @@ function auth(req, _res, next) {
   let tgUser = null;
   const initData = req.get('x-init-data');
   if (initData) tgUser = verifyInitData(initData, BOT_TOKEN);
+  const viaInit = Boolean(tgUser);
   if (initData && !tgUser) {
     // подпись не сошлась или данные старые: пишем, кто это был (без проверки) и насколько старые данные
     const p = new URLSearchParams(initData);
@@ -234,7 +260,9 @@ function auth(req, _res, next) {
     if (!initData) console.log('[auth-fail] ' + JSON.stringify({ reason: 'нет данных Telegram и нет входа (открыли как сайт?)', path: req.path, ua: String(req.get('user-agent') || '').slice(0, 80) }));
     return next(httpError(401, 'Открой приложение через Telegram-бота'));
   }
-  req.user = logic.upsertUser(tgUser).user;
+  const user = viaInit ? logic.tgUserFor(tgUser) : logic.upsertUser(tgUser).user;
+  if (!user) return next(httpError(401, 'Нужен логин и пароль — их выдаёт учитель', 'login_required'));
+  req.user = user;
   req.admin = logic.isAdmin(req.user.id);
   next();
 }
@@ -260,7 +288,9 @@ api.post('/auth/login', h((req) => {
   if (++t.n > 10) throw httpError(429, 'Слишком много попыток — подожди 10 минут');
   tries.set(ip, t);
   const { email, password } = req.body || {};
-  return logic.login(email, password);
+  const initData = req.get('x-init-data');
+  const tgUser = initData ? verifyInitData(initData, BOT_TOKEN) : null;
+  return logic.login(email, password, tgUser);
 }));
 // ───────── Мир Roblox (запросы от сервера игры по X-World-Token) ─────────
 api.post('/world/link', h((req) => world.link(req.body || {})));
@@ -485,6 +515,7 @@ adm.post('/groups/:gid/members', h((req) => {
 adm.delete('/groups/:gid/members/:uid', h((req) => (logic.removeMember(req.params.gid, req.params.uid), { ok: true })));
 adm.get('/students/:uid', h((req) => ({ ...logic.userStats(req.params.uid), siteLogin: logic.accountOf(req.params.uid)?.[0] || null })));
 // Входы на сайт: всем ученикам из Telegram, у кого их нет (бот пришлёт каждому в личку), или новый пароль одному
+adm.post('/accounts', h((req) => logic.createAccount(req.body?.name)));
 adm.post('/logins', h(async () => {
   const list = logic.issueLoginsAll();
   for (const l of list) l.sent = Boolean(await tg?.sendLogin(l));

@@ -3616,7 +3616,9 @@ async function tabBot() {
       <button class="btn block" data-report>${ic('plain-2')}Отправить отчёт Claude</button></div>
     ${sectionTitle(E.laptop, 'Входы на сайт')}
     <div class="card stack small"><p class="muted">Каждому ученику из Telegram — свой логин и пароль для сайта. Это его же аккаунт: те же очки, тесты и лига. Бот пришлёт данные каждому в личку, а тебе покажет список.</p>
-      <button class="btn block" data-logins>${ic('lock-keyhole')}Создать входы ученикам</button></div>
+      <button class="btn block" data-logins>${ic('lock-keyhole')}Создать входы ученикам</button>
+      <p class="muted">Новый человек (которого ещё нет в боте)? Создай ему вход сам: он зайдёт в бота или на сайт по этому логину и паролю. Без них никто новый войти не сможет.</p>
+      <button class="btn block ghost" data-newacc>${ic('user-plus-rounded')}Новый ученик: создать вход</button></div>
     ${sectionTitle(E.link, 'Подключить чат группы')}
     <div class="card"><ol class="steps small">
       <li>Создай Telegram-группу (или открой существующую) и добавь туда бота.</li>
@@ -3645,6 +3647,23 @@ async function tabBot() {
       <p class="small muted">каждые ${r.intervalMin >= 60 ? r.intervalMin / 60 + ' ч' : r.intervalMin + ' мин'} · отправлено ${r.sent}/${r.maxCount}${r.testTitle ? ` · ${esc(r.testTitle)}` : ''}${r.active ? ` · следующее в ${new Date(r.nextAt).toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit' })}` : ''}</p>
       <div class="row" style="margin-top:10px"><button class="btn ghost sm grow" data-toggle="${r.id}" data-on="${r.active ? 0 : 1}">${ic(r.active ? 'pause' : 'play', 'sm')}${r.active ? 'Пауза' : 'Возобновить'}</button><button class="iconbtn" data-rdel="${r.id}" aria-label="Удалить">${ic('trash-bin-trash', 'sm')}</button></div></div>`).join('') : '<p class="muted center small">Напоминаний нет</p>'}</div>`;
   bindAdminTop();
+  $('[data-newacc]').onclick = () => openSheet(`<div class="stack"><h2>Новый ученик</h2>
+      <label class="field"><span>Имя ученика</span><input class="input" data-nm maxlength="40" placeholder="Например, Дилафруз" autocomplete="off"></label>
+      <button class="btn block" data-mk>${ic('check-circle')}Создать вход</button><div data-res></div></div>`, (el) => {
+    const mk = $('[data-mk]', el);
+    mk.onclick = async () => {
+      const nm = $('[data-nm]', el).value.trim();
+      if (!nm) return toast('Напиши имя', true);
+      mk.disabled = true;
+      try {
+        const r = await api('/admin/accounts', { name: nm });
+        $('[data-res]', el).innerHTML = `<div class="card stack small" data-noi18n><b>${esc(r.name)}</b><div>Логин: <code>${esc(r.login)}</code></div><div>Пароль: <code>${esc(r.password)}</code></div>
+          <p class="muted">Сохрани: пароль больше нигде не покажется. Передай ученику сам.</p><button class="btn block" data-cp>${ic('copy')}Скопировать</button></div>`;
+        $('[data-cp]', el).onclick = async () => { try { await navigator.clipboard.writeText(`Логин: ${r.login}\nПароль: ${r.password}`); toast('Скопировано'); } catch { toast('Не удалось скопировать', true); } };
+        mk.hidden = true;
+      } catch (e) { mk.disabled = false; fail(e); }
+    };
+  });
   $('[data-logins]').onclick = async () => {
     if (!(await confirmSheet('Создать входы на сайт?', 'Ученики, у которых ещё нет входа, получат от бота логин и пароль в личку.', 'Создать'))) return;
     try { loginsSheet(await api('/admin/logins', {})); } catch (e) { fail(e); }
@@ -3701,7 +3720,7 @@ function loginScreen() {
       <label class="field"><span>Пароль</span><input class="input" name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn block" type="submit">${ic('play')}Войти</button>
     </form>
-    <p class="small muted center">Есть Telegram? Открой бота <a class="link" href="https://t.me/itduobot">@itduobot</a> — там всё то же самое. Логин и пароль для сайта бот пришлёт по команде /site.</p>
+    <p class="small muted center">Логин и пароль выдаёт твой учитель. Самому зарегистрироваться нельзя.</p>
     <div class="seg login-lang" data-noi18n>${LANGS.map(([id, t]) => `<button data-lang="${id}" class="${LOOK.lang === id ? 'on' : ''}">${t}</button>`).join('')}</div>
   </div>`;
   $$('[data-lang]', app).forEach((b) => (b.onclick = () => { applyLook({ lang: b.dataset.lang }); loginScreen(); }));
@@ -3750,7 +3769,7 @@ async function start() {
     else if (!S.me.isParent) refreshStudentBadges();
     if (!S.me.isAdmin && !p?.mascot) setTimeout(() => appearanceSheet(true), 400);
   } catch (e) {
-    if (!IN_TG && !DEV_USER) return loginScreen();
+    if (e.code === 'login_required' || (!IN_TG && !DEV_USER)) return loginScreen();
     app.innerHTML = emptyState('sad', 'Не получилось войти', esc(e.message) + (tg?.initData ? '' : '<br><br>Открой приложение через бота в Telegram.'));
   }
 }

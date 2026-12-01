@@ -70,7 +70,9 @@ export function createBot({ token, logic, journal, nudges, store, world, appUrl,
 
   async function safeSend(chatId, text, extra = {}) {
     try {
-      return await bot.api.sendMessage(chatId, text, { parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
+      // аккаунт, привязанный к Telegram по логину: пишем в его настоящий чат
+      const chat = logic.S.users[String(chatId)]?.tgId || chatId;
+      return await bot.api.sendMessage(chat, text, { parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
     } catch (e) {
       if (!(e instanceof GrammyError)) console.error('[bot] send failed', e);
       return null;
@@ -118,9 +120,20 @@ export function createBot({ token, logic, journal, nudges, store, world, appUrl,
   }
 
   // ───────── команды ─────────
+  // Незнакомому человеку аккаунт не создаём: логин и пароль выдаёт учитель
+  function askLogin(ctx) {
+    const l = (ctx.from.language_code || 'ru').slice(0, 2);
+    const T = l === 'uz'
+      ? ["Salom! 👋 Bu o'quv ilovasi. Kirish uchun o'qituvchi bergan <b>login va parol</b> kerak. Quyidagi tugmani bosing va ularni kiriting."]
+      : l === 'en'
+        ? ['Hi! 👋 This is a learning app. To sign in you need the <b>login and password</b> from your teacher. Tap the button below and enter them.']
+        : ['Привет! 👋 Это учебное приложение. Чтобы войти, нужны <b>логин и пароль</b>, которые выдаёт учитель. Нажми кнопку ниже и введи их.'];
+    return ctx.reply(T[0], { parse_mode: 'HTML', reply_markup: privateKb(l === 'uz' ? 'Kirish' : l === 'en' ? 'Sign in' : 'Войти') });
+  }
   bot.command('start', async (ctx) => {
     if (ctx.chat.type !== 'private') return;
-    const { user, isNew } = logic.upsertUser(ctx.from);
+    const user = logic.tgUserFor(ctx.from);
+    if (!user) return askLogin(ctx);
     if (logic.isAdmin(user.id)) {
       return ctx.reply(
         '👑 <b>Привет, учитель!</b>\n\nВ приложении ты создаёшь группы, добавляешь учеников и отправляешь тесты.\n\n' +
@@ -190,15 +203,17 @@ export function createBot({ token, logic, journal, nudges, store, world, appUrl,
   }
   bot.command('site', async (ctx) => {
     if (ctx.chat.type !== 'private') return;
-    const { user } = logic.upsertUser(ctx.from);
-    if (logic.isAdmin(user.id) || user.needRole) return ctx.reply('Сначала нажми /start.');
-    await sendLogin(logic.issueLogin(user.id, { reset: true }));
+    const user = logic.tgUserFor(ctx.from);
+    if (!user) return askLogin(ctx);
+    if (logic.isAdmin(user.id)) return ctx.reply('Ты учитель — входы ученикам создаёшь в приложении: «Бот» → «Входы на сайт».');
+    return ctx.reply('Логин и пароль выдаёт учитель. Если забыла или забыл их, напиши ему.');
   });
 
   // Мир Roblox: код для входа в игру и текущее задание
   bot.command('world', async (ctx) => {
     if (ctx.chat.type !== 'private' || !world) return;
-    const { user } = logic.upsertUser(ctx.from);
+    const user = logic.tgUserFor(ctx.from);
+    if (!user) return askLogin(ctx);
     if (logic.isAdmin(user.id) || user.needRole || user.role === 'parent') return ctx.reply('Мир Roblox — для учеников. Нажми /start.');
     const lang = langOf(user.id, ctx.from.language_code);
     const st = world.status(user.id);

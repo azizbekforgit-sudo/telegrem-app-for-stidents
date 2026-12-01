@@ -60,6 +60,62 @@ export function createLogic(store, { adminIds }) {
     return { user: u, isNew: !existed };
   }
 
+  // Вход через Telegram: свои (в базе), привязанные к аккаунту по логину и учитель. Незнакомых не создаём — им нужен логин и пароль от учителя
+  function tgUserFor(tg) {
+    const id = String(tg.id);
+    if (S.banned?.[id]) throw httpError(403, 'Доступ закрыт');
+    const link = S.tgLinks?.[id];
+    if (link && S.users[link]) {
+      const u = S.users[link];
+      u.tgId = id;
+      if (tg.username) u.username = tg.username;
+      u.lastSeenAt = Date.now();
+      store.save();
+      return u;
+    }
+    if (S.users[id] || isAdmin(id)) return upsertUser(tg).user;
+    return null;
+  }
+  // Привязать Telegram к аккаунту; прежняя пустая запись этого Telegram-пользователя (если была) вливается в аккаунт
+  function linkTelegram(tgId, userId) {
+    tgId = String(tgId); userId = String(userId);
+    const u = S.users[userId];
+    if (!u || isAdmin(tgId) || tgId === userId) return null;
+    S.tgLinks ||= {};
+    S.tgLinks[tgId] = userId;
+    u.tgId = tgId;
+    const old = S.users[tgId];
+    let merged = false;
+    if (old && !Object.values(S.attempts || {}).some((a) => a.userId === tgId)) {
+      for (const g of Object.values(S.groups)) {
+        const i = g.memberIds.indexOf(tgId);
+        if (i >= 0) { g.memberIds.splice(i, 1); if (!g.memberIds.includes(userId)) g.memberIds.push(userId); }
+      }
+      if (!u.username && old.username) u.username = old.username;
+      if (old.photoUrl && !u.photoUrl) u.photoUrl = old.photoUrl;
+      if (old.prefs && !u.prefs) u.prefs = old.prefs;
+      delete S.users[tgId];
+      merged = true;
+    }
+    store.save();
+    return { userId, tgId, merged };
+  }
+  // Учитель создаёт вход новому ученику: логин и пароль показываются один раз
+  function createAccount(fullName) {
+    const nm = String(fullName || '').trim().slice(0, 40);
+    if (!nm) throw httpError(400, 'Напиши имя ученика');
+    const userId = 'w' + crypto.randomBytes(4).toString('hex');
+    S.users[userId] = { id: userId, firstName: nm, lastName: '', username: '', joinedAt: Date.now(), streak: 0, lastDay: null };
+    const login = newLogin(S.users[userId]);
+    const password = newPassword();
+    const salt = crypto.randomBytes(16).toString('hex');
+    S.accounts ||= {};
+    S.accounts[login] = { userId, createdAt: Date.now(), salt, hash: hashPw(password, salt) };
+    S.users[userId].email = login;
+    store.save();
+    return { userId, name: nm, login, password };
+  }
+
   const userGroups = (uid) => Object.values(S.groups).filter((g) => g.memberIds.includes(String(uid)));
   const isParent = (id) => S.users[String(id)]?.role === 'parent';
   const students = () => Object.values(S.users).filter((u) => !isAdmin(u.id) && u.role !== 'parent');
@@ -209,10 +265,15 @@ export function createLogic(store, { adminIds }) {
     return students().filter((u) => !accountOf(u.id) && !String(u.id).startsWith('w')).map((u) => issueLogin(u.id));
   }
 
-  function login(email, password) {
+  function login(email, password, tg) {
     const acc = S.accounts?.[String(email || '').trim().toLowerCase()];
     const ok = acc && crypto.timingSafeEqual(Buffer.from(hashPw(password, acc.salt), 'hex'), Buffer.from(acc.hash, 'hex'));
     if (!ok) throw httpError(401, 'Неверный логин или пароль');
+    // вход из Telegram: привязываем этот Telegram к аккаунту (только к «сайтовым» w-аккаунтам; свой Telegram-ID и так тот же)
+    if (tg && String(acc.userId).startsWith('w')) {
+      if (S.banned?.[String(tg.id)]) throw httpError(403, 'Доступ закрыт');
+      linkTelegram(tg.id, acc.userId);
+    }
     const token = crypto.randomBytes(24).toString('hex');
     S.sessions ||= {};
     S.sessions[sha(token)] = { userId: acc.userId, createdAt: Date.now() };
@@ -1459,7 +1520,7 @@ export function createLogic(store, { adminIds }) {
   }
 
   return {
-    S, log, trackOf, levelOf, earnedXp, spentXp, setExtraXp, levelsOf, parentsOverview, testStatus, attemptQuestion, finishedAt, totalXp, isAdmin, isParent, duplicateXp, grantLessons, migrateAccess, groupLessonAttempts, pubAttempts, sendToStudents, setArchived, applyArchive, addBonus, issueLogin, issueLoginsAll, accountOf, setRole, setChildren, parentStudents, name, upsertUser, userGroups, unassigned, createGroup, updateGroup, deleteGroup, addMember, removeMember, findUserByUsername,
+    S, log, tgUserFor, linkTelegram, createAccount, trackOf, levelOf, earnedXp, spentXp, setExtraXp, levelsOf, parentsOverview, testStatus, attemptQuestion, finishedAt, totalXp, isAdmin, isParent, duplicateXp, grantLessons, migrateAccess, groupLessonAttempts, pubAttempts, sendToStudents, setArchived, applyArchive, addBonus, issueLogin, issueLoginsAll, accountOf, setRole, setChildren, parentStudents, name, upsertUser, userGroups, unassigned, createGroup, updateGroup, deleteGroup, addMember, removeMember, findUserByUsername,
     upsertLesson, deleteLesson, publish, sendToStudent, unpublish, pubsForGroup, pubStats, globalLeague, startAttempt, answer, retry, finish, warn, forfeit, sweepStrict, removeLessons, setCode, resetAttempts, extendTime, resumeGrant, purgeUser,
     leaderboard, userStats, groupStats, home, adminOverview, publicUser,
     createReminder, listReminders, setReminder, deleteReminder, setPrefs,
@@ -1468,8 +1529,9 @@ export function createLogic(store, { adminIds }) {
   };
 }
 
-export function httpError(status, message) {
+export function httpError(status, message, code) {
   const e = new Error(message);
   e.status = status;
+  if (code) e.code = code;
   return e;
 }
