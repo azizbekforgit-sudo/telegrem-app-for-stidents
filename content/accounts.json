@@ -12,5 +12,12 @@
     "name": "Шохрух",
     "salt": "ada5033891bdd6a954f7dc3e344ced41",
     "hash": "f95e7fe4aa47ac6b3b6f0dba54d3d207c9e3f3da7d8246d37be9b3de75642a06"
+  },
+  {
+    "id": "2026-12-01-dilafruz",
+    "login": "dilafruz",
+    "name": "Дилафруз",
+    "salt": "493a75f12999ec8efc81d28a1ece3d58",
+    "hash": "d12d7ef99f33a549fa0f88808f5eb5760c85c17789bb4d0d7e691e404a7552c1"
   }
 ]
