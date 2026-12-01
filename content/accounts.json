@@ -14,10 +14,11 @@
     "hash": "f95e7fe4aa47ac6b3b6f0dba54d3d207c9e3f3da7d8246d37be9b3de75642a06"
   },
   {
-    "id": "2026-12-01-dilafruz",
+    "id": "2026-12-01-dilafruz-pw",
     "login": "dilafruz",
     "name": "Дилафруз",
     "salt": "1193fda25ae90994a002623582cd73a3",
-    "hash": "2179ae3a1088d3eaae79ff148f89521da9b1d56aa31511111dc944f5872fd56d"
+    "hash": "2179ae3a1088d3eaae79ff148f89521da9b1d56aa31511111dc944f5872fd56d",
+    "reset": true
   }
 ]

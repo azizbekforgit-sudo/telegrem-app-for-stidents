@@ -99,6 +99,13 @@ for (const row of (process.env.SEED_ACCOUNTS || '').split(';').map((x) => x.trim
     logic.S.migrations ||= {};
     if (logic.S.migrations[key]) continue;
     const login = String(r.login || '').trim().toLowerCase();
+    if (logic.S.accounts?.[login] && r.reset && r.salt && r.hash) {
+      // "reset": true — сменить пароль существующему логину (новый id, пароль только хешем)
+      Object.assign(logic.S.accounts[login], { salt: r.salt, hash: r.hash });
+      logic.S.migrations[key] = Date.now(); store.save();
+      console.log('[accounts-file] пароль сменён: ' + login);
+      continue;
+    }
     if (logic.S.accounts?.[login]) { console.log(`[accounts-file] логин занят: ${login}`); logic.S.migrations[key] = Date.now(); continue; }
     const acc = logic.ensureAccount({ email: login, name: r.name, salt: r.salt, hash: r.hash });
     logic.S.migrations[key] = Date.now();
