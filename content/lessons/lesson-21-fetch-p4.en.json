@@ -1,0 +1,237 @@
+{
+ "title": "Lesson 21. Fetch API and JSON — part 4: your own API and search",
+ "description": "How to read someone else's API, country cards, the createCard function and input + filter search",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Response shape",
+   "prompt": "Before writing code you should look at the API response shape in the console.",
+   "answer": true,
+   "explain": "Look first, then write."
+  },
+  {
+   "type": "choice",
+   "topic": "Response shape",
+   "prompt": "How do you get a country's name?",
+   "options": [
+    "country.name.common",
+    "country.name",
+    "country[name]",
+    "country.common"
+   ],
+   "answer": 0,
+   "explain": "name is an object with a common field."
+  },
+  {
+   "type": "choice",
+   "topic": "Countries",
+   "prompt": "How do you get the capital if capital is an array?",
+   "options": [
+    "country.capital[0]",
+    "country.capital",
+    "country.capital.first",
+    "country.capital(0)"
+   ],
+   "answer": 0,
+   "explain": "The first array element has index 0."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Countries",
+   "prompt": "If a country has no capital the code could break, so a check is needed.",
+   "answer": true,
+   "explain": "An empty array gives undefined for capital[0]."
+  },
+  {
+   "type": "choice",
+   "topic": "Functions",
+   "prompt": "Why was createCard moved into a function?",
+   "options": [
+    "The code is shorter and it can be reused many times",
+    "To break the code",
+    "No reason"
+   ],
+   "answer": 0,
+   "explain": "A function packs repeated code."
+  },
+  {
+   "type": "fill",
+   "topic": "Search",
+   "prompt": "Fill in the blank",
+   "text": "To search regardless of case we convert text to lowercase: .___()",
+   "answer": [
+    "toLowerCase"
+   ],
+   "extra": [
+    "toUpperCase",
+    "includes",
+    "filter"
+   ],
+   "explain": "toLowerCase makes lowercase letters."
+  },
+  {
+   "type": "choice",
+   "topic": "Search",
+   "prompt": "Which event fires on every typed letter?",
+   "options": [
+    "input",
+    "click",
+    "load",
+    "submit"
+   ],
+   "answer": 0,
+   "explain": "The input event from lesson 20."
+  },
+  {
+   "type": "choice",
+   "topic": "Search",
+   "prompt": "Which method checks that a string contains a piece of text?",
+   "options": [
+    "includes",
+    "forEach",
+    "append",
+    "slice"
+   ],
+   "answer": 0,
+   "explain": "\"Japan\".includes(\"jap\") after toLowerCase is true."
+  },
+  {
+   "type": "match",
+   "topic": "Search",
+   "prompt": "Match the code part and its role",
+   "pairs": [
+    [
+     "allCountries",
+     "Storage of all data"
+    ],
+    [
+     "render(list)",
+     "Redraws the list"
+    ],
+    [
+     "filter",
+     "Keeps the matches"
+    ]
+   ],
+   "explain": "Three parts of an app with search."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Search",
+   "prompt": "The list must be cleared before drawing again.",
+   "answer": true,
+   "explain": "Otherwise the cards pile up."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! The finale of the lesson: you choose an API yourself, take someone else's data and build an app with search you will be proud to show your friends.",
+  "sections": [
+   {
+    "title": "How to read someone else's API",
+    "slides": [
+     {
+      "text": "Every API has its own response format: for one the data is an array, for another it is an object with an array inside. Three steps: 1) **open the address in the browser**, 2) **`console.log(data)`** to see the shape, 3) decide which fields you need.",
+      "emoji": "🧭"
+     },
+     {
+      "text": "For example, in the countries API the name is `country.name.common` (inside the `name` object), the flag is `country.flags.png` and the capital is an **array**: `country.capital[0]` (some countries have none, so the array is empty).",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Response shape",
+      "prompt": "What is the first thing to do with a new API?",
+      "options": [
+       "Look at the response shape in the console",
+       "Write styles right away",
+       "Guess"
+      ],
+      "answer": 0,
+      "explain": "Look first, write later."
+     }
+    ]
+   },
+   {
+    "title": "Country cards",
+    "slides": [
+     {
+      "text": "The formula is familiar: create → fill → add. A country card has four parts: a **flag** (`img`, address in `src`), a **name**, a **capital**, a **population**. We take the first 12 with `slice(0, 12)`.",
+      "emoji": "🏳️",
+      "code": "const flag = document.createElement(\"img\");\nflag.src = country.flags.png;\n\nconst capital = document.createElement(\"p\");\ncapital.textContent = \"Столица: \" + (country.capital && country.capital[0] ? country.capital[0] : \"—\");\n\nconst people = document.createElement(\"p\");\npeople.textContent = \"Население: \" + country.population.toLocaleString(\"ru-RU\");"
+     },
+     {
+      "text": "The capital line is guarded by a check: \"if there is a capital take the first, otherwise put a dash\". That way the page does not break for a country without a capital."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Countries",
+      "prompt": "Why does the capital have square brackets?",
+      "options": [
+       "It is an array: we take capital[0]",
+       "It is a typo",
+       "It looks nicer"
+      ],
+      "answer": 0,
+      "explain": "A country can have several capitals."
+     }
+    ]
+   },
+   {
+    "title": "createCard and render",
+    "slides": [
+     {
+      "text": "The code got long, so we move the card into a function **`createCard(country)`**: it receives a country and **returns** a ready card (lesson 16). The **`render(countries)`** function clears the list (`list.innerHTML = \"\"`) and draws the cards again.",
+      "emoji": "🧩",
+      "code": "function createCard(country) {\n  const card = document.createElement(\"div\");\n  card.classList.add(\"card\");\n  // ... флаг, название, столица\n  return card;\n}\n\nfunction render(countries) {\n  list.innerHTML = \"\";\n  countries.slice(0, 24).forEach((country) => {\n    list.append(createCard(country));\n  });\n}"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Functions",
+      "prompt": "What does createCard(country) do?",
+      "options": [
+       "Returns a ready card",
+       "Deletes the country",
+       "Loads data"
+      ],
+      "answer": 0,
+      "explain": "A lesson 16 function with return."
+     }
+    ]
+   },
+   {
+    "title": "Search: input + filter",
+    "slides": [
+     {
+      "text": "Search = two familiar things: the **`input`** event (lesson 20) fires on every letter and the **`filter`** method (lesson 17) keeps only the matches. We keep all countries in `allCountries` so we filter instead of going to the server again.",
+      "emoji": "🔍",
+      "code": "search.addEventListener(\"input\", () => {\n  const text = search.value.toLowerCase();\n  const found = allCountries.filter((country) => {\n    return country.name.common.toLowerCase().includes(text);\n  });\n  render(found);\n});"
+     },
+     {
+      "text": "`.toLowerCase()` converts to lowercase so Japan, japan and JAPAN are found the same way. `.includes(text)` means \"does the string contain this piece\". Filter **`allCountries`**, not the already filtered list!",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Search",
+      "prompt": "What do we filter when searching?",
+      "options": [
+       "The whole saved allCountries array",
+       "The list already shown on screen",
+       "Only the first country"
+      ],
+      "answer": 0,
+      "explain": "Otherwise search \"breaks\" after the first letter."
+     }
+    ]
+   }
+  ]
+ }
+}

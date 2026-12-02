@@ -1,0 +1,125 @@
+{
+ "lessonId": "lesson-21-fetch-p2",
+ "allow": [
+  "html",
+  "css",
+  "js"
+ ],
+ "topic": {
+  "ru": "fetch",
+  "uz": "fetch",
+  "en": "fetch"
+ },
+ "sections": {
+  "1": {
+   "title": {
+    "ru": "fetch",
+    "uz": "fetch",
+    "en": "fetch"
+   },
+   "intro": {
+    "ru": "Запросим список пользователей с сервера.",
+    "uz": "Serverdan foydalanuvchilar ro'yxatini so'raymiz.",
+    "en": "Let's request a list of users from a server."
+   },
+   "files": {
+    "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <ul class=\"users\"></ul>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+    "style.css": "",
+    "script.js": ""
+   },
+   "steps": [
+    {
+     "file": "script.js",
+     "re": "fetch\\(\\s*[\"\\']https?://",
+     "say": {
+      "ru": "`fetch(\"https://jsonplaceholder.typicode.com/users\")`",
+      "uz": "`fetch(\"https://jsonplaceholder.typicode.com/users\")`",
+      "en": "`fetch(\"https://jsonplaceholder.typicode.com/users\")`"
+     },
+     "show": "fetch(\"https://jsonplaceholder.typicode.com/users\")"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.then\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>\\s*\\w+\\.json\\(\\s*\\)\\s*\\)",
+     "say": {
+      "ru": "Ответ в данные: `.then((res) => res.json())`",
+      "uz": "Javobni ma'lumotga: `.then((res) => res.json())`",
+      "en": "Response to data: `.then((res) => res.json())`"
+     },
+     "show": ".then((res) => res.json())"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.then\\([\\s\\S]*\\.then\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>",
+     "say": {
+      "ru": "И второй then: `.then((data) => console.log(data))`",
+      "uz": "Va ikkinchi then: `.then((data) => console.log(data))`",
+      "en": "And a second then: `.then((data) => console.log(data))`"
+     },
+     "show": ".then((data) => console.log(data))"
+    }
+   ],
+   "open": "script.js"
+  }
+ },
+ "homework": {
+  "title": {
+   "ru": "Задачи ✅ / ⬜",
+   "uz": "Vazifalar ✅ / ⬜",
+   "en": "Tasks ✅ / ⬜"
+  },
+  "intro": {
+   "ru": "Получи список задач и выведи каждую в консоль: ✅ — сделана, ⬜ — нет.",
+   "uz": "Vazifalar ro'yxatini ol va har birini konsolga chiqar: ✅ — bajarilgan, ⬜ — yo'q.",
+   "en": "Fetch the task list and print each one to the console: ✅ done, ⬜ not done."
+  },
+  "files": {
+   "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+   "style.css": "",
+   "script.js": "// Адрес: https://jsonplaceholder.typicode.com/todos?_limit=10\n"
+  },
+  "steps": [
+   {
+    "file": "script.js",
+    "re": "fetch\\(\\s*[\"\\']https?://[^\"\\']*todos",
+    "say": {
+     "ru": "Запрос: `fetch(\".../todos?_limit=10\")`",
+     "uz": "So'rov: `fetch(\".../todos?_limit=10\")`",
+     "en": "Request: `fetch(\".../todos?_limit=10\")`"
+    },
+    "show": "fetch(\"https://jsonplaceholder.typicode.com/todos?_limit=10\")\n  .then((res) => res.json())\n  .then((todos) => {\n\n  });"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.forEach\\(",
+    "say": {
+     "ru": "Пройди по задачам: `todos.forEach(...)`",
+     "uz": "Vazifalar bo'ylab o't: `todos.forEach(...)`",
+     "en": "Go through the tasks: `todos.forEach(...)`"
+    },
+    "show": "todos.forEach((todo) => {\n\n});"
+   },
+   {
+    "file": "script.js",
+    "re": "completed[\\s\\S]*(✅|⬜)|(✅|⬜)[\\s\\S]*completed",
+    "say": {
+     "ru": "✅ или ⬜ по `todo.completed`",
+     "uz": "`todo.completed` bo'yicha ✅ yoki ⬜",
+     "en": "✅ or ⬜ by `todo.completed`"
+    },
+    "show": "console.log((todo.completed ? \"✅ \" : \"⬜ \") + todo.title);"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.catch\\(",
+    "say": {
+     "ru": "И `.catch` на случай ошибки",
+     "uz": "Va xato bo'lsa `.catch`",
+     "en": "And `.catch` in case of an error"
+    },
+    "show": ".catch((error) => console.log(\"Ошибка:\", error.message));"
+   }
+  ],
+  "open": "script.js"
+ }
+}

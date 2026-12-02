@@ -1,0 +1,220 @@
+{
+ "title": "21-dars. Fetch API va JSON — 1-qism: JSON",
+ "description": "Ma'lumotlar internetda qanday yuradi: JSON, uchta qoida, stringify va parse",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "JSON",
+   "prompt": "JSON — matn ko'rinishidagi, JS obyektiga o'xshash ma'lumot formati.",
+   "answer": true,
+   "explain": "Ma'lumotlar internetda shunday yuradi."
+  },
+  {
+   "type": "choice",
+   "topic": "JSON",
+   "prompt": "Saytlarga JSON nima uchun kerak?",
+   "options": [
+    "Ma'lumotni olish va yuborish uchun",
+    "Tugmalarni bo'yash uchun",
+    "Hujjatlarni chop etish uchun"
+   ],
+   "answer": 0,
+   "explain": "JSON — ma'lumot uzatish «tili»."
+  },
+  {
+   "type": "choice",
+   "topic": "Qoidalar",
+   "prompt": "Qaysi yozuv — JSON?",
+   "options": [
+    "{ \"age\": 14 }",
+    "{ age: 14 }",
+    "{ 'age': 14 }",
+    "{ \"age\": 14, }"
+   ],
+   "answer": 0,
+   "explain": "Kalit qo'sh tirnoqda va ortiqcha verguldan xoli."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Qoidalar",
+   "prompt": "JSON da satrlarni bittalik tirnoqda yozish mumkin.",
+   "answer": false,
+   "explain": "Faqat qo'sh tirnoq: \"Ali\"."
+  },
+  {
+   "type": "choice",
+   "topic": "Qoidalar",
+   "prompt": "JSON da nimani saqlab bo'lmaydi?",
+   "options": [
+    "Funksiyalar",
+    "Sonlar",
+    "Ro'yxatlar"
+   ],
+   "answer": 0,
+   "explain": "Faqat ma'lumot: matn, son, true/false, null, ro'yxat, obyekt."
+  },
+  {
+   "type": "choice",
+   "topic": "stringify va parse",
+   "prompt": "JSON.stringify nima qiladi?",
+   "options": [
+    "Obyektni matnga o'raydi",
+    "Matnni obyektga ochadi",
+    "Yig'indini hisoblaydi"
+   ],
+   "answer": 0,
+   "explain": "stringify — o'rash."
+  },
+  {
+   "type": "fill",
+   "topic": "stringify va parse",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Matndan obyekt olish uchun JSON.___(text) yozamiz",
+   "answer": [
+    "parse"
+   ],
+   "extra": [
+    "stringify",
+    "fetch",
+    "then"
+   ],
+   "explain": "parse — ochish."
+  },
+  {
+   "type": "match",
+   "topic": "stringify va parse",
+   "prompt": "Amal va usulni bog'la",
+   "pairs": [
+    [
+     "Obyekt → matn",
+     "JSON.stringify"
+    ],
+    [
+     "Matn → obyekt",
+     "JSON.parse"
+    ]
+   ],
+   "explain": "Posilkani o'rash va ochish."
+  },
+  {
+   "type": "choice",
+   "topic": "Amaliyot",
+   "prompt": "Kod nimani chiqaradi?",
+   "options": [
+    "Ali",
+    "{\"name\":\"Ali\"}",
+    "undefined",
+    "Xato"
+   ],
+   "answer": 0,
+   "explain": "parse dan keyin obyekt olamiz, back.name = \"Ali\".",
+   "code": "const text = '{\"name\":\"Ali\"}';\nconst back = JSON.parse(text);\nconsole.log(back.name);"
+  },
+  {
+   "type": "truefalse",
+   "topic": "Amaliyot",
+   "prompt": "JSON.stringify satr (matn) qaytaradi.",
+   "answer": true,
+   "explain": "Aynan matn internetda yuradi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun saytlar serverlardan ma'lumotni qanday olishini bilib olamiz. Hammasi JSON formatidan boshlanadi — dasturlar muloqot qiladigan «til».",
+  "sections": [
+   {
+    "title": "JSON nima uchun kerak",
+    "slides": [
+     {
+      "text": "Hozirgacha hamma ma'lumotni kodda **qo'lda** yozdik. Haqiqiy saytlar esa ularni **serverdan** oladi: yangiliklar, ob-havo, tovarlar ro'yxati. Internet orqali ma'lumotlar **matn** bo'lib yuradi.",
+      "emoji": "📦"
+     },
+     {
+      "text": "**JSON** — ma'lumotlarning matn formati, JavaScript obyektiga juda o'xshaydi. Uni barcha dasturlash tillari tushunadi, shuning uchun u dasturlarning «umumiy tili»ga aylandi."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "JSON",
+      "prompt": "JSON — ma'lumotlarning matn formati.",
+      "answer": true,
+      "explain": "Ma'lumotlar internetda aynan matn bo'lib yuradi."
+     }
+    ]
+   },
+   {
+    "title": "JSON ning uchta qoidasi",
+    "slides": [
+     {
+      "text": "JSON JS obyektidan qattiqroq. 1-qoida: **kalitlar — qo'sh tirnoqda**. 2-qoida: **satrlar ham qo'sh tirnoqda** (bittalik mumkin emas). 3-qoida: **oxirgi elementdan keyin vergul yo'q**.",
+      "emoji": "📏",
+      "code": "// Объект JS\nconst user = { name: 'Ali', age: 14 };\n\n// Тот же объект в JSON\n{ \"name\": \"Ali\", \"age\": 14 }"
+     },
+     {
+      "text": "JSON da izohlar va funksiyalar yo'q. Faqat **matn, sonlar, true/false, null, ro'yxatlar `[ ]` va obyektlar `{ }`**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Qoidalar",
+      "prompt": "Qaysi yozuv to'g'ri JSON?",
+      "options": [
+       "{ \"name\": \"Ali\" }",
+       "{ name: 'Ali' }",
+       "{ 'name': 'Ali' }"
+      ],
+      "answer": 0,
+      "explain": "Kalitlar va satrlar faqat qo'sh tirnoqda."
+     }
+    ]
+   },
+   {
+    "title": "stringify va parse",
+    "slides": [
+     {
+      "text": "Ikki sehrli usul. **`JSON.stringify(obyekt)`** — obyektni **matnga** o'raydi (yuborish uchun). **`JSON.parse(matn)`** — matnni qayta **obyektga** ochadi (ishlash uchun).",
+      "emoji": "🎁",
+      "code": "const user = { name: \"Ali\", age: 14 };\n\nconst text = JSON.stringify(user);\nconsole.log(text);        // {\"name\":\"Ali\",\"age\":14}\n\nconst back = JSON.parse(text);\nconsole.log(back.name);   // Ali"
+     },
+     {
+      "text": "Posilka kabi eslab qol: **stringify** — o'radi, **parse** — ochdi. Avval o'rash, keyin yo'l, keyin ochish.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "stringify va parse",
+      "prompt": "JSON.parse nima qiladi?",
+      "options": [
+       "Matnni obyektga aylantiradi",
+       "Obyektni matnga aylantiradi",
+       "Ma'lumotni o'chiradi"
+      ],
+      "answer": 0,
+      "explain": "parse — matnni «ochish»."
+     }
+    ]
+   },
+   {
+    "title": "Amaliyot: o'z JSON ingiz",
+    "slides": [
+     {
+      "text": "Amaliyot: **o'zingni** obyekt bilan tasvirla (ism, yosh, sevimli fan), `stringify` bilan JSON ga o'ra, `parse` bilan och va bitta maydonni chiqar. Diqqat: `parse` dan keyin maydonlar yana nuqta orqali olinadi: `back.name`."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Amaliyot",
+      "prompt": "JSON.parse dan keyin obyekt maydonlari xuddi shunday, nuqta orqali olinadi.",
+      "answer": true,
+      "explain": "parse oddiy JS obyektini qaytaradi."
+     }
+    ]
+   }
+  ]
+ }
+}

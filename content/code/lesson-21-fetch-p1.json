@@ -1,0 +1,125 @@
+{
+ "lessonId": "lesson-21-fetch-p1",
+ "allow": [
+  "html",
+  "css",
+  "js"
+ ],
+ "topic": {
+  "ru": "JSON",
+  "uz": "JSON",
+  "en": "JSON"
+ },
+ "sections": {
+  "2": {
+   "title": {
+    "ru": "Упаковка и распаковка",
+    "uz": "O'rash va ochish",
+    "en": "Packing and unpacking"
+   },
+   "intro": {
+    "ru": "Упакуй объект в JSON и распакуй обратно.",
+    "uz": "Obyektni JSON ga o'ra va qayta och.",
+    "en": "Pack the object into JSON and unpack it again."
+   },
+   "files": {
+    "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+    "style.css": "",
+    "script.js": "const user = { name: \"Ali\", age: 14 };\n"
+   },
+   "steps": [
+    {
+     "file": "script.js",
+     "re": "JSON\\.stringify\\(\\s*\\w+\\s*\\)",
+     "say": {
+      "ru": "Упакуй: `JSON.stringify(user)`",
+      "uz": "O'ra: `JSON.stringify(user)`",
+      "en": "Pack: `JSON.stringify(user)`"
+     },
+     "show": "const text = JSON.stringify(user);"
+    },
+    {
+     "file": "script.js",
+     "re": "JSON\\.parse\\(\\s*\\w+\\s*\\)",
+     "say": {
+      "ru": "Распакуй: `JSON.parse(text)`",
+      "uz": "Och: `JSON.parse(text)`",
+      "en": "Unpack: `JSON.parse(text)`"
+     },
+     "show": "const back = JSON.parse(text);"
+    },
+    {
+     "file": "script.js",
+     "re": "console\\.log\\(\\s*\\w+\\.name\\s*\\)",
+     "say": {
+      "ru": "Выведи имя: `console.log(back.name)`",
+      "uz": "Ismni chiqar: `console.log(back.name)`",
+      "en": "Print the name: `console.log(back.name)`"
+     },
+     "show": "console.log(back.name);"
+    }
+   ],
+   "open": "script.js"
+  }
+ },
+ "homework": {
+  "title": {
+   "ru": "Мой JSON про себя",
+   "uz": "O'zim haqimda JSON",
+   "en": "My own JSON"
+  },
+  "intro": {
+   "ru": "Опиши себя объектом, упакуй в JSON, распакуй и выведи одно поле.",
+   "uz": "O'zingni obyekt bilan tasvirla, JSON ga o'ra, och va bitta maydonni chiqar.",
+   "en": "Describe yourself with an object, pack it into JSON, unpack it and print one field."
+  },
+  "files": {
+   "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+   "style.css": "",
+   "script.js": "// Опиши себя: имя, возраст, любимый предмет\n"
+  },
+  "steps": [
+   {
+    "file": "script.js",
+    "re": "const\\s+\\w+\\s*=\\s*\\{[\\s\\S]*name[\\s\\S]*\\}",
+    "say": {
+     "ru": "Объект про себя: `const me = { name: \"...\", age: 14 }`",
+     "uz": "O'zing haqingda obyekt: `const me = { name: \"...\", age: 14 }`",
+     "en": "An object about you: `const me = { name: \"...\", age: 14 }`"
+    },
+    "show": "const me = { name: \"Aziz\", age: 14, subject: \"JS\" };"
+   },
+   {
+    "file": "script.js",
+    "re": "JSON\\.stringify\\(",
+    "say": {
+     "ru": "Упакуй: `JSON.stringify(me)`",
+     "uz": "O'ra: `JSON.stringify(me)`",
+     "en": "Pack: `JSON.stringify(me)`"
+    },
+    "show": "const text = JSON.stringify(me);"
+   },
+   {
+    "file": "script.js",
+    "re": "JSON\\.parse\\(",
+    "say": {
+     "ru": "Распакуй: `JSON.parse(text)`",
+     "uz": "Och: `JSON.parse(text)`",
+     "en": "Unpack: `JSON.parse(text)`"
+    },
+    "show": "const back = JSON.parse(text);"
+   },
+   {
+    "file": "script.js",
+    "re": "console\\.log\\(\\s*\\w+\\.\\w+\\s*\\)",
+    "say": {
+     "ru": "Выведи одно поле: `console.log(back.name)`",
+     "uz": "Bitta maydonni chiqar: `console.log(back.name)`",
+     "en": "Print one field: `console.log(back.name)`"
+    },
+    "show": "console.log(back.name);"
+   }
+  ],
+  "open": "script.js"
+ }
+}

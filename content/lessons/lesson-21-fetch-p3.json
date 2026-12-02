@@ -1,0 +1,215 @@
+{
+ "id": "lesson-21-fetch-p3",
+ "order": 21,
+ "emoji": "🖼️",
+ "title": "Урок 21. Fetch API и JSON — часть 3: данные на страницу",
+ "description": "Карточки на странице, «Загрузка…», сообщение об ошибке, textContent и безопасность",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Три шага",
+   "prompt": "Что делает document.createElement(\"div\")?",
+   "options": [
+    "Создаёт новый элемент",
+    "Удаляет страницу",
+    "Загружает данные"
+   ],
+   "answer": 0,
+   "explain": "Он ещё не на странице: его надо добавить."
+  },
+  {
+   "type": "choice",
+   "topic": "Три шага",
+   "prompt": "Карточка создана, но её не видно. Чего не хватает?",
+   "options": [
+    "list.append(card)",
+    "card.hide()",
+    "card.show()",
+    "fetch(card)"
+   ],
+   "answer": 0,
+   "explain": "Без append элемент не попадает на страницу."
+  },
+  {
+   "type": "fill",
+   "topic": "Три шага",
+   "prompt": "Вставь пропущенное",
+   "text": "Текст в элемент записываем через el.___ = \"...\"",
+   "answer": [
+    "textContent"
+   ],
+   "extra": [
+    "innerHTML",
+    "style",
+    "append"
+   ],
+   "explain": "textContent — безопасный текст."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Карточки",
+   "prompt": "Код создания карточки повторится для каждого пользователя внутри forEach.",
+   "answer": true,
+   "explain": "Один код — много карточек."
+  },
+  {
+   "type": "choice",
+   "topic": "Карточки",
+   "prompt": "Что делает card.append(name, email)?",
+   "options": [
+    "Добавляет в карточку оба элемента",
+    "Удаляет их",
+    "Копирует карточку"
+   ],
+   "answer": 0,
+   "explain": "В append можно передать несколько элементов."
+  },
+  {
+   "type": "choice",
+   "topic": "Загрузка",
+   "prompt": "Что покажем пользователю при ошибке запроса?",
+   "options": [
+    "Понятное сообщение",
+    "Красный текст консоли",
+    "Пустую страницу"
+   ],
+   "answer": 0,
+   "explain": "Пользователь не смотрит в консоль."
+  },
+  {
+   "type": "choice",
+   "topic": "Загрузка",
+   "prompt": "Как проверить, что сообщение об ошибке работает?",
+   "options": [
+    "DevTools → Network → Offline",
+    "Перезагрузить компьютер",
+    "Закрыть вкладку"
+   ],
+   "answer": 0,
+   "explain": "Offline имитирует отсутствие интернета."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Загрузка",
+   "prompt": "Сообщение «Загрузка…» ставят до запроса.",
+   "answer": true,
+   "explain": "Пока данные идут."
+  },
+  {
+   "type": "choice",
+   "topic": "Безопасность",
+   "prompt": "Чем безопаснее выводить чужие данные?",
+   "options": [
+    "textContent",
+    "innerHTML",
+    "eval",
+    "document.write"
+   ],
+   "answer": 0,
+   "explain": "textContent не выполняет чужой код."
+  }
+ ],
+ "learn": {
+  "intro": "Привет! В консоли мы уже видим данные. Сегодня выведем их на страницу: карточки, «Загрузка…» и понятное сообщение об ошибке.",
+  "sections": [
+   {
+    "title": "Создать — наполнить — добавить",
+    "slides": [
+     {
+      "text": "Чтобы появилось что-то новое на странице, нужны **три шага**, как в уроке 19: 1) **создать** элемент (`createElement`), 2) **наполнить** его (`textContent`), 3) **добавить** на страницу (`append`).",
+      "emoji": "🧱",
+      "code": "const card = document.createElement(\"div\");   // 1. создать\ncard.textContent = user.name;                       // 2. наполнить\nlist.append(card);                                  // 3. добавить"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Три шага",
+      "prompt": "Какой порядок правильный?",
+      "options": [
+       "Создать → наполнить → добавить",
+       "Добавить → создать → наполнить",
+       "Наполнить → добавить → создать"
+      ],
+      "answer": 0,
+      "explain": "Нельзя добавить то, чего ещё нет."
+     }
+    ]
+   },
+   {
+    "title": "Карточки для каждого",
+    "slides": [
+     {
+      "text": "Соединяем `forEach` (урок 17) и три шага: для **каждого** пользователя создаём карточку с именем, почтой и городом. Стили (`.card`) уже готовы, мы только «надеваем» класс: `classList.add(\"card\")`.",
+      "emoji": "🃏",
+      "code": "data.forEach((user) => {\n  const card = document.createElement(\"div\");\n  card.classList.add(\"card\");\n\n  const name = document.createElement(\"h3\");\n  name.textContent = user.name;\n\n  const email = document.createElement(\"p\");\n  email.textContent = user.email;\n\n  card.append(name, email);\n  list.append(card);\n});"
+     },
+     {
+      "text": "`card.append(name, email)` — в `append` можно передать **сразу несколько** элементов. Вложенные поля достаём через точку: `user.address.city`."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Карточки",
+      "prompt": "Как получить город пользователя из user.address?",
+      "options": [
+       "user.address.city",
+       "user.city.address",
+       "user[address][city]",
+       "user.address(city)"
+      ],
+      "answer": 0,
+      "explain": "Вложенный объект — через две точки."
+     }
+    ]
+   },
+   {
+    "title": "Загрузка и ошибка",
+    "slides": [
+     {
+      "text": "Пока данные идут, пользователь не должен смотреть на пустоту. Перед запросом пишем **«Загрузка…»**, при успехе меняем на счётчик, при ошибке — **понятное сообщение**, а не красный текст консоли.",
+      "emoji": "⏳",
+      "code": "status.textContent = \"Загрузка…\";\n\nfetch(url)\n  .then((response) => {\n    if (!response.ok) { throw new Error(\"Код \" + response.status); }\n    return response.json();\n  })\n  .then((data) => { status.textContent = \"Пользователей: \" + data.length; })\n  .catch((error) => { status.textContent = \"Не удалось загрузить 🙁\"; });"
+     },
+     {
+      "text": "Проверь себя: DevTools → вкладка **Network** → **Offline** → обнови страницу. Если приложение вежливо пишет об ошибке, ты всё сделала правильно.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Загрузка",
+      "prompt": "Где ставят «Загрузка…»?",
+      "options": [
+       "Перед запросом",
+       "После ответа",
+       "Вместо страницы"
+      ],
+      "answer": 0,
+      "explain": "Пока ждём — человек видит, что идёт загрузка."
+     }
+    ]
+   },
+   {
+    "title": "textContent и безопасность",
+    "slides": [
+     {
+      "text": "Почему `textContent`, а не `innerHTML`? Данные пришли **с чужого сервера**. `textContent` показывает их как **простой текст**, и чужой код на нашей странице не выполнится. Правило: **чужие данные — только через `textContent`**.",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Безопасность",
+      "prompt": "Данные с чужого сервера лучше выводить через textContent.",
+      "answer": true,
+      "explain": "Так чужой код не выполнится."
+     }
+    ]
+   }
+  ]
+ }
+}

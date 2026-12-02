@@ -1,0 +1,258 @@
+{
+ "id": "lesson-21-fetch-p2",
+ "order": 21,
+ "emoji": "🌐",
+ "title": "Урок 21. Fetch API и JSON — часть 2: fetch",
+ "description": "Сервер и API, fetch, promise, .then, response.json(), .catch и данные в консоли",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "API",
+   "prompt": "Что делает сервер?",
+   "options": [
+    "Получает запрос и присылает ответ",
+    "Красит страницу",
+    "Печатает документы"
+   ],
+   "answer": 0,
+   "explain": "Клиент спрашивает, сервер отвечает."
+  },
+  {
+   "type": "choice",
+   "topic": "fetch",
+   "prompt": "Для чего нужен fetch?",
+   "options": [
+    "Чтобы получить данные с сервера",
+    "Чтобы покрасить кнопку",
+    "Чтобы создать переменную"
+   ],
+   "answer": 0,
+   "explain": "fetch — «сходи за данными»."
+  },
+  {
+   "type": "truefalse",
+   "topic": "promise",
+   "prompt": "Данные от fetch приходят мгновенно, поэтому promise не нужен.",
+   "answer": false,
+   "explain": "Интернет не мгновенный, поэтому и нужно «обещание»."
+  },
+  {
+   "type": "choice",
+   "topic": "promise",
+   "prompt": "Что такое promise?",
+   "options": [
+    "«Обещание» данных, которые придут позже",
+    "Тип переменной для текста",
+    "Кнопка"
+   ],
+   "answer": 0,
+   "explain": "Как талон в очереди."
+  },
+  {
+   "type": "choice",
+   "topic": ".then и .catch",
+   "prompt": "Что произойдёт, если нет интернета?",
+   "options": [
+    "Сработает .catch",
+    "Сработает .then",
+    "Страница закроется"
+   ],
+   "answer": 0,
+   "explain": ".catch ловит ошибки."
+  },
+  {
+   "type": "order",
+   "topic": ".then и .catch",
+   "prompt": "Собери цепочку fetch",
+   "tokens": [
+    "fetch(url)",
+    ".then(r => r.json())",
+    ".then(d => console.log(d))",
+    ".catch(e => console.log(e))"
+   ],
+   "extra": [],
+   "explain": "Запрос → в объект → вывод → ловим ошибку."
+  },
+  {
+   "type": "fill",
+   "topic": ".then и .catch",
+   "prompt": "Вставь пропущенное",
+   "text": "Какой метод превращает ответ в объект JS? response.___()",
+   "answer": [
+    "json"
+   ],
+   "extra": [
+    "parse",
+    "text",
+    "ok"
+   ],
+   "explain": "response.json()."
+  },
+  {
+   "type": "truefalse",
+   "topic": ".catch",
+   "prompt": "response.ok равно true, если сервер ответил успешно.",
+   "answer": true,
+   "explain": "Так проверяем, всё ли в порядке."
+  },
+  {
+   "type": "choice",
+   "topic": "Данные",
+   "prompt": "Какой метод пройдёт по каждому пользователю из data?",
+   "options": [
+    "data.forEach(...)",
+    "data.fetch(...)",
+    "data.then(...)",
+    "data.json(...)"
+   ],
+   "answer": 0,
+   "explain": "forEach — урок 17."
+  },
+  {
+   "type": "choice",
+   "topic": "Данные",
+   "prompt": "Что выведет код, если data — массив из 10 пользователей?",
+   "options": [
+    "10",
+    "0",
+    "undefined",
+    "name"
+   ],
+   "answer": 0,
+   "explain": "length — длина массива.",
+   "code": "console.log(data.length);"
+  }
+ ],
+ "learn": {
+  "intro": "Привет! Сегодня наша программа впервые «сходит» в интернет за данными. Научимся делать запрос, ждать ответ и ловить ошибки.",
+  "sections": [
+   {
+    "title": "Сервер и API",
+    "slides": [
+     {
+      "text": "Данные лежат на **сервере** — это компьютер в интернете. Мы (**клиент**) отправляем **запрос** по адресу (URL), а сервер присылает **ответ**. Как в кафе: ты заказываешь — официант приносит.",
+      "emoji": "☁️"
+     },
+     {
+      "text": "**API** — это «меню» сервера: список адресов, по которым можно получить данные. Для учёбы есть бесплатные API, например `jsonplaceholder.typicode.com/users` — список выдуманных пользователей."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "API",
+      "prompt": "Что такое API?",
+      "options": [
+       "«Меню» сервера: адреса, откуда берём данные",
+       "Вид шрифта",
+       "Браузер"
+      ],
+      "answer": 0,
+      "explain": "API говорит, какие данные и где можно получить."
+     }
+    ]
+   },
+   {
+    "title": "fetch и promise",
+    "slides": [
+     {
+      "text": "**`fetch(адрес)`** — команда «сходи на сервер за данными». Она возвращает **promise** — «обещание»: данные придут чуть позже, не мгновенно (интернет не мгновенный).",
+      "emoji": "🤝",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")"
+     },
+     {
+      "text": "Promise — как талон в очереди: сначала ты его получаешь, а результат приходит потом. Что делать, когда результат пришёл, мы скажем через **`.then`**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "promise",
+      "prompt": "Что такое promise?",
+      "options": [
+       "«Обещание», что данные придут позже",
+       "Готовые данные",
+       "Ошибка"
+      ],
+      "answer": 0,
+      "explain": "Данные приходят не мгновенно."
+     }
+    ]
+   },
+   {
+    "title": ".then, json() и .catch",
+    "slides": [
+     {
+      "text": "`.then(…)` — что делать, когда результат пришёл. Сначала ответ **сырой**, и `response.json()` превращает его в объект JS. Получается цепочка из двух `then`.",
+      "emoji": "⛓️",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")\n  .then((response) => response.json())\n  .then((data) => console.log(data))\n  .catch((error) => console.log(\"Ошибка:\", error));"
+     },
+     {
+      "text": "`.catch(…)` — что делать, если случилась беда: пропал интернет или сервер не ответил. Без `.catch` ошибка «падает» красным текстом в консоль. Не забывай `response.ok`: он `true`, если сервер ответил успешно.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": ".catch",
+      "prompt": "Что произойдёт, если пропадёт интернет?",
+      "options": [
+       "Сработает .catch",
+       "Сработает второй .then",
+       "Ничего"
+      ],
+      "answer": 0,
+      "explain": ".catch ловит ошибки запроса."
+     },
+     {
+      "type": "fill",
+      "topic": ".then",
+      "prompt": "Вставь пропущенное",
+      "text": "Метод ___ превращает ответ в объект JS: response.___().",
+      "answer": [
+       "json",
+       "json"
+      ],
+      "extra": [
+       "text",
+       "parse",
+       "ok"
+      ],
+      "explain": "response.json()."
+     }
+    ]
+   },
+   {
+    "title": "Данные в консоли",
+    "slides": [
+     {
+      "text": "Данные чаще всего приходят **массивом объектов**. Сначала смотри на них в консоли: `data.length` — сколько их, `data[0]` — первый, `data[0].name` — поле первого.",
+      "emoji": "🔎",
+      "code": ".then((data) => {\n  console.log(data.length);   // 10\n  console.log(data[0]);       // { id: 1, name: \"Leanne Graham\", ... }\n  data.forEach((user) => console.log(user.name));\n})"
+     },
+     {
+      "text": "Правило программиста: **сначала смотрим, что пришло (console.log), потом пишем код**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Данные",
+      "prompt": "Как получить имя первого пользователя из массива data?",
+      "options": [
+       "data[0].name",
+       "data.name[0]",
+       "data.first",
+       "data[1].name"
+      ],
+      "answer": 0,
+      "explain": "Индексы начинаются с 0."
+     }
+    ]
+   }
+  ]
+ }
+}

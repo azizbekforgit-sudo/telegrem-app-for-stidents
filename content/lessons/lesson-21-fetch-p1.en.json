@@ -1,0 +1,220 @@
+{
+ "title": "Lesson 21. Fetch API and JSON — part 1: JSON",
+ "description": "How data travels across the internet: JSON, three rules, stringify and parse",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "JSON",
+   "prompt": "JSON is a text data format that looks like a JS object.",
+   "answer": true,
+   "explain": "That is how data travels over the internet."
+  },
+  {
+   "type": "choice",
+   "topic": "JSON",
+   "prompt": "Why do websites need JSON?",
+   "options": [
+    "To receive and send data",
+    "To colour buttons",
+    "To print documents"
+   ],
+   "answer": 0,
+   "explain": "JSON is the \"language\" of data transfer."
+  },
+  {
+   "type": "choice",
+   "topic": "Rules",
+   "prompt": "Which one is JSON?",
+   "options": [
+    "{ \"age\": 14 }",
+    "{ age: 14 }",
+    "{ 'age': 14 }",
+    "{ \"age\": 14, }"
+   ],
+   "answer": 0,
+   "explain": "The key is in double quotes and there is no trailing comma."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Rules",
+   "prompt": "In JSON strings may be written in single quotes.",
+   "answer": false,
+   "explain": "Only double quotes: \"Ali\"."
+  },
+  {
+   "type": "choice",
+   "topic": "Rules",
+   "prompt": "What cannot be stored in JSON?",
+   "options": [
+    "Functions",
+    "Numbers",
+    "Lists"
+   ],
+   "answer": 0,
+   "explain": "Only data: text, numbers, true/false, null, lists, objects."
+  },
+  {
+   "type": "choice",
+   "topic": "stringify and parse",
+   "prompt": "What does JSON.stringify do?",
+   "options": [
+    "Packs an object into text",
+    "Unpacks text into an object",
+    "Calculates a sum"
+   ],
+   "answer": 0,
+   "explain": "stringify means pack."
+  },
+  {
+   "type": "fill",
+   "topic": "stringify and parse",
+   "prompt": "Fill in the blank",
+   "text": "To get an object from text we write JSON.___(text)",
+   "answer": [
+    "parse"
+   ],
+   "extra": [
+    "stringify",
+    "fetch",
+    "then"
+   ],
+   "explain": "parse unpacks."
+  },
+  {
+   "type": "match",
+   "topic": "stringify and parse",
+   "prompt": "Match the action and the method",
+   "pairs": [
+    [
+     "Object → text",
+     "JSON.stringify"
+    ],
+    [
+     "Text → object",
+     "JSON.parse"
+    ]
+   ],
+   "explain": "Packing and unpacking a parcel."
+  },
+  {
+   "type": "choice",
+   "topic": "Practice",
+   "prompt": "What does the code print?",
+   "options": [
+    "Ali",
+    "{\"name\":\"Ali\"}",
+    "undefined",
+    "An error"
+   ],
+   "answer": 0,
+   "explain": "After parse we get an object, so back.name is \"Ali\".",
+   "code": "const text = '{\"name\":\"Ali\"}';\nconst back = JSON.parse(text);\nconsole.log(back.name);"
+  },
+  {
+   "type": "truefalse",
+   "topic": "Practice",
+   "prompt": "JSON.stringify returns a string (text).",
+   "answer": true,
+   "explain": "It is text that travels over the internet."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today we find out how websites get data from servers. It all starts with JSON, the \"language\" programs use to talk to each other.",
+  "sections": [
+   {
+    "title": "Why JSON",
+    "slides": [
+     {
+      "text": "So far we wrote all data **by hand** in code. Real websites get it **from a server**: news, weather, product lists. Data travels over the internet as **text**.",
+      "emoji": "📦"
+     },
+     {
+      "text": "**JSON** is a text data format that looks a lot like a JavaScript object. Every programming language understands it, so it became the \"common language\" of programs."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "JSON",
+      "prompt": "JSON is a text data format.",
+      "answer": true,
+      "explain": "Data travels over the internet as text."
+     }
+    ]
+   },
+   {
+    "title": "Three rules of JSON",
+    "slides": [
+     {
+      "text": "JSON is stricter than a JS object. Rule 1: **keys in double quotes**. Rule 2: **strings in double quotes too** (single quotes are not allowed). Rule 3: **no comma after the last item**.",
+      "emoji": "📏",
+      "code": "// Объект JS\nconst user = { name: 'Ali', age: 14 };\n\n// Тот же объект в JSON\n{ \"name\": \"Ali\", \"age\": 14 }"
+     },
+     {
+      "text": "JSON has no comments or functions. Only **text, numbers, true/false, null, lists `[ ]` and objects `{ }`**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Rules",
+      "prompt": "Which is valid JSON?",
+      "options": [
+       "{ \"name\": \"Ali\" }",
+       "{ name: 'Ali' }",
+       "{ 'name': 'Ali' }"
+      ],
+      "answer": 0,
+      "explain": "Keys and strings only in double quotes."
+     }
+    ]
+   },
+   {
+    "title": "stringify and parse",
+    "slides": [
+     {
+      "text": "Two magic methods. **`JSON.stringify(object)`** packs an object into **text** (to send it). **`JSON.parse(text)`** unpacks the text back into an **object** (to work with it).",
+      "emoji": "🎁",
+      "code": "const user = { name: \"Ali\", age: 14 };\n\nconst text = JSON.stringify(user);\nconsole.log(text);        // {\"name\":\"Ali\",\"age\":14}\n\nconst back = JSON.parse(text);\nconsole.log(back.name);   // Ali"
+     },
+     {
+      "text": "Remember it like a parcel: **stringify** packs it, **parse** unpacks it. First the packing, then the journey, then the unpacking.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "stringify and parse",
+      "prompt": "What does JSON.parse do?",
+      "options": [
+       "Turns text into an object",
+       "Turns an object into text",
+       "Deletes data"
+      ],
+      "answer": 0,
+      "explain": "parse means \"to read the text back\"."
+     }
+    ]
+   },
+   {
+    "title": "Practice: your own JSON",
+    "slides": [
+     {
+      "text": "Practice: describe **yourself** with an object (name, age, favourite subject), pack it into JSON with `stringify`, unpack it with `parse` and print one field. Notice that after `parse` the fields are read with a dot again: `back.name`."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Practice",
+      "prompt": "After JSON.parse the object fields are read the same way, with a dot.",
+      "answer": true,
+      "explain": "parse returns an ordinary JS object."
+     }
+    ]
+   }
+  ]
+ }
+}

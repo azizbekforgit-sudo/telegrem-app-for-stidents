@@ -1,0 +1,255 @@
+{
+ "title": "Lesson 21. Fetch API and JSON — part 2: fetch",
+ "description": "Server and API, fetch, promise, .then, response.json(), .catch and data in the console",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "API",
+   "prompt": "What does a server do?",
+   "options": [
+    "Gets a request and sends back an answer",
+    "Paints the page",
+    "Prints documents"
+   ],
+   "answer": 0,
+   "explain": "The client asks, the server answers."
+  },
+  {
+   "type": "choice",
+   "topic": "fetch",
+   "prompt": "What is fetch for?",
+   "options": [
+    "To get data from a server",
+    "To colour a button",
+    "To create a variable"
+   ],
+   "answer": 0,
+   "explain": "fetch means \"go and get the data\"."
+  },
+  {
+   "type": "truefalse",
+   "topic": "promise",
+   "prompt": "Data from fetch arrives instantly, so no promise is needed.",
+   "answer": false,
+   "explain": "The internet is not instant, hence the \"promise\"."
+  },
+  {
+   "type": "choice",
+   "topic": "promise",
+   "prompt": "What is a promise?",
+   "options": [
+    "A \"promise\" of data that will arrive later",
+    "A variable type for text",
+    "A button"
+   ],
+   "answer": 0,
+   "explain": "Like a ticket in a queue."
+  },
+  {
+   "type": "choice",
+   "topic": ".then and .catch",
+   "prompt": "What happens if there is no internet?",
+   "options": [
+    ".catch will run",
+    ".then will run",
+    "The page will close"
+   ],
+   "answer": 0,
+   "explain": ".catch catches errors."
+  },
+  {
+   "type": "order",
+   "topic": ".then and .catch",
+   "prompt": "Build the fetch chain",
+   "tokens": [
+    "fetch(url)",
+    ".then(r => r.json())",
+    ".then(d => console.log(d))",
+    ".catch(e => console.log(e))"
+   ],
+   "extra": [],
+   "explain": "Request → to object → output → catch errors."
+  },
+  {
+   "type": "fill",
+   "topic": ".then and .catch",
+   "prompt": "Fill in the blank",
+   "text": "Which method turns the response into a JS object? response.___()",
+   "answer": [
+    "json"
+   ],
+   "extra": [
+    "parse",
+    "text",
+    "ok"
+   ],
+   "explain": "response.json()."
+  },
+  {
+   "type": "truefalse",
+   "topic": ".catch",
+   "prompt": "response.ok is true when the server answered successfully.",
+   "answer": true,
+   "explain": "That is how we check that all is fine."
+  },
+  {
+   "type": "choice",
+   "topic": "Data",
+   "prompt": "Which method goes through every user in data?",
+   "options": [
+    "data.forEach(...)",
+    "data.fetch(...)",
+    "data.then(...)",
+    "data.json(...)"
+   ],
+   "answer": 0,
+   "explain": "forEach is from lesson 17."
+  },
+  {
+   "type": "choice",
+   "topic": "Data",
+   "prompt": "What does the code print if data is an array of 10 users?",
+   "options": [
+    "10",
+    "0",
+    "undefined",
+    "name"
+   ],
+   "answer": 0,
+   "explain": "length is the length of the array.",
+   "code": "console.log(data.length);"
+  }
+ ],
+ "learn": {
+  "intro": "Hi! Today our program goes onto the internet for data for the first time. You will learn to send a request, wait for the answer and catch errors.",
+  "sections": [
+   {
+    "title": "Server and API",
+    "slides": [
+     {
+      "text": "Data lives on a **server**, a computer on the internet. We (the **client**) send a **request** to an address (URL) and the server sends back a **response**. Like in a cafe: you order, the waiter brings it.",
+      "emoji": "☁️"
+     },
+     {
+      "text": "An **API** is the server's \"menu\": a list of addresses where you can get data. For learning there are free APIs, for example `jsonplaceholder.typicode.com/users`, a list of made-up users."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "API",
+      "prompt": "What is an API?",
+      "options": [
+       "The server's \"menu\": addresses to get data from",
+       "A kind of font",
+       "A browser"
+      ],
+      "answer": 0,
+      "explain": "An API tells you what data you can get and where."
+     }
+    ]
+   },
+   {
+    "title": "fetch and promise",
+    "slides": [
+     {
+      "text": "**`fetch(address)`** is the command \"go to the server for data\". It returns a **promise**: the data will arrive a little later, not instantly (the internet is not instant).",
+      "emoji": "🤝",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")"
+     },
+     {
+      "text": "A promise is like a ticket in a queue: you get it first and the result comes later. What to do when the result arrives we say with **`.then`**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "promise",
+      "prompt": "What is a promise?",
+      "options": [
+       "A \"promise\" that data will arrive later",
+       "Ready data",
+       "An error"
+      ],
+      "answer": 0,
+      "explain": "Data does not arrive instantly."
+     }
+    ]
+   },
+   {
+    "title": ".then, json() and .catch",
+    "slides": [
+     {
+      "text": "`.then(…)` says what to do when the result arrives. At first the response is **raw** and `response.json()` turns it into a JS object. That gives a chain of two `then`s.",
+      "emoji": "⛓️",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")\n  .then((response) => response.json())\n  .then((data) => console.log(data))\n  .catch((error) => console.log(\"Ошибка:\", error));"
+     },
+     {
+      "text": "`.catch(…)` says what to do when something goes wrong: the internet is gone or the server did not answer. Without `.catch` the error falls into the console as red text. Do not forget `response.ok`: it is `true` when the server answered successfully.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": ".catch",
+      "prompt": "What happens if the internet drops?",
+      "options": [
+       ".catch will run",
+       "The second .then will run",
+       "Nothing"
+      ],
+      "answer": 0,
+      "explain": ".catch catches request errors."
+     },
+     {
+      "type": "fill",
+      "topic": ".then",
+      "prompt": "Fill in the blank",
+      "text": "The ___ method turns the response into a JS object: response.___().",
+      "answer": [
+       "json",
+       "json"
+      ],
+      "extra": [
+       "text",
+       "parse",
+       "ok"
+      ],
+      "explain": "response.json()."
+     }
+    ]
+   },
+   {
+    "title": "Data in the console",
+    "slides": [
+     {
+      "text": "Data usually arrives as an **array of objects**. First look at it in the console: `data.length` is how many, `data[0]` is the first, `data[0].name` is a field of the first.",
+      "emoji": "🔎",
+      "code": ".then((data) => {\n  console.log(data.length);   // 10\n  console.log(data[0]);       // { id: 1, name: \"Leanne Graham\", ... }\n  data.forEach((user) => console.log(user.name));\n})"
+     },
+     {
+      "text": "A programmer's rule: **first look at what arrived (console.log), then write the code**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Data",
+      "prompt": "How do you get the first user's name from the array data?",
+      "options": [
+       "data[0].name",
+       "data.name[0]",
+       "data.first",
+       "data[1].name"
+      ],
+      "answer": 0,
+      "explain": "Indexes start at 0."
+     }
+    ]
+   }
+  ]
+ }
+}

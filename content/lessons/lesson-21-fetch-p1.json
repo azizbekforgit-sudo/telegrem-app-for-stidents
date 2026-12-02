@@ -1,0 +1,223 @@
+{
+ "id": "lesson-21-fetch-p1",
+ "order": 21,
+ "emoji": "📦",
+ "title": "Урок 21. Fetch API и JSON — часть 1: JSON",
+ "description": "Как данные едут по интернету: JSON, три правила, stringify и parse",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "JSON",
+   "prompt": "JSON — формат данных в виде текста, похожий на объект JS.",
+   "answer": true,
+   "explain": "Так данные едут по интернету."
+  },
+  {
+   "type": "choice",
+   "topic": "JSON",
+   "prompt": "Зачем сайтам нужен JSON?",
+   "options": [
+    "Чтобы получать и отправлять данные",
+    "Чтобы красить кнопки",
+    "Чтобы печатать документы"
+   ],
+   "answer": 0,
+   "explain": "JSON — «язык» передачи данных."
+  },
+  {
+   "type": "choice",
+   "topic": "Правила",
+   "prompt": "Какая запись — JSON?",
+   "options": [
+    "{ \"age\": 14 }",
+    "{ age: 14 }",
+    "{ 'age': 14 }",
+    "{ \"age\": 14, }"
+   ],
+   "answer": 0,
+   "explain": "Ключ в двойных кавычках и без лишней запятой."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Правила",
+   "prompt": "В JSON строки можно писать в одинарных кавычках.",
+   "answer": false,
+   "explain": "Только двойные: \"Ali\"."
+  },
+  {
+   "type": "choice",
+   "topic": "Правила",
+   "prompt": "Что нельзя хранить в JSON?",
+   "options": [
+    "Функции",
+    "Числа",
+    "Списки"
+   ],
+   "answer": 0,
+   "explain": "Только данные: текст, числа, true/false, null, списки, объекты."
+  },
+  {
+   "type": "choice",
+   "topic": "stringify и parse",
+   "prompt": "Что делает JSON.stringify?",
+   "options": [
+    "Упаковывает объект в текст",
+    "Распаковывает текст в объект",
+    "Считает сумму"
+   ],
+   "answer": 0,
+   "explain": "stringify — упаковать."
+  },
+  {
+   "type": "fill",
+   "topic": "stringify и parse",
+   "prompt": "Вставь пропущенное",
+   "text": "Чтобы получить объект из текста, пишем JSON.___(text)",
+   "answer": [
+    "parse"
+   ],
+   "extra": [
+    "stringify",
+    "fetch",
+    "then"
+   ],
+   "explain": "parse — распаковать."
+  },
+  {
+   "type": "match",
+   "topic": "stringify и parse",
+   "prompt": "Соедини действие и метод",
+   "pairs": [
+    [
+     "Объект → текст",
+     "JSON.stringify"
+    ],
+    [
+     "Текст → объект",
+     "JSON.parse"
+    ]
+   ],
+   "explain": "Упаковка и распаковка посылки."
+  },
+  {
+   "type": "choice",
+   "topic": "Практика",
+   "prompt": "Что выведет код?",
+   "options": [
+    "Ali",
+    "{\"name\":\"Ali\"}",
+    "undefined",
+    "Ошибку"
+   ],
+   "answer": 0,
+   "explain": "После parse получаем объект, и back.name = \"Ali\".",
+   "code": "const text = '{\"name\":\"Ali\"}';\nconst back = JSON.parse(text);\nconsole.log(back.name);"
+  },
+  {
+   "type": "truefalse",
+   "topic": "Практика",
+   "prompt": "JSON.stringify возвращает строку (текст).",
+   "answer": true,
+   "explain": "Именно текст едет по интернету."
+  }
+ ],
+ "learn": {
+  "intro": "Привет! Сегодня разберёмся, как сайты получают данные с серверов. Всё начинается с формата JSON — «языка», на котором общаются программы.",
+  "sections": [
+   {
+    "title": "Зачем нужен JSON",
+    "slides": [
+     {
+      "text": "До сих пор все данные мы писали **руками** в коде. Но настоящие сайты получают их **с сервера**: новости, погоду, список товаров. По интернету данные едут **текстом**.",
+      "emoji": "📦"
+     },
+     {
+      "text": "**JSON** — это текстовый формат данных, очень похожий на объект JavaScript. Его понимают все языки программирования, поэтому он стал «общим языком» программ."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "JSON",
+      "prompt": "JSON — текстовый формат данных.",
+      "answer": true,
+      "explain": "Данные по интернету едут именно текстом."
+     }
+    ]
+   },
+   {
+    "title": "Три правила JSON",
+    "slides": [
+     {
+      "text": "JSON строже, чем объект JS. Правило 1: **ключи — в двойных кавычках**. Правило 2: **строки — тоже в двойных** (одинарные нельзя). Правило 3: **после последнего элемента запятой нет**.",
+      "emoji": "📏",
+      "code": "// Объект JS\nconst user = { name: 'Ali', age: 14 };\n\n// Тот же объект в JSON\n{ \"name\": \"Ali\", \"age\": 14 }"
+     },
+     {
+      "text": "В JSON нет комментариев и функций. Только **текст, числа, true/false, null, списки `[ ]` и объекты `{ }`**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Правила",
+      "prompt": "Какая запись — правильный JSON?",
+      "options": [
+       "{ \"name\": \"Ali\" }",
+       "{ name: 'Ali' }",
+       "{ 'name': 'Ali' }"
+      ],
+      "answer": 0,
+      "explain": "Ключи и строки только в двойных кавычках."
+     }
+    ]
+   },
+   {
+    "title": "stringify и parse",
+    "slides": [
+     {
+      "text": "Два волшебных метода. **`JSON.stringify(объект)`** — упаковывает объект в **текст** (чтобы отправить). **`JSON.parse(текст)`** — распаковывает текст обратно в **объект** (чтобы работать).",
+      "emoji": "🎁",
+      "code": "const user = { name: \"Ali\", age: 14 };\n\nconst text = JSON.stringify(user);\nconsole.log(text);        // {\"name\":\"Ali\",\"age\":14}\n\nconst back = JSON.parse(text);\nconsole.log(back.name);   // Ali"
+     },
+     {
+      "text": "Запомни как посылку: **stringify** — упаковал, **parse** — распаковал. Сначала упаковка, потом дорога, потом распаковка.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "stringify и parse",
+      "prompt": "Что делает JSON.parse?",
+      "options": [
+       "Превращает текст в объект",
+       "Превращает объект в текст",
+       "Удаляет данные"
+      ],
+      "answer": 0,
+      "explain": "parse — «разобрать» текст."
+     }
+    ]
+   },
+   {
+    "title": "Практика: свой JSON",
+    "slides": [
+     {
+      "text": "Практика: опиши **себя** объектом (имя, возраст, любимый предмет), упакуй в JSON через `stringify`, распакуй через `parse` и выведи одно поле. Заметь: после `parse` поля снова достаются через точку: `back.name`."
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Практика",
+      "prompt": "После JSON.parse поля объекта достаются так же, через точку.",
+      "answer": true,
+      "explain": "parse возвращает обычный объект JS."
+     }
+    ]
+   }
+  ]
+ }
+}

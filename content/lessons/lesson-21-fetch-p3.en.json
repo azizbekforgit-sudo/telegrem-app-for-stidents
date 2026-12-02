@@ -1,0 +1,212 @@
+{
+ "title": "Lesson 21. Fetch API and JSON — part 3: data on the page",
+ "description": "Cards on the page, \"Loading…\", an error message, textContent and safety",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "Three steps",
+   "prompt": "What does document.createElement(\"div\") do?",
+   "options": [
+    "Creates a new element",
+    "Deletes the page",
+    "Loads data"
+   ],
+   "answer": 0,
+   "explain": "It is not on the page yet: you must add it."
+  },
+  {
+   "type": "choice",
+   "topic": "Three steps",
+   "prompt": "The card is created but not visible. What is missing?",
+   "options": [
+    "list.append(card)",
+    "card.hide()",
+    "card.show()",
+    "fetch(card)"
+   ],
+   "answer": 0,
+   "explain": "Without append the element never reaches the page."
+  },
+  {
+   "type": "fill",
+   "topic": "Three steps",
+   "prompt": "Fill in the blank",
+   "text": "We put text into an element with el.___ = \"...\"",
+   "answer": [
+    "textContent"
+   ],
+   "extra": [
+    "innerHTML",
+    "style",
+    "append"
+   ],
+   "explain": "textContent is safe text."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Cards",
+   "prompt": "The card-creating code repeats for every user inside forEach.",
+   "answer": true,
+   "explain": "One code, many cards."
+  },
+  {
+   "type": "choice",
+   "topic": "Cards",
+   "prompt": "What does card.append(name, email) do?",
+   "options": [
+    "Adds both elements to the card",
+    "Deletes them",
+    "Copies the card"
+   ],
+   "answer": 0,
+   "explain": "append accepts several elements."
+  },
+  {
+   "type": "choice",
+   "topic": "Loading",
+   "prompt": "What do we show the user when the request fails?",
+   "options": [
+    "A clear message",
+    "The console's red text",
+    "An empty page"
+   ],
+   "answer": 0,
+   "explain": "Users do not look at the console."
+  },
+  {
+   "type": "choice",
+   "topic": "Loading",
+   "prompt": "How do you check that the error message works?",
+   "options": [
+    "DevTools → Network → Offline",
+    "Restart the computer",
+    "Close the tab"
+   ],
+   "answer": 0,
+   "explain": "Offline simulates having no internet."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Loading",
+   "prompt": "The \"Loading…\" message is set before the request.",
+   "answer": true,
+   "explain": "While data is on its way."
+  },
+  {
+   "type": "choice",
+   "topic": "Safety",
+   "prompt": "What is safer for showing foreign data?",
+   "options": [
+    "textContent",
+    "innerHTML",
+    "eval",
+    "document.write"
+   ],
+   "answer": 0,
+   "explain": "textContent does not run foreign code."
+  }
+ ],
+ "learn": {
+  "intro": "Hi! We can already see data in the console. Today we put it on the page: cards, \"Loading…\" and a clear error message.",
+  "sections": [
+   {
+    "title": "Create — fill — add",
+    "slides": [
+     {
+      "text": "For something new to appear on the page you need **three steps**, as in lesson 19: 1) **create** an element (`createElement`), 2) **fill** it (`textContent`), 3) **add** it to the page (`append`).",
+      "emoji": "🧱",
+      "code": "const card = document.createElement(\"div\");   // 1. создать\ncard.textContent = user.name;                       // 2. наполнить\nlist.append(card);                                  // 3. добавить"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Three steps",
+      "prompt": "Which order is right?",
+      "options": [
+       "Create → fill → add",
+       "Add → create → fill",
+       "Fill → add → create"
+      ],
+      "answer": 0,
+      "explain": "You cannot add something that does not exist yet."
+     }
+    ]
+   },
+   {
+    "title": "A card for everyone",
+    "slides": [
+     {
+      "text": "We combine `forEach` (lesson 17) and the three steps: for **every** user we create a card with a name, email and city. The styles (`.card`) are ready, we only \"put on\" the class: `classList.add(\"card\")`.",
+      "emoji": "🃏",
+      "code": "data.forEach((user) => {\n  const card = document.createElement(\"div\");\n  card.classList.add(\"card\");\n\n  const name = document.createElement(\"h3\");\n  name.textContent = user.name;\n\n  const email = document.createElement(\"p\");\n  email.textContent = user.email;\n\n  card.append(name, email);\n  list.append(card);\n});"
+     },
+     {
+      "text": "`card.append(name, email)`: `append` accepts **several** elements at once. Nested fields are read with dots: `user.address.city`."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Cards",
+      "prompt": "How do you get the user's city from user.address?",
+      "options": [
+       "user.address.city",
+       "user.city.address",
+       "user[address][city]",
+       "user.address(city)"
+      ],
+      "answer": 0,
+      "explain": "A nested object takes two dots."
+     }
+    ]
+   },
+   {
+    "title": "Loading and error",
+    "slides": [
+     {
+      "text": "While data is on its way the user should not stare at emptiness. Before the request we write **\"Loading…\"**, on success we change it to a counter, on error we show a **clear message**, not the console's red text.",
+      "emoji": "⏳",
+      "code": "status.textContent = \"Загрузка…\";\n\nfetch(url)\n  .then((response) => {\n    if (!response.ok) { throw new Error(\"Код \" + response.status); }\n    return response.json();\n  })\n  .then((data) => { status.textContent = \"Пользователей: \" + data.length; })\n  .catch((error) => { status.textContent = \"Не удалось загрузить 🙁\"; });"
+     },
+     {
+      "text": "Test yourself: DevTools → **Network** tab → **Offline** → refresh the page. If the app politely reports the error, you did everything right.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Loading",
+      "prompt": "Where do you put \"Loading…\"?",
+      "options": [
+       "Before the request",
+       "After the response",
+       "Instead of the page"
+      ],
+      "answer": 0,
+      "explain": "While waiting the person sees that loading is in progress."
+     }
+    ]
+   },
+   {
+    "title": "textContent and safety",
+    "slides": [
+     {
+      "text": "Why `textContent` and not `innerHTML`? The data came **from a stranger's server**. `textContent` shows it as **plain text**, so foreign code will not run on our page. The rule: **foreign data goes only through `textContent`**.",
+      "emoji": "🛡️"
+     }
+    ],
+    "check": [
+     {
+      "type": "truefalse",
+      "topic": "Safety",
+      "prompt": "Data from a foreign server is better shown through textContent.",
+      "answer": true,
+      "explain": "That way foreign code will not run."
+     }
+    ]
+   }
+  ]
+ }
+}

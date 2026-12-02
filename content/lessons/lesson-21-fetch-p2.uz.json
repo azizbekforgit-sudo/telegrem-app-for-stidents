@@ -1,0 +1,255 @@
+{
+ "title": "21-dars. Fetch API va JSON — 2-qism: fetch",
+ "description": "Server va API, fetch, promise, .then, response.json(), .catch va konsoldagi ma'lumotlar",
+ "questions": [
+  {
+   "type": "choice",
+   "topic": "API",
+   "prompt": "Server nima qiladi?",
+   "options": [
+    "So'rovni oladi va javob yuboradi",
+    "Sahifani bo'yaydi",
+    "Hujjatlarni chop etadi"
+   ],
+   "answer": 0,
+   "explain": "Mijoz so'raydi, server javob beradi."
+  },
+  {
+   "type": "choice",
+   "topic": "fetch",
+   "prompt": "fetch nima uchun kerak?",
+   "options": [
+    "Serverdan ma'lumot olish uchun",
+    "Tugmani bo'yash uchun",
+    "O'zgaruvchi yaratish uchun"
+   ],
+   "answer": 0,
+   "explain": "fetch — «ma'lumotga bor»."
+  },
+  {
+   "type": "truefalse",
+   "topic": "promise",
+   "prompt": "fetch dan ma'lumot bir zumda keladi, shuning uchun promise kerak emas.",
+   "answer": false,
+   "explain": "Internet bir zumda emas, shuning uchun «va'da» kerak."
+  },
+  {
+   "type": "choice",
+   "topic": "promise",
+   "prompt": "Promise nima?",
+   "options": [
+    "Keyin keladigan ma'lumot haqidagi «va'da»",
+    "Matn uchun o'zgaruvchi turi",
+    "Tugma"
+   ],
+   "answer": 0,
+   "explain": "Navbatdagi talon kabi."
+  },
+  {
+   "type": "choice",
+   "topic": ".then va .catch",
+   "prompt": "Internet bo'lmasa nima bo'ladi?",
+   "options": [
+    ".catch ishlaydi",
+    ".then ishlaydi",
+    "Sahifa yopiladi"
+   ],
+   "answer": 0,
+   "explain": ".catch xatolarni ushlaydi."
+  },
+  {
+   "type": "order",
+   "topic": ".then va .catch",
+   "prompt": "fetch zanjirini yig'",
+   "tokens": [
+    "fetch(url)",
+    ".then(r => r.json())",
+    ".then(d => console.log(d))",
+    ".catch(e => console.log(e))"
+   ],
+   "extra": [],
+   "explain": "So'rov → obyektga → chiqarish → xatoni ushlash."
+  },
+  {
+   "type": "fill",
+   "topic": ".then va .catch",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Qaysi usul javobni JS obyektiga aylantiradi? response.___()",
+   "answer": [
+    "json"
+   ],
+   "extra": [
+    "parse",
+    "text",
+    "ok"
+   ],
+   "explain": "response.json()."
+  },
+  {
+   "type": "truefalse",
+   "topic": ".catch",
+   "prompt": "Server muvaffaqiyatli javob bersa, response.ok true bo'ladi.",
+   "answer": true,
+   "explain": "Shunday hammasi joyidami, tekshiramiz."
+  },
+  {
+   "type": "choice",
+   "topic": "Ma'lumotlar",
+   "prompt": "Qaysi usul data dagi har bir foydalanuvchi bo'ylab o'tadi?",
+   "options": [
+    "data.forEach(...)",
+    "data.fetch(...)",
+    "data.then(...)",
+    "data.json(...)"
+   ],
+   "answer": 0,
+   "explain": "forEach — 17-dars."
+  },
+  {
+   "type": "choice",
+   "topic": "Ma'lumotlar",
+   "prompt": "data 10 ta foydalanuvchidan iborat massiv bo'lsa, kod nimani chiqaradi?",
+   "options": [
+    "10",
+    "0",
+    "undefined",
+    "name"
+   ],
+   "answer": 0,
+   "explain": "length — massiv uzunligi.",
+   "code": "console.log(data.length);"
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Bugun dasturimiz birinchi marta ma'lumot uchun internetga «boradi». So'rov yuborish, javobni kutish va xatolarni ushlashni o'rganamiz.",
+  "sections": [
+   {
+    "title": "Server va API",
+    "slides": [
+     {
+      "text": "Ma'lumotlar **serverda** — internetdagi kompyuterda yotadi. Biz (**mijoz**) manzil (URL) bo'yicha **so'rov** yuboramiz, server esa **javob** qaytaradi. Kafedagidek: sen buyurtma berasan — ofitsiant olib keladi.",
+      "emoji": "☁️"
+     },
+     {
+      "text": "**API** — serverning «menyusi»: ma'lumot olish mumkin bo'lgan manzillar ro'yxati. O'qish uchun bepul API lar bor, masalan `jsonplaceholder.typicode.com/users` — to'qilgan foydalanuvchilar ro'yxati."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "API",
+      "prompt": "API nima?",
+      "options": [
+       "Serverning «menyusi»: ma'lumot olinadigan manzillar",
+       "Shrift turi",
+       "Brauzer"
+      ],
+      "answer": 0,
+      "explain": "API qanday ma'lumotni qayerdan olish mumkinligini aytadi."
+     }
+    ]
+   },
+   {
+    "title": "fetch va promise",
+    "slides": [
+     {
+      "text": "**`fetch(manzil)`** — «serverga ma'lumot uchun bor» buyrug'i. U **promise** — «va'da» qaytaradi: ma'lumot biroz keyin keladi, bir zumda emas (internet tez emas).",
+      "emoji": "🤝",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")"
+     },
+     {
+      "text": "Promise — navbatdagi talon kabi: avval uni olasan, natija keyin keladi. Natija kelganda nima qilishni **`.then`** orqali aytamiz.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "promise",
+      "prompt": "Promise nima?",
+      "options": [
+       "Ma'lumot keyinroq kelishi haqidagi «va'da»",
+       "Tayyor ma'lumot",
+       "Xato"
+      ],
+      "answer": 0,
+      "explain": "Ma'lumot bir zumda kelmaydi."
+     }
+    ]
+   },
+   {
+    "title": ".then, json() va .catch",
+    "slides": [
+     {
+      "text": "`.then(…)` — natija kelganda nima qilish. Avval javob **xom**, `response.json()` uni JS obyektiga aylantiradi. Ikkita `then` zanjiri hosil bo'ladi.",
+      "emoji": "⛓️",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users\")\n  .then((response) => response.json())\n  .then((data) => console.log(data))\n  .catch((error) => console.log(\"Ошибка:\", error));"
+     },
+     {
+      "text": "`.catch(…)` — falokat bo'lsa nima qilish: internet o'chdi yoki server javob bermadi. `.catch` siz xato konsolda qizil matn bo'lib «yiqiladi». `response.ok` ni unutma: server muvaffaqiyatli javob bersa u `true`.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": ".catch",
+      "prompt": "Internet o'chsa nima bo'ladi?",
+      "options": [
+       ".catch ishlaydi",
+       "Ikkinchi .then ishlaydi",
+       "Hech narsa"
+      ],
+      "answer": 0,
+      "explain": ".catch so'rov xatolarini ushlaydi."
+     },
+     {
+      "type": "fill",
+      "topic": ".then",
+      "prompt": "Yetishmayotganini qo'y",
+      "text": "Javobni JS obyektiga ___ usuli aylantiradi: response.___().",
+      "answer": [
+       "json",
+       "json"
+      ],
+      "extra": [
+       "text",
+       "parse",
+       "ok"
+      ],
+      "explain": "response.json()."
+     }
+    ]
+   },
+   {
+    "title": "Konsoldagi ma'lumotlar",
+    "slides": [
+     {
+      "text": "Ma'lumotlar ko'pincha **obyektlar massivi** bo'lib keladi. Avval konsolda ko'r: `data.length` — nechta, `data[0]` — birinchisi, `data[0].name` — birinchisining maydoni.",
+      "emoji": "🔎",
+      "code": ".then((data) => {\n  console.log(data.length);   // 10\n  console.log(data[0]);       // { id: 1, name: \"Leanne Graham\", ... }\n  data.forEach((user) => console.log(user.name));\n})"
+     },
+     {
+      "text": "Dasturchi qoidasi: **avval nima kelganini ko'ramiz (console.log), keyin kod yozamiz**.",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Ma'lumotlar",
+      "prompt": "data massividan birinchi foydalanuvchi ismini qanday olamiz?",
+      "options": [
+       "data[0].name",
+       "data.name[0]",
+       "data.first",
+       "data[1].name"
+      ],
+      "answer": 0,
+      "explain": "Indekslar 0 dan boshlanadi."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -194,6 +194,11 @@ if (fs.existsSync(schedFile)) {
   }
 }
 
+// Урок 21 разделён на 4 части: у кого был старый, тому один раз открываем новые части (лог [split-21])
+{
+  const r = logic.grantFollowups('lesson-21-fetch', ['lesson-21-fetch-p1', 'lesson-21-fetch-p2', 'lesson-21-fetch-p3', 'lesson-21-fetch-p4'], 'split-21');
+  if (r) console.log('[split-21] ' + JSON.stringify(r));
+}
 // Один раз открываем всё до самого дальнего урока, к которому у ученика уже есть доступ
 for (const key of ['access-v1', 'access-v2']) {
   const accessReport = logic.migrateAccess(key);

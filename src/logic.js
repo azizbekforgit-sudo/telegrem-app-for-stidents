@@ -541,6 +541,17 @@ export function createLogic(store, { adminIds }) {
     }
     return { byUser, given: Object.values(byUser).reduce((n, a) => n + a.length, 0), already };
   }
+  // Один раз: тем, у кого был доступ к старому уроку, открываем его новые части (урок разделили на части)
+  function grantFollowups(oldId, newIds, key) {
+    S.migrations ||= {};
+    if (S.migrations[key]) return null;
+    if (!S.lessons[oldId] || newIds.some((id) => !S.lessons[id])) return null;
+    const users = students().filter((u) => pubsForUser(u.id).some((p) => p.lessonId === oldId)).map((u) => u.id);
+    const r = users.length ? grantLessons(users, newIds, false) : { given: 0 };
+    S.migrations[key] = Date.now();
+    store.save();
+    return { users: users.length, given: r.given };
+  }
   // Один раз: каждому, у кого уже есть доступ к уроку N, открываем все уроки с 1 по N. Эти уроки без очков (ученик их уже проходил)
   function migrateAccess(key = 'access-v1') {
     S.migrations ||= {};
@@ -1520,7 +1531,7 @@ export function createLogic(store, { adminIds }) {
   }
 
   return {
-    S, log, tgUserFor, linkTelegram, createAccount, trackOf, levelOf, earnedXp, spentXp, setExtraXp, levelsOf, parentsOverview, testStatus, attemptQuestion, finishedAt, totalXp, isAdmin, isParent, duplicateXp, grantLessons, migrateAccess, groupLessonAttempts, pubAttempts, sendToStudents, setArchived, applyArchive, addBonus, issueLogin, issueLoginsAll, accountOf, setRole, setChildren, parentStudents, name, upsertUser, userGroups, unassigned, createGroup, updateGroup, deleteGroup, addMember, removeMember, findUserByUsername,
+    S, log, tgUserFor, linkTelegram, createAccount, trackOf, levelOf, earnedXp, spentXp, setExtraXp, levelsOf, parentsOverview, testStatus, attemptQuestion, finishedAt, totalXp, isAdmin, isParent, duplicateXp, grantLessons, grantFollowups, migrateAccess, groupLessonAttempts, pubAttempts, sendToStudents, setArchived, applyArchive, addBonus, issueLogin, issueLoginsAll, accountOf, setRole, setChildren, parentStudents, name, upsertUser, userGroups, unassigned, createGroup, updateGroup, deleteGroup, addMember, removeMember, findUserByUsername,
     upsertLesson, deleteLesson, publish, sendToStudent, unpublish, pubsForGroup, pubStats, globalLeague, startAttempt, answer, retry, finish, warn, forfeit, sweepStrict, removeLessons, setCode, resetAttempts, extendTime, resumeGrant, purgeUser,
     leaderboard, userStats, groupStats, home, adminOverview, publicUser,
     createReminder, listReminders, setReminder, deleteReminder, setPrefs,

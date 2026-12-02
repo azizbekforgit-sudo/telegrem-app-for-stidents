@@ -1,0 +1,145 @@
+{
+ "lessonId": "lesson-21-fetch-p4",
+ "allow": [
+  "html",
+  "css",
+  "js"
+ ],
+ "topic": {
+  "ru": "Свой API и поиск",
+  "uz": "O'z API ingiz va qidiruv",
+  "en": "Your own API and search"
+ },
+ "sections": {
+  "3": {
+   "title": {
+    "ru": "Поиск по имени",
+    "uz": "Ism bo'yicha qidiruv",
+    "en": "Search by name"
+   },
+   "intro": {
+    "ru": "Сделай поиск: на каждую букву оставляй только подходящие имена.",
+    "uz": "Qidiruv yasa: har bir harfda faqat mos ismlarni qoldir.",
+    "en": "Build a search: on every letter keep only the matching names."
+   },
+   "files": {
+    "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <input id=\"search\" placeholder=\"Поиск…\">\n  <ul class=\"list\"></ul>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+    "style.css": "",
+    "script.js": "const list = document.querySelector(\".list\");\nconst search = document.querySelector(\"#search\");\nconst users = [{ name: \"Aziz\" }, { name: \"Ali\" }, { name: \"Malika\" }];\n"
+   },
+   "steps": [
+    {
+     "file": "script.js",
+     "re": "addEventListener\\(\\s*[\"\\']input[\"\\']",
+     "say": {
+      "ru": "Реагируем на каждую букву: событие `input`",
+      "uz": "Har harfga javob beramiz: `input` hodisasi",
+      "en": "React to every letter: the `input` event"
+     },
+     "show": "search.addEventListener(\"input\", () => {\n\n});"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.toLowerCase\\(\\s*\\)",
+     "say": {
+      "ru": "Маленькие буквы: `.toLowerCase()`",
+      "uz": "Kichik harflar: `.toLowerCase()`",
+      "en": "Lowercase: `.toLowerCase()`"
+     },
+     "show": "const text = search.value.toLowerCase();"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.filter\\(",
+     "say": {
+      "ru": "Оставляем подходящих: `users.filter(...)`",
+      "uz": "Mosini qoldiramiz: `users.filter(...)`",
+      "en": "Keep the matches: `users.filter(...)`"
+     },
+     "show": "const found = users.filter((user) => {\n\n});"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.includes\\(",
+     "say": {
+      "ru": "Содержит ли имя текст: `.includes(text)`",
+      "uz": "Ism matnni o'z ichiga oladimi: `.includes(text)`",
+      "en": "Does the name contain the text: `.includes(text)`"
+     },
+     "show": "return user.name.toLowerCase().includes(text);"
+    }
+   ],
+   "open": "script.js"
+  }
+ },
+ "homework": {
+  "title": {
+   "ru": "5 элементов из своего API",
+   "uz": "O'z API ingizdan 5 ta element",
+   "en": "5 items from your own API"
+  },
+  "intro": {
+   "ru": "Выбери открытое API и выведи 5 элементов на страницу. Проверь ответ и покажи сообщение об ошибке.",
+   "uz": "Ochiq API ni tanla va sahifaga 5 ta elementni chiqar. Javobni tekshir va xato xabarini ko'rsat.",
+   "en": "Pick an open API and show 5 items on the page. Check the response and show an error message."
+  },
+  "files": {
+   "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <div class=\"status\"></div>\n  <div class=\"list\"></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+   "style.css": ".card { border: 1px solid #ccc; padding: 10px; border-radius: 8px; margin: 8px 0; }\n.error { color: red; }\n",
+   "script.js": "const list = document.querySelector(\".list\");\nconst status = document.querySelector(\".status\");\n// Идеи: jsonplaceholder.typicode.com/users, /posts, /photos, catfact.ninja/facts\n"
+  },
+  "steps": [
+   {
+    "file": "script.js",
+    "re": "fetch\\(\\s*[\"\\']https?://",
+    "say": {
+     "ru": "Запрос к своему API: `fetch(\"https://…\")`",
+     "uz": "O'z API ingizga so'rov: `fetch(\"https://…\")`",
+     "en": "Request to your API: `fetch(\"https://…\")`"
+    },
+    "show": "fetch(\"https://jsonplaceholder.typicode.com/users\")\n  .then((res) => res.json())\n  .then((data) => {\n\n  });"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.ok\\b",
+    "say": {
+     "ru": "Проверь ответ: `if (!response.ok) { throw new Error(...) }`",
+     "uz": "Javobni tekshir: `if (!response.ok) { throw new Error(...) }`",
+     "en": "Check the response: `if (!response.ok) { throw new Error(...) }`"
+    },
+    "show": "if (!response.ok) {\n  throw new Error(\"Код \" + response.status);\n}"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.slice\\(\\s*0\\s*,\\s*5\\s*\\)",
+    "say": {
+     "ru": "Только пять: `data.slice(0, 5)`",
+     "uz": "Faqat beshta: `data.slice(0, 5)`",
+     "en": "Only five: `data.slice(0, 5)`"
+    },
+    "show": "data.slice(0, 5).forEach((item) => {\n\n});"
+   },
+   {
+    "file": "script.js",
+    "re": "createElement\\([\\s\\S]*\\.(append|appendChild)\\(",
+    "say": {
+     "ru": "Карточка каждому: создать → наполнить → добавить",
+     "uz": "Har biriga kartochka: yaratish → to'ldirish → qo'shish",
+     "en": "A card for each: create → fill → add"
+    },
+    "show": "const card = document.createElement(\"div\");\ncard.classList.add(\"card\");\ncard.textContent = item.name;\nlist.append(card);"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.catch\\(",
+    "say": {
+     "ru": "И `.catch` с сообщением",
+     "uz": "Va xabar bilan `.catch`",
+     "en": "And `.catch` with a message"
+    },
+    "show": ".catch((error) => {\n  status.textContent = \"Не удалось загрузить 🙁\";\n  status.classList.add(\"error\");\n});"
+   }
+  ],
+  "open": "script.js"
+ }
+}

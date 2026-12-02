@@ -1,0 +1,240 @@
+{
+ "id": "lesson-21-fetch-p4",
+ "order": 21,
+ "emoji": "🔍",
+ "title": "Урок 21. Fetch API и JSON — часть 4: свой API и поиск",
+ "description": "Как читать чужой API, карточки стран, функция createCard и поиск input + filter",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Форма ответа",
+   "prompt": "Перед написанием кода нужно посмотреть форму ответа API в консоли.",
+   "answer": true,
+   "explain": "Сначала смотрим, потом пишем."
+  },
+  {
+   "type": "choice",
+   "topic": "Форма ответа",
+   "prompt": "Как достать название страны?",
+   "options": [
+    "country.name.common",
+    "country.name",
+    "country[name]",
+    "country.common"
+   ],
+   "answer": 0,
+   "explain": "name — объект, в нём поле common."
+  },
+  {
+   "type": "choice",
+   "topic": "Страны",
+   "prompt": "Как получить столицу, если capital — массив?",
+   "options": [
+    "country.capital[0]",
+    "country.capital",
+    "country.capital.first",
+    "country.capital(0)"
+   ],
+   "answer": 0,
+   "explain": "Первый элемент массива — индекс 0."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Страны",
+   "prompt": "Если у страны нет столицы, код может сломаться, поэтому нужна проверка.",
+   "answer": true,
+   "explain": "Пустой массив: capital[0] — undefined."
+  },
+  {
+   "type": "choice",
+   "topic": "Функции",
+   "prompt": "Зачем вынесли createCard в функцию?",
+   "options": [
+    "Код короче, и её можно использовать много раз",
+    "Чтобы сломать код",
+    "Незачем"
+   ],
+   "answer": 0,
+   "explain": "Функция упаковывает повторяющийся код."
+  },
+  {
+   "type": "fill",
+   "topic": "Поиск",
+   "prompt": "Вставь пропущенное",
+   "text": "Чтобы искать без учёта регистра, приводим текст к маленьким буквам: .___()",
+   "answer": [
+    "toLowerCase"
+   ],
+   "extra": [
+    "toUpperCase",
+    "includes",
+    "filter"
+   ],
+   "explain": "toLowerCase — маленькие буквы."
+  },
+  {
+   "type": "choice",
+   "topic": "Поиск",
+   "prompt": "Какое событие срабатывает на каждую набранную букву?",
+   "options": [
+    "input",
+    "click",
+    "load",
+    "submit"
+   ],
+   "answer": 0,
+   "explain": "Событие input из урока 20."
+  },
+  {
+   "type": "choice",
+   "topic": "Поиск",
+   "prompt": "Какой метод проверяет, что строка содержит кусок текста?",
+   "options": [
+    "includes",
+    "forEach",
+    "append",
+    "slice"
+   ],
+   "answer": 0,
+   "explain": "\"Japan\".includes(\"jap\") после toLowerCase — true."
+  },
+  {
+   "type": "match",
+   "topic": "Поиск",
+   "prompt": "Соедини часть кода и её роль",
+   "pairs": [
+    [
+     "allCountries",
+     "Склад всех данных"
+    ],
+    [
+     "render(list)",
+     "Рисует список заново"
+    ],
+    [
+     "filter",
+     "Оставляет подходящие"
+    ]
+   ],
+   "explain": "Три части приложения с поиском."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Поиск",
+   "prompt": "Перед новой отрисовкой список нужно очистить.",
+   "answer": true,
+   "explain": "Иначе карточки накапливаются."
+  }
+ ],
+ "learn": {
+  "intro": "Привет! Финал урока: ты сама выберешь API, возьмёшь чужие данные и сделаешь приложение с поиском, которое не стыдно показать друзьям.",
+  "sections": [
+   {
+    "title": "Как читать чужой API",
+    "slides": [
+     {
+      "text": "У каждого API свой формат ответа: у одного данные — массив, у другого — объект, в котором массив лежит внутри. Три шага: 1) **открыть адрес в браузере**, 2) **`console.log(data)`** — увидеть форму, 3) решить, какие поля нужны.",
+      "emoji": "🧭"
+     },
+     {
+      "text": "Например, в API стран: название — `country.name.common` (внутри объекта `name`), флаг — `country.flags.png`, а столица — **массив**: `country.capital[0]` (у некоторых стран её нет, массив пустой).",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Форма ответа",
+      "prompt": "Что делаем первым делом с новым API?",
+      "options": [
+       "Смотрим форму ответа в консоли",
+       "Сразу пишем стили",
+       "Гадаем"
+      ],
+      "answer": 0,
+      "explain": "Сначала смотрим — потом пишем."
+     }
+    ]
+   },
+   {
+    "title": "Карточки стран",
+    "slides": [
+     {
+      "text": "Формула знакомая: создать → наполнить → добавить. У карточки страны четыре части: **флаг** (`img`, адрес в `src`), **название**, **столица**, **население**. Берём первые 12 через `slice(0, 12)`.",
+      "emoji": "🏳️",
+      "code": "const flag = document.createElement(\"img\");\nflag.src = country.flags.png;\n\nconst capital = document.createElement(\"p\");\ncapital.textContent = \"Столица: \" + (country.capital && country.capital[0] ? country.capital[0] : \"—\");\n\nconst people = document.createElement(\"p\");\npeople.textContent = \"Население: \" + country.population.toLocaleString(\"ru-RU\");"
+     },
+     {
+      "text": "Строка со столицей защищена проверкой: «если столица есть — берём первую, иначе ставим чёрточку». Так страница не сломается у страны без столицы."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Страны",
+      "prompt": "Почему у столицы квадратные скобки?",
+      "options": [
+       "Это массив: берём capital[0]",
+       "Это опечатка",
+       "Так красивее"
+      ],
+      "answer": 0,
+      "explain": "У страны столиц может быть несколько."
+     }
+    ]
+   },
+   {
+    "title": "createCard и render",
+    "slides": [
+     {
+      "text": "Код стал длинным — выносим карточку в функцию **`createCard(country)`**: она получает страну и **возвращает** готовую карточку (урок 16). А функция **`render(countries)`** очищает список (`list.innerHTML = \"\"`) и рисует карточки заново.",
+      "emoji": "🧩",
+      "code": "function createCard(country) {\n  const card = document.createElement(\"div\");\n  card.classList.add(\"card\");\n  // ... флаг, название, столица\n  return card;\n}\n\nfunction render(countries) {\n  list.innerHTML = \"\";\n  countries.slice(0, 24).forEach((country) => {\n    list.append(createCard(country));\n  });\n}"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Функции",
+      "prompt": "Что делает createCard(country)?",
+      "options": [
+       "Возвращает готовую карточку",
+       "Удаляет страну",
+       "Загружает данные"
+      ],
+      "answer": 0,
+      "explain": "Функция из урока 16 с return."
+     }
+    ]
+   },
+   {
+    "title": "Поиск: input + filter",
+    "slides": [
+     {
+      "text": "Поиск = две знакомые вещи: событие **`input`** (урок 20) срабатывает на каждую букву, а метод **`filter`** (урок 17) оставляет только подходящие. Все страны храним в `allCountries`, чтобы фильтровать, а не ходить на сервер заново.",
+      "emoji": "🔍",
+      "code": "search.addEventListener(\"input\", () => {\n  const text = search.value.toLowerCase();\n  const found = allCountries.filter((country) => {\n    return country.name.common.toLowerCase().includes(text);\n  });\n  render(found);\n});"
+     },
+     {
+      "text": "`.toLowerCase()` — приводим к маленьким буквам, чтобы Japan, japan и JAPAN находились одинаково. `.includes(text)` — «содержит ли строка этот кусок». Фильтруй **`allCountries`**, а не уже отфильтрованный список!",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Поиск",
+      "prompt": "Что фильтруем при поиске?",
+      "options": [
+       "Весь сохранённый массив allCountries",
+       "Список, уже показанный на экране",
+       "Только первую страну"
+      ],
+      "answer": 0,
+      "explain": "Иначе поиск «ломается» после первой буквы."
+     }
+    ]
+   }
+  ]
+ }
+}

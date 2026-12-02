@@ -1,0 +1,237 @@
+{
+ "title": "21-dars. Fetch API va JSON — 4-qism: o'z API ingiz va qidiruv",
+ "description": "Begona API ni qanday o'qish, mamlakatlar kartochkalari, createCard funksiyasi va input + filter qidiruvi",
+ "questions": [
+  {
+   "type": "truefalse",
+   "topic": "Javob shakli",
+   "prompt": "Kod yozishdan oldin API javob shaklini konsolda ko'rish kerak.",
+   "answer": true,
+   "explain": "Avval ko'ramiz, keyin yozamiz."
+  },
+  {
+   "type": "choice",
+   "topic": "Javob shakli",
+   "prompt": "Mamlakat nomini qanday olamiz?",
+   "options": [
+    "country.name.common",
+    "country.name",
+    "country[name]",
+    "country.common"
+   ],
+   "answer": 0,
+   "explain": "name — obyekt, unda common maydoni bor."
+  },
+  {
+   "type": "choice",
+   "topic": "Mamlakatlar",
+   "prompt": "capital massiv bo'lsa, poytaxtni qanday olamiz?",
+   "options": [
+    "country.capital[0]",
+    "country.capital",
+    "country.capital.first",
+    "country.capital(0)"
+   ],
+   "answer": 0,
+   "explain": "Massivning birinchi elementi — 0-indeks."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Mamlakatlar",
+   "prompt": "Mamlakatda poytaxt bo'lmasa, kod buzilishi mumkin, shuning uchun tekshiruv kerak.",
+   "answer": true,
+   "explain": "Bo'sh massiv: capital[0] — undefined."
+  },
+  {
+   "type": "choice",
+   "topic": "Funksiyalar",
+   "prompt": "createCard ni nega funksiyaga chiqardik?",
+   "options": [
+    "Kod qisqaroq va uni ko'p marta ishlatish mumkin",
+    "Kodni buzish uchun",
+    "Keraksiz"
+   ],
+   "answer": 0,
+   "explain": "Funksiya takrorlanuvchi kodni o'raydi."
+  },
+  {
+   "type": "fill",
+   "topic": "Qidiruv",
+   "prompt": "Yetishmayotganini qo'y",
+   "text": "Registrni hisobga olmasdan qidirish uchun matnni kichik harflarga o'tkazamiz: .___()",
+   "answer": [
+    "toLowerCase"
+   ],
+   "extra": [
+    "toUpperCase",
+    "includes",
+    "filter"
+   ],
+   "explain": "toLowerCase — kichik harflar."
+  },
+  {
+   "type": "choice",
+   "topic": "Qidiruv",
+   "prompt": "Qaysi hodisa har bir yozilgan harfda ishlaydi?",
+   "options": [
+    "input",
+    "click",
+    "load",
+    "submit"
+   ],
+   "answer": 0,
+   "explain": "20-darsdagi input hodisasi."
+  },
+  {
+   "type": "choice",
+   "topic": "Qidiruv",
+   "prompt": "Qaysi usul satr matn bo'lagini o'z ichiga olishini tekshiradi?",
+   "options": [
+    "includes",
+    "forEach",
+    "append",
+    "slice"
+   ],
+   "answer": 0,
+   "explain": "\"Japan\".includes(\"jap\") toLowerCase dan keyin — true."
+  },
+  {
+   "type": "match",
+   "topic": "Qidiruv",
+   "prompt": "Kod qismi va uning rolini bog'la",
+   "pairs": [
+    [
+     "allCountries",
+     "Barcha ma'lumotlar ombori"
+    ],
+    [
+     "render(list)",
+     "Ro'yxatni qayta chizadi"
+    ],
+    [
+     "filter",
+     "Mosini qoldiradi"
+    ]
+   ],
+   "explain": "Qidiruvli ilovaning uch qismi."
+  },
+  {
+   "type": "truefalse",
+   "topic": "Qidiruv",
+   "prompt": "Yangi chizishdan oldin ro'yxatni tozalash kerak.",
+   "answer": true,
+   "explain": "Aks holda kartochkalar to'planadi."
+  }
+ ],
+ "learn": {
+  "intro": "Salom! Dars finali: o'zing API tanlaysan, begona ma'lumotlarni olasan va do'stlarga ko'rsatishdan uyalmaydigan qidiruvli ilova yasaysan.",
+  "sections": [
+   {
+    "title": "Begona API ni qanday o'qish",
+    "slides": [
+     {
+      "text": "Har bir API ning javob formati o'zgacha: birida ma'lumot — massiv, boshqasida — ichida massiv yotgan obyekt. Uch qadam: 1) manzilni **brauzerda ochish**, 2) **`console.log(data)`** — shaklni ko'rish, 3) kerakli maydonlarni tanlash.",
+      "emoji": "🧭"
+     },
+     {
+      "text": "Masalan, mamlakatlar API sida: nomi — `country.name.common` (`name` obyekti ichida), bayroq — `country.flags.png`, poytaxt esa — **massiv**: `country.capital[0]` (ba'zi mamlakatlarda yo'q, massiv bo'sh).",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Javob shakli",
+      "prompt": "Yangi API bilan birinchi nima qilamiz?",
+      "options": [
+       "Javob shaklini konsolda ko'ramiz",
+       "Darhol uslub yozamiz",
+       "Taxmin qilamiz"
+      ],
+      "answer": 0,
+      "explain": "Avval ko'ramiz — keyin yozamiz."
+     }
+    ]
+   },
+   {
+    "title": "Mamlakatlar kartochkalari",
+    "slides": [
+     {
+      "text": "Formula tanish: yaratish → to'ldirish → qo'shish. Mamlakat kartochkasining to'rt qismi bor: **bayroq** (`img`, manzil `src` da), **nom**, **poytaxt**, **aholi**. `slice(0, 12)` bilan dastlabki 12 tasini olamiz.",
+      "emoji": "🏳️",
+      "code": "const flag = document.createElement(\"img\");\nflag.src = country.flags.png;\n\nconst capital = document.createElement(\"p\");\ncapital.textContent = \"Столица: \" + (country.capital && country.capital[0] ? country.capital[0] : \"—\");\n\nconst people = document.createElement(\"p\");\npeople.textContent = \"Население: \" + country.population.toLocaleString(\"ru-RU\");"
+     },
+     {
+      "text": "Poytaxt qatori tekshiruv bilan himoyalangan: «poytaxt bo'lsa — birinchisini olamiz, aks holda chiziqcha qo'yamiz». Shunda poytaxtsiz mamlakatda sahifa buzilmaydi."
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Mamlakatlar",
+      "prompt": "Nega poytaxtda kvadrat qavslar bor?",
+      "options": [
+       "Bu massiv: capital[0] ni olamiz",
+       "Bu xato yozuv",
+       "Shunday chiroyliroq"
+      ],
+      "answer": 0,
+      "explain": "Mamlakatda bir nechta poytaxt bo'lishi mumkin."
+     }
+    ]
+   },
+   {
+    "title": "createCard va render",
+    "slides": [
+     {
+      "text": "Kod uzayib ketdi — kartochkani **`createCard(country)`** funksiyasiga chiqaramiz: u mamlakatni oladi va tayyor kartochkani **qaytaradi** (16-dars). **`render(countries)`** funksiyasi esa ro'yxatni tozalaydi (`list.innerHTML = \"\"`) va kartochkalarni qayta chizadi.",
+      "emoji": "🧩",
+      "code": "function createCard(country) {\n  const card = document.createElement(\"div\");\n  card.classList.add(\"card\");\n  // ... флаг, название, столица\n  return card;\n}\n\nfunction render(countries) {\n  list.innerHTML = \"\";\n  countries.slice(0, 24).forEach((country) => {\n    list.append(createCard(country));\n  });\n}"
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Funksiyalar",
+      "prompt": "createCard(country) nima qiladi?",
+      "options": [
+       "Tayyor kartochkani qaytaradi",
+       "Mamlakatni o'chiradi",
+       "Ma'lumot yuklaydi"
+      ],
+      "answer": 0,
+      "explain": "16-darsdagi return li funksiya."
+     }
+    ]
+   },
+   {
+    "title": "Qidiruv: input + filter",
+    "slides": [
+     {
+      "text": "Qidiruv = ikkita tanish narsa: **`input`** hodisasi (20-dars) har bir harfda ishlaydi, **`filter`** usuli (17-dars) esa faqat mosini qoldiradi. Hamma mamlakatni `allCountries` da saqlaymiz, shunda serverga qayta bormasdan filtrlaymiz.",
+      "emoji": "🔍",
+      "code": "search.addEventListener(\"input\", () => {\n  const text = search.value.toLowerCase();\n  const found = allCountries.filter((country) => {\n    return country.name.common.toLowerCase().includes(text);\n  });\n  render(found);\n});"
+     },
+     {
+      "text": "`.toLowerCase()` — kichik harflarga o'tkazamiz, shunda Japan, japan va JAPAN bir xil topiladi. `.includes(text)` — «satr shu bo'lakni o'z ichiga oladimi». **`allCountries`** ni filtrla, allaqachon filtrlangan ro'yxatni emas!",
+      "quote": true
+     }
+    ],
+    "check": [
+     {
+      "type": "choice",
+      "topic": "Qidiruv",
+      "prompt": "Qidiruvda nimani filtrlaymiz?",
+      "options": [
+       "Saqlangan butun allCountries massivini",
+       "Ekranda ko'rsatilgan ro'yxatni",
+       "Faqat birinchi mamlakatni"
+      ],
+      "answer": 0,
+      "explain": "Aks holda qidiruv birinchi harfdan keyin «buziladi»."
+     }
+    ]
+   }
+  ]
+ }
+}

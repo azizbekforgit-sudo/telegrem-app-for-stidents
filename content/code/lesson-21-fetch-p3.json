@@ -1,0 +1,145 @@
+{
+ "lessonId": "lesson-21-fetch-p3",
+ "allow": [
+  "html",
+  "css",
+  "js"
+ ],
+ "topic": {
+  "ru": "Данные на странице",
+  "uz": "Sahifadagi ma'lumotlar",
+  "en": "Data on the page"
+ },
+ "sections": {
+  "1": {
+   "title": {
+    "ru": "Карточка пользователя",
+    "uz": "Foydalanuvchi kartochkasi",
+    "en": "A user card"
+   },
+   "intro": {
+    "ru": "Сделай карточку с именем, как в уроке 19.",
+    "uz": "19-darsdagidek ism bilan kartochka yasa.",
+    "en": "Make a card with a name, as in lesson 19."
+   },
+   "files": {
+    "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <div class=\"list\"></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+    "style.css": ".card { border: 1px solid #ccc; padding: 10px; border-radius: 8px; }\n",
+    "script.js": "const list = document.querySelector(\".list\");\nconst user = { name: \"Aziz\" };\n"
+   },
+   "steps": [
+    {
+     "file": "script.js",
+     "re": "createElement\\(\\s*[\"\\']div[\"\\']\\s*\\)",
+     "say": {
+      "ru": "Создай: `document.createElement(\"div\")`",
+      "uz": "Yarat: `document.createElement(\"div\")`",
+      "en": "Create: `document.createElement(\"div\")`"
+     },
+     "show": "const card = document.createElement(\"div\");"
+    },
+    {
+     "file": "script.js",
+     "re": "classList\\.add\\(\\s*[\"\\']card[\"\\']\\s*\\)",
+     "say": {
+      "ru": "Надень стиль: `card.classList.add(\"card\")`",
+      "uz": "Uslubni kiydir: `card.classList.add(\"card\")`",
+      "en": "Put the style on: `card.classList.add(\"card\")`"
+     },
+     "show": "card.classList.add(\"card\");"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.textContent\\s*=",
+     "say": {
+      "ru": "Наполни: `card.textContent = user.name`",
+      "uz": "To'ldir: `card.textContent = user.name`",
+      "en": "Fill it: `card.textContent = user.name`"
+     },
+     "show": "card.textContent = user.name;"
+    },
+    {
+     "file": "script.js",
+     "re": "\\.append\\(",
+     "say": {
+      "ru": "Добавь на страницу: `list.append(card)`",
+      "uz": "Sahifaga qo'sh: `list.append(card)`",
+      "en": "Add it to the page: `list.append(card)`"
+     },
+     "show": "list.append(card);"
+    }
+   ],
+   "open": "script.js"
+  }
+ },
+ "homework": {
+  "title": {
+   "ru": "Лента постов",
+   "uz": "Postlar lentasi",
+   "en": "Post feed"
+  },
+  "intro": {
+   "ru": "Выведи 6 постов карточками: заголовок и текст. Покажи «Загрузка…» и сообщение об ошибке.",
+   "uz": "6 ta postni kartochka qilib chiqar: sarlavha va matn. «Yuklanmoqda…» va xato xabarini ko'rsat.",
+   "en": "Show 6 posts as cards: a title and a text. Show \"Loading…\" and an error message."
+  },
+  "files": {
+   "index.html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>JS</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <div class=\"status\"></div>\n  <div class=\"list\"></div>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n",
+   "style.css": ".card { border: 1px solid #ccc; padding: 10px; border-radius: 8px; margin: 8px 0; }\n.error { color: red; }\n",
+   "script.js": "const list = document.querySelector(\".list\");\nconst status = document.querySelector(\".status\");\n// Адрес: https://jsonplaceholder.typicode.com/posts\n"
+  },
+  "steps": [
+   {
+    "file": "script.js",
+    "re": "Загрузка|Loading",
+    "say": {
+     "ru": "Перед запросом: `status.textContent = \"Загрузка…\"`",
+     "uz": "So'rovdan oldin: `status.textContent = \"Загрузка…\"`",
+     "en": "Before the request: `status.textContent = \"Loading…\"`"
+    },
+    "show": "status.textContent = \"Загрузка…\";"
+   },
+   {
+    "file": "script.js",
+    "re": "fetch\\(\\s*[\"\\']https?://[^\"\\']*posts",
+    "say": {
+     "ru": "Запрос: `fetch(\".../posts\")`",
+     "uz": "So'rov: `fetch(\".../posts\")`",
+     "en": "Request: `fetch(\".../posts\")`"
+    },
+    "show": "fetch(\"https://jsonplaceholder.typicode.com/posts\")\n  .then((res) => res.json())\n  .then((posts) => {\n\n  });"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.slice\\(\\s*0\\s*,\\s*6\\s*\\)",
+    "say": {
+     "ru": "Только шесть: `posts.slice(0, 6)`",
+     "uz": "Faqat oltita: `posts.slice(0, 6)`",
+     "en": "Only six: `posts.slice(0, 6)`"
+    },
+    "show": "posts.slice(0, 6).forEach((post) => {\n\n});"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.title[\\s\\S]*\\.body|\\.body[\\s\\S]*\\.title",
+    "say": {
+     "ru": "Заголовок и текст: `post.title`, `post.body`",
+     "uz": "Sarlavha va matn: `post.title`, `post.body`",
+     "en": "Title and text: `post.title`, `post.body`"
+    },
+    "show": "h3.textContent = post.title;\np.textContent = post.body;"
+   },
+   {
+    "file": "script.js",
+    "re": "\\.catch\\(",
+    "say": {
+     "ru": "Ошибка: `.catch(...)` и сообщение",
+     "uz": "Xato: `.catch(...)` va xabar",
+     "en": "Error: `.catch(...)` and a message"
+    },
+    "show": ".catch(() => {\n  status.textContent = \"Не удалось загрузить 🙁\";\n  status.classList.add(\"error\");\n});"
+   }
+  ],
+  "open": "script.js"
+ }
+}
