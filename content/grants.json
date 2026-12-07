@@ -1,15 +1,21 @@
 [
- {
-  "id": "2026-11-23-azi-all",
-  "userId": "w62a5b4f6",
-  "unlockAll": true,
-  "setXp": 5000,
-  "reason": "Подарок учителя: всё открыто"
- },
- {
-  "id": "2026-11-23-azi-mascots",
-  "userId": "w62a5b4f6",
-  "allMascots": true,
-  "reason": "Подарок учителя: все маскоты"
- }
+  {
+    "id": "2026-11-23-azi-all",
+    "userId": "w62a5b4f6",
+    "unlockAll": true,
+    "setXp": 5000,
+    "reason": "Подарок учителя: всё открыто"
+  },
+  {
+    "id": "2026-11-23-azi-mascots",
+    "userId": "w62a5b4f6",
+    "allMascots": true,
+    "reason": "Подарок учителя: все маскоты"
+  },
+  {
+    "id": "2026-12-07-azi-reset-xp",
+    "userId": "w62a5b4f6",
+    "setXp": 0,
+    "reason": "Сброс очков тестового аккаунта, чтобы не мешать ученикам в рейтинге"
+  }
 ]
